@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Convolution}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem Statement}
+Given a trigonometric signal \( f(t) = \cos(\omega t) \), compute its convolution with a rectangular kernel \( h(t) \) defined as:
+\[
+h(t) = 
+\begin{cases} 
+1, & -T \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+Analyze the convolution for:
+\begin{itemize}
+    \item[(a)] A modified kernel \( h_a(t) \) active only for \( t > 0 \).
+    \item[(b)] A shifted kernel \( h_b(t) = h(t - \tau_0) \).
+\end{itemize}
+
+\section*{Original Convolution \( y(t) = (f * h)(t) \)}
+The convolution integral is:
+\[
+y(t) = \int_{-\infty}^{\infty} \cos(\omega \tau) h(t - \tau) \, d\tau
+\]
+The kernel \( h(t - \tau) = 1 \) when \( \tau \in [t - T, t + T] \). Substituting \( f(\tau) = \cos(\omega \tau) \):
+\[
+y(t) = \int_{t-T}^{t+T} \cos(\omega \tau) \, d\tau
+\]
+Integrate \( \cos(\omega \tau) \):
+\[
+y(t) = \left[ \frac{\sin(\omega \tau)}{\omega} \right]_{t-T}^{t+T} = \frac{\sin(\omega (t + T)) - \sin(\omega (t - T))}{\omega}
+\]
+Using the identity \( \sin(A + B) - \sin(A - B) = 2\cos(A)\sin(B) \):
+\[
+y(t) = \frac{2}{\omega} \sin(\omega T) \cos(\omega t)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude scaling: \( \frac{2}{\omega} \sin(\omega T) \), identical to the sine case.
+    \item Notch frequencies occur at \( \omega T = n\pi \) (\( n \in \mathbb{Z} \)), where \( y(t) = 0 \).
+    \item Symmetric kernel preserves phase; no time delay.
+\end{itemize}
+
+\section*{Part (a): Causal Kernel \( h_a(t) \)}
+The modified kernel is:
+\[
+h_a(t) = 
+\begin{cases} 
+1, & 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+The convolution integral becomes:
+\[
+y_a(t) = \int_{t-T}^{t} \cos(\omega \tau) \, d\tau
+\]
+Evaluate the integral:
+\[
+y_a(t) = \left[ \frac{\sin(\omega \tau)}{\omega} \right]_{t-T}^{t} = \frac{\sin(\omega t) - \sin(\omega (t - T))}{\omega}
+\]
+Apply the identity \( \sin(A) - \sin(A - B) = 2\cos\left(A - \frac{B}{2}\right)\sin\left(\frac{B}{2}\right) \):
+\[
+y_a(t) = \frac{2}{\omega} \sin\left(\frac{\omega T}{2}\right) \cos\left(\omega t - \frac{\omega T}{2}\right)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude reduced by \( \sin\left(\frac{\omega T}{2}\right) \). Notches at \( \omega = \frac{2n\pi}{T} \).
+    \item Phase shift: \( -\frac{\omega T}{2} \), equivalent to a time delay of \( \frac{T}{2} \).
+    \item Causal kernel halves the integration window, altering amplitude and phase.
+\end{itemize}
+
+\section*{Part (b): Shifted Kernel \( h_b(t) = h(t - \tau_0) \)}
+The shifted kernel changes the integration limits to \( \tau \in [t - \tau_0 - T, t - \tau_0 + T] \):
+\[
+y_b(t) = \int_{t-\tau_0 - T}^{t-\tau_0 + T} \cos(\omega \tau) \, d\tau
+\]
+Following steps similar to the original convolution:
+\[
+y_b(t) = \frac{2}{\omega} \sin(\omega T) \cos\left(\omega (t - \tau_0)\right)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude unchanged: \( \frac{2}{\omega} \sin(\omega T) \).
+    \item Time delay: \( \tau_0 \), equivalent to a phase shift \( -\omega \tau_0 \).
+    \item Models time-delayed systems (e.g., communication channels).
+\end{itemize}
+
+\section*{Conclusion}
+\begin{itemize}
+    \item \textbf{Symmetric Kernel}: Output retains input frequency with amplitude modulation and notches.
+    \item \textbf{Causal Kernel}: Introduces phase delay \( \frac{T}{2} \) and reduces amplitude due to asymmetric integration.
+    \item \textbf{Shifted Kernel}: Delays output by \( \tau_0 \), preserving waveform fidelity.
+\end{itemize}
+
+\subsection*{Key Differences from Sine Case}
+\begin{itemize}
+    \item Convolution results use cosine terms instead of sine, but amplitude and notch frequencies remain identical.
+    \item Phase shifts manifest in cosine arguments (e.g., \( \cos(\omega t - \phi) \) vs. \( \sin(\omega t - \phi) \)).
+    \item Physical interpretations (time delays, causality) remain unchanged.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,649 @@
+$date
+	Sun May  4 18:45:04 2025
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ms
+$end
+$scope module digital_clock_tb $end
+$var wire 8 ! timer_sec [7:0] $end
+$var wire 1 " timer_running $end
+$var wire 8 # timer_min [7:0] $end
+$var wire 1 $ timer_done $end
+$var wire 8 % display_sec [7:0] $end
+$var wire 8 & display_min [7:0] $end
+$var wire 8 ' display_hour [7:0] $end
+$var wire 16 ( current_year [15:0] $end
+$var wire 8 ) current_month [7:0] $end
+$var wire 8 * current_day [7:0] $end
+$var wire 8 + current_24_sec [7:0] $end
+$var wire 8 , current_24_min [7:0] $end
+$var wire 8 - current_24_hour [7:0] $end
+$var wire 1 . alarm_sound $end
+$var reg 1 / AM_PM $end
+$var reg 8 0 alarm_time_hour [7:0] $end
+$var reg 8 1 alarm_time_min [7:0] $end
+$var reg 8 2 alarm_time_sec [7:0] $end
+$var reg 1 3 clk $end
+$var reg 8 4 input_day [7:0] $end
+$var reg 8 5 input_hour [7:0] $end
+$var reg 8 6 input_min [7:0] $end
+$var reg 8 7 input_month [7:0] $end
+$var reg 8 8 input_sec [7:0] $end
+$var reg 16 9 input_year [15:0] $end
+$var reg 1 : reset $end
+$var reg 1 ; set_date $end
+$var reg 1 < set_time $end
+$var reg 1 = set_timer $end
+$var reg 1 > start_timer $end
+$var reg 1 ? stop_timer $end
+$var reg 8 @ timer_input_min [7:0] $end
+$var reg 8 A timer_input_sec [7:0] $end
+$scope module alarm_mod $end
+$var wire 8 B alarm_time_hour [7:0] $end
+$var wire 8 C alarm_time_min [7:0] $end
+$var wire 8 D alarm_time_sec [7:0] $end
+$var wire 1 3 clk $end
+$var wire 8 E input_sec [7:0] $end
+$var wire 8 F input_min [7:0] $end
+$var wire 8 G input_hour [7:0] $end
+$var reg 1 . alarm_sound $end
+$upscope $end
+$scope module clk_mod $end
+$var wire 1 / AM_PM $end
+$var wire 1 3 clk $end
+$var wire 8 H input_hour [7:0] $end
+$var wire 8 I input_min [7:0] $end
+$var wire 8 J input_sec [7:0] $end
+$var wire 1 < set_time $end
+$var reg 8 K current_24_hour [7:0] $end
+$var reg 8 L current_24_min [7:0] $end
+$var reg 8 M current_24_sec [7:0] $end
+$var reg 8 N display_hour [7:0] $end
+$var reg 8 O display_min [7:0] $end
+$var reg 8 P display_sec [7:0] $end
+$upscope $end
+$scope module date_mod $end
+$var wire 1 3 clk $end
+$var wire 8 Q current_24_hour [7:0] $end
+$var wire 8 R current_24_min [7:0] $end
+$var wire 8 S current_24_sec [7:0] $end
+$var wire 8 T input_day [7:0] $end
+$var wire 8 U input_month [7:0] $end
+$var wire 16 V input_year [15:0] $end
+$var wire 1 : reset $end
+$var wire 1 ; set_date $end
+$var reg 8 W current_day [7:0] $end
+$var reg 8 X current_month [7:0] $end
+$var reg 16 Y current_year [15:0] $end
+$var reg 8 Z days_in_current_month [7:0] $end
+$upscope $end
+$scope module timer_mod $end
+$var wire 1 3 clk $end
+$var wire 8 [ input_min [7:0] $end
+$var wire 8 \ input_sec [7:0] $end
+$var wire 1 : reset $end
+$var wire 1 = set_timer $end
+$var wire 1 > start_timer $end
+$var wire 1 ? stop_timer $end
+$var reg 8 ] max_min [7:0] $end
+$var reg 1 $ timer_done $end
+$var reg 8 ^ timer_min [7:0] $end
+$var reg 1 " timer_running $end
+$var reg 8 _ timer_sec [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 _
+b0 ^
+b1010 ]
+b0 \
+b0 [
+bx Z
+b11111101001 Y
+b1 X
+b1 W
+b11111101001 V
+b1 U
+b1 T
+bx S
+bx R
+bx Q
+bx P
+bx O
+bx N
+bx M
+bx L
+bx K
+b0 J
+b0 I
+b0 H
+bx G
+bx F
+bx E
+b0 D
+b0 C
+b0 B
+b0 A
+b0 @
+0?
+0>
+0=
+0<
+0;
+1:
+b11111101001 9
+b0 8
+b1 7
+b0 6
+b0 5
+b1 4
+03
+b0 2
+b0 1
+b0 0
+0/
+x.
+bx -
+bx ,
+bx +
+b1 *
+b1 )
+b11111101001 (
+bx '
+bx &
+bx %
+0$
+b0 #
+0"
+b0 !
+$end
+#500
+0.
+13
+#1000
+03
+#1500
+13
+#2000
+03
+#2500
+13
+#3000
+03
+#3500
+13
+#4000
+03
+#4500
+13
+#5000
+03
+#5500
+13
+#6000
+03
+#6500
+13
+#7000
+03
+#7500
+13
+#8000
+03
+#8500
+13
+#9000
+03
+#9500
+13
+#10000
+03
+#10500
+13
+#11000
+03
+#11500
+13
+#12000
+03
+#12500
+13
+#13000
+03
+#13500
+13
+#14000
+03
+#14500
+13
+#15000
+03
+#15500
+13
+#16000
+03
+#16500
+13
+#17000
+03
+#17500
+13
+#18000
+03
+#18500
+13
+#19000
+03
+#19500
+13
+#20000
+03
+0:
+#20500
+13
+#21000
+03
+#21500
+13
+#22000
+03
+#22500
+13
+#23000
+03
+#23500
+13
+#24000
+03
+#24500
+13
+#25000
+03
+#25500
+13
+#26000
+03
+#26500
+13
+#27000
+03
+#27500
+13
+#28000
+03
+#28500
+13
+#29000
+03
+#29500
+13
+#30000
+03
+#30500
+13
+#31000
+03
+#31500
+13
+#32000
+03
+#32500
+13
+#33000
+03
+#33500
+13
+#34000
+03
+#34500
+13
+#35000
+03
+#35500
+13
+#36000
+03
+#36500
+13
+#37000
+03
+#37500
+13
+#38000
+03
+#38500
+13
+#39000
+03
+#39500
+13
+#40000
+03
+#40500
+13
+#41000
+03
+#41500
+13
+#42000
+03
+#42500
+13
+#43000
+03
+#43500
+13
+#44000
+03
+#44500
+13
+#45000
+03
+#45500
+13
+#46000
+03
+#46500
+13
+#47000
+03
+#47500
+13
+#48000
+03
+#48500
+13
+#49000
+03
+#49500
+13
+#50000
+03
+#50500
+13
+#51000
+03
+#51500
+13
+#52000
+03
+#52500
+13
+#53000
+03
+#53500
+13
+#54000
+03
+#54500
+13
+#55000
+03
+#55500
+13
+#56000
+03
+#56500
+13
+#57000
+03
+#57500
+13
+#58000
+03
+#58500
+13
+#59000
+03
+#59500
+13
+#60000
+03
+#60500
+13
+#61000
+03
+#61500
+13
+#62000
+03
+#62500
+13
+#63000
+03
+#63500
+13
+#64000
+03
+#64500
+13
+#65000
+03
+#65500
+13
+#66000
+03
+#66500
+13
+#67000
+03
+#67500
+13
+#68000
+03
+#68500
+13
+#69000
+03
+#69500
+13
+#70000
+03
+#70500
+13
+#71000
+03
+#71500
+13
+#72000
+03
+#72500
+13
+#73000
+03
+#73500
+13
+#74000
+03
+#74500
+13
+#75000
+03
+#75500
+13
+#76000
+03
+#76500
+13
+#77000
+03
+#77500
+13
+#78000
+03
+#78500
+13
+#79000
+03
+#79500
+13
+#80000
+03
+#80500
+13
+#81000
+03
+#81500
+13
+#82000
+03
+#82500
+13
+#83000
+03
+#83500
+13
+#84000
+03
+#84500
+13
+#85000
+03
+#85500
+13
+#86000
+03
+#86500
+13
+#87000
+03
+#87500
+13
+#88000
+03
+#88500
+13
+#89000
+03
+#89500
+13
+#90000
+03
+#90500
+13
+#91000
+03
+#91500
+13
+#92000
+03
+#92500
+13
+#93000
+03
+#93500
+13
+#94000
+03
+#94500
+13
+#95000
+03
+#95500
+13
+#96000
+03
+#96500
+13
+#97000
+03
+#97500
+13
+#98000
+03
+#98500
+13
+#99000
+03
+#99500
+13
+#100000
+03
+#100500
+13
+#101000
+03
+#101500
+13
+#102000
+03
+#102500
+13
+#103000
+03
+#103500
+13
+#104000
+03
+#104500
+13
+#105000
+03
+#105500
+13
+#106000
+03
+#106500
+13
+#107000
+03
+#107500
+13
+#108000
+03
+#108500
+13
+#109000
+03
+#109500
+13
+#110000
+03
+#110500
+13
+#111000
+03
+#111500
+13
+#112000
+03
+#112500
+13
+#113000
+03
+#113500
+13
+#114000
+03
+#114500
+13
+#115000
+03
+#115500
+13
+#116000
+03
+#116500
+13
+#117000
+03
+#117500
+13
+#118000
+03
+#118500
+13
+#119000
+03
+#119500
+13
+#120000
+03

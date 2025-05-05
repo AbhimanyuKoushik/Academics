@@ -1,0 +1,96 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from math import factorial
+
+def fa(x):
+
+    return factorial(6)//(factorial(3)factorial(2)) * (x3) * ((1-x)*2)
+
+def fb(x):
+
+    return factorial(6)//(factorial(4)factorial(1)) * (x*4) * (1-x)
+
+def simulate_X(N):
+
+    saamples = np.random.uniform(0, 1, size=(N, 6))
+    
+    sorteddsamples = np.sort(saamples, axis=1)
+    
+    xsamples = sorteddsamples[:, 3]
+    
+    return xsamples
+
+def main(N):
+
+    xsamples = simulate_X(N)
+    
+    measamples = np.mean(xsamples)
+    varisamples = np.var(xsamples)
+
+    alph_a, bet_a = 4, 3
+    mea_fa = alph_a/(alph_a + bet_a)  
+    var_fa = (alph_a*bet_a)/((alph_a+bet_a)**2 * (alph_a+bet_a+1))
+    
+    alph_b, bet_b = 5, 2
+    mea_fb = alph_b/(alph_b + bet_b)  
+    vari_fb = (alph_b*bet_b)/((alph_b+bet_b)**2 * (alph_b+bet_b+1))
+    
+    plt.figure(figsize=(10, 6))
+    plt.hist(xsamples, bins=100, density=True, alpha=0.6, color='skyblue', label='Samples of X')
+    
+    x = np.linspace(0, 1, 1000)
+    plt.plot(x, fa(x), 'r-', linewidth=2, label=f'fa(x) ~ Beta(4,3), μ={mea_fa:.3f}, σ²={var_fa:.3f}')
+    plt.plot(x, fb(x), 'g-', linewidth=2, label=f'fb(x) ~ Beta(5,2), μ={mea_fb:.3f}, σ²={vari_fb:.3f}')
+    
+    plt.axvline(measamples, color='blue', linestyle='--', 
+                label=f'Sample mean: {measamples:.3f}, variance: {varisamples:.3f}')
+    
+    plt.title('Distribution of Starting Time Ratio X')
+    plt.xlabel('X (Time ratio in [0,1])')
+    plt.ylabel('Density')
+    plt.legend()
+    plt.grid(True)
+    
+    mean_diff_a = abs(measamples - mea_fa)
+    mean_diff_b = abs(measamples - mea_fb)
+    var_diff_a = abs(varisamples - var_fa)
+    var_diff_b = abs(varisamples - vari_fb)
+    
+    norm_mean_diff_a = mean_diff_a / mea_fa
+    norm_mean_diff_b = mean_diff_b / mea_fb
+    norm_var_diff_a = var_diff_a / var_fa
+    norm_var_diff_b = var_diff_b / vari_fb
+    
+    total_diff_a = norm_mean_diff_a + norm_var_diff_a
+    total_diff_b = norm_mean_diff_b + norm_var_diff_b
+    
+    print(f"Sample statistics: mean = {measamples:.5f}, variance = {varisamples:.5f}")
+    print(f"fa ~ Beta(4,3): mean = {mea_fa:.5f}, variance = {var_fa:.5f}")
+    print(f"fb ~ Beta(5,2): mean = {mea_fb:.5f}, variance = {vari_fb:.5f}")
+    print(f"Normalized difference for fa: {total_diff_a:.5f}")
+    print(f"Normalized difference for fb: {total_diff_b:.5f}")
+    
+    if total_diff_a < total_diff_b:
+        print('a')
+    else:
+        print('b')
+    
+    plt.show()
+
+if name == "main":
+    import sys
+    
+    if len(sys.argv) != 2:
+        print("Usage: python 2_yashaswi <number_of_samples>")
+        sys.exit(1)
+    
+    try:
+        N = int(sys.argv[1])
+        if N <= 0:
+            raise ValueError("Number of saamples must be positive")
+    except ValueError as e:
+        print(f"Error: {e}")
+        print("Usage: python 2_yashaswi <number_of_samples>")
+        sys.exit(1)
+    
+    main(N)

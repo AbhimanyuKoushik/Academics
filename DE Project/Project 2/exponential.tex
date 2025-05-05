@@ -1,0 +1,103 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+
+\title{Convolution of Exponential Signal with Rectangular Kernels}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Analytical Solution}
+
+The convolution is defined as
+\[
+(f * h)(t) = \int_{-\infty}^{\infty} f(\tau) h(t-\tau) \, d\tau
+\]
+Using the \textbf{commutativity of convolution}, we can write:
+\[
+(f * h)(t) = \int_{-\infty}^{\infty} h(\tau) f(t-\tau) \, d\tau
+\]
+
+If \( h(\tau) \) is nonzero only in \( [-T, T] \), the limits reduce:
+\[
+y(t) = \int_{-T}^{T} f(t-\tau) \, d\tau
+\]
+Given \( f(t) = e^{a t} \), we have:
+\[
+f(t-\tau) = e^{at} e^{-a\tau}
+\Rightarrow
+y(t) = e^{at} \int_{-T}^{T} e^{-a\tau} \, d\tau
+\]
+Evaluating:
+\[
+\int_{-T}^{T} e^{-a\tau} \, d\tau = \left[ \frac{e^{-a\tau}}{-a} \right]_{-T}^{T} = \frac{1}{a}(e^{aT} - e^{-aT})
+\]
+Thus,
+\[
+\boxed{y(t) = e^{at} \cdot \frac{1}{a}(e^{aT} - e^{-aT})}
+\]
+
+\section{Convolution with Causal Kernel}
+
+When the kernel is causal:
+\[
+h_{\text{causal}}(t) =
+\begin{cases}
+1, & 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+then,
+\[
+y_{\text{causal}}(t) = \int_{0}^{T} f(t-\tau) \, d\tau
+= e^{at} \int_0^T e^{-a\tau} \, d\tau = e^{at} \cdot \frac{1}{a}(1 - e^{-aT})
+\]
+\[
+\boxed{y_{\text{causal}}(t) = e^{at} \cdot \frac{1}{a}(1 - e^{-aT})}
+\]
+
+\section{Convolution with Shifted Kernel}
+
+If the kernel is shifted by \(\tau_0\), then:
+\[
+h_{\text{shifted}}(t) =
+\begin{cases}
+1, & \tau_0 - T \leq t \leq \tau_0 + T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+The convolution becomes:
+\[
+y_{\text{shifted}}(t) = \int_{\tau_0 - T}^{\tau_0 + T} f(t-\tau) \, d\tau
+= e^{at} \int_{\tau_0 - T}^{\tau_0 + T} e^{-a\tau} \, d\tau
+\]
+\[
+= e^{at} \cdot \frac{1}{a}(e^{-a(\tau_0 - T)} - e^{-a(\tau_0 + T)})
+\]
+\[
+\boxed{y_{\text{shifted}}(t) = e^{at} \cdot \frac{1}{a}(e^{-a(\tau_0 - T)} - e^{-a(\tau_0 + T)})}
+\]
+
+\section{Correct Visual Analysis of Kernel Effects}
+
+\subsection*{Symmetric Kernel \([-T, T]\)}
+The kernel is symmetric, but the signal \( f(t) = e^{at} \) is not. Therefore, the convolution output is not symmetric. The output grows exponentially due to the \( e^{at} \) factor and is scaled by a symmetric integral.
+
+\subsection*{Causal Kernel \([0, T]\)}
+The output is zero for \( t < 0 \) since there is no overlap. After \( t = 0 \), the response grows exponentially but is scaled differently compared to the symmetric kernel. This models a system with a causal response.
+
+\subsection*{Shifted Kernel \([\tau_0 - T, \tau_0 + T]\)}
+Shifting the kernel changes the bounds of integration and alters the scaling factor. However, the result is still exponential in time. It does not shift the output in time but rather changes its amplitude. For time-shifting the output itself, the input \( f \) must be time-shifted.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{Figure_1.png}
+\end{figure}
+
+
+\end{document}
+

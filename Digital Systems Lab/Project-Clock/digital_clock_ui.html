@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock Simulator UI</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .section { background: #fff; padding: 20px; margin: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 320px; }
+    h2 { margin-top: 0; }
+    .display { font-size: 2em; text-align: center; margin: 10px 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .controls input, .controls button { flex: 1; padding: 5px; }
+    #file-input { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <input type="file" id="file-input" accept=".vcd">
+
+  <div class="section">
+    <h2>Clock</h2>
+    <div id="clock-display" class="display">--:--:--</div>
+    <div class="controls">
+      <button id="btn-set-time">Set Time</button>
+      <button id="btn-pause-sim">Pause</button>
+      <button id="btn-reset-sim">Reset</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Date</h2>
+    <div id="date-display" class="display">--/--/----</div>
+    <div class="controls">
+      <button id="btn-set-date">Set Date</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Timer</h2>
+    <div id="timer-display" class="display">--:--</div>
+    <div class="controls">
+      <button id="btn-set-timer">Set Timer</button>
+      <button id="btn-start-timer">Start</button>
+      <button id="btn-stop-timer">Stop</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Alarm</h2>
+    <div id="alarm-display" class="display">Off</div>
+    <div class="controls">
+      <button id="btn-set-alarm">Set Alarm</button>
+      <button id="btn-disable-alarm">Disable Alarm</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import VCDParser from 'https://cdn.jsdelivr.net/npm/vcd-parser@1.0.0/dist/index.min.js';
+
+    let signals = {}, events = [], idx = 0;
+    let simTime = 0, timescale = 1000;
+    let simPaused = false;
+
+    const fileInput = document.getElementById('file-input');
+    fileInput.addEventListener('change', async e => {
+      resetSim();
+      const file = e.target.files[0];
+      const text = await file.text();
+      const result = VCDParser.parse(text);
+      signals = result.signals;
+      timescale = (result.timescale.unit === 's' ? result.timescale.value*1000 : 1000);
+      events = result.changes;
+      stepSim();
+    });
+
+    document.getElementById('btn-pause-sim').onclick = () => simPaused = !simPaused;
+    document.getElementById('btn-reset-sim').onclick = resetSim;
+    document.getElementById('btn-set-time').onclick = () => applySignal('set_time', '1');
+    document.getElementById('btn-set-date').onclick = () => applySignal('set_date', '1');
+    document.getElementById('btn-set-timer').onclick = () => applySignal('set_timer', '1');
+    document.getElementById('btn-start-timer').onclick = () => applySignal('start_timer', '1');
+    document.getElementById('btn-stop-timer').onclick = () => applySignal('stop_timer', '1');
+    document.getElementById('btn-set-alarm').onclick = () => applySignal('set_alarm', '1');
+    document.getElementById('btn-disable-alarm').onclick = () => applySignal('set_alarm', '0');
+
+    function resetSim() {
+      idx = 0; simTime = 0; simPaused = false;
+      for (let id in signals) signals[id].value = '0';
+      updateUI();
+    }
+
+    function applySignal(name, val) {
+      // create fake event to set control signals
+      const sig = Object.values(signals).find(s => s.reference === name);
+      if (sig) sig.value = val;
+      updateUI();
+    }
+
+    function stepSim() {
+      if (simPaused) return setTimeout(stepSim, timescale);
+      while (idx < events.length && events[idx].time <= simTime) {
+        const { id, value } = events[idx++];
+        signals[id].value = value;
+      }
+      updateUI(); simTime++;
+      if (idx < events.length) setTimeout(stepSim, timescale);
+    }
+
+    function format(n) { return n.toString().padStart(2, '0'); }
+    function updateUI() {
+      const get = nm => parseInt(Object.values(signals).find(s=>s.reference===nm)?.value) || 0;
+      const hr = get('current_24_hour'), mi = get('current_24_min'), se = get('current_24_sec');
+      document.getElementById('clock-display').textContent = `${format(hr)}:${format(mi)}:${format(se)}`;
+      const d = get('current_day'), M = get('current_month'), y = parseInt(Object.values(signals).find(s=>s.reference==='current_year')?.value) || 0;
+      document.getElementById('date-display').textContent = `${format(d)}/${format(M)}/${y}`;
+      const tMin = get('timer_min'), tSec = get('timer_sec');
+      document.getElementById('timer-display').textContent = `${format(tMin)}:${format(tSec)}`;
+      const al = Object.values(signals).find(s=>s.reference==='alarm_sound')?.value==='1';
+      document.getElementById('alarm-display').textContent = al ? 'On' : 'Off';
+    }
+  </script>
+</body>
+</html>

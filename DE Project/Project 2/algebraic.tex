@@ -1,0 +1,454 @@
+\documentclass[12pt]{report}
+\usepackage[english]{babel}
+%\usepackage{natbib}
+\usepackage{url}
+\usepackage[utf8x]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{vmargin}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{txfonts}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{gensymb}
+\usepackage{comment}
+\usepackage[breaklinks=true]{hyperref}
+\usepackage{tkz-euclide} 
+%\def\inputGnumericTable{}                           
+\usepackage{xparse}
+\usepackage{booktabs}
+\usepackage{color}                              
+\usepackage{array}                              
+\usepackage{longtable}                          
+\usepackage{calc}                               
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{hhline}                             
+\usepackage{ifthen}                             
+\usepackage{lscape}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{decorations.pathmorphing}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{problem}{Problem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}{Example}[section]
+\newtheorem{definition}[problem]{Definition}
+\newcommand{\BEQA}{\begin{eqnarray}}
+\newcommand{\EEQA}{\end{eqnarray}}
+\newcommand{\define}{\stackrel{\triangle}{=}}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\providecommand{\qfunc}[1]{\ensuremath{Q\left(#1\right)}}
+\providecommand{\sbrak}[1]{\ensuremath{{}\left[#1\right]}}
+\providecommand{\lsbrak}[1]{\ensuremath{{}\left[#1\right.}}
+\providecommand{\rsbrak}[1]{\ensuremath{{}\left.#1\right]}}
+\providecommand{\brak}[1]{\ensuremath{\left(#1\right)}}
+\providecommand{\lbrak}[1]{\ensuremath{\left(#1\right.}}
+\providecommand{\rbrak}[1]{\ensuremath{\left.#1\right)}}
+\providecommand{\cbrak}[1]{\ensuremath{\left\{#1\right\}}}
+\providecommand{\lcbrak}[1]{\ensuremath{\left\{#1\right.}}
+\providecommand{\rcbrak}[1]{\ensuremath{\left.#1\right\}}}
+\newcommand{\sgn}{\mathop{\mathrm{sgn}}}
+\providecommand{\abs}[1]{\left\vert#1\right\vert}
+\providecommand{\res}[1]{\Res\displaylimits_{#1}} 
+\providecommand{\norm}[1]{\left\lVert#1\right\rVert}
+%\providecommand{\norm}[1]{\lVert#1\rVert}
+\providecommand{\mtx}[1]{\mathbf{#1}}
+\providecommand{\mean}[1]{E\left[ #1 \right]}
+\providecommand{\cond}[2]{#1\middle|#2}
+\providecommand{\fourier}{\overset{\mathcal{F}}{ \rightleftharpoons}}
+\providecommand{\ztransform}{\overset{\mathcal{Z}}{ \rightleftharpoons}}
+\newenvironment{amatrix}[1]{%
+  \left(\begin{array}{@{}*{#1}{c}|c@{}}
+}{%
+  \end{array}\right)
+}
+%\providecommand{\hilbert}{\overset{\mathcal{H}}{ \rightleftharpoons}}
+%\providecommand{\system}{\overset{\mathcal{H}}{ \longleftrightarrow}}
+	%\newcommand{\solution}[2]{\textbf{Solution:}{#1}}
+\newcommand{\solution}{\noindent \textbf{Solution: }}
+\newcommand{\cosec}{\,\text{cosec}\,}
+\providecommand{\dec}[2]{\ensuremath{\overset{#1}{\underset{#2}{\gtrless}}}}
+\newcommand{\myvec}[1]{\ensuremath{\begin{pmatrix}#1\end{pmatrix}}}
+\newcommand{\mydet}[1]{\ensuremath{\begin{vmatrix}#1\end{vmatrix}}}
+\newcommand{\myaugvec}[2]{\ensuremath{\begin{amatrix}{#1}#2\end{amatrix}}}
+\providecommand{\rank}{\text{rank}}
+\providecommand{\pr}[1]{\ensuremath{\Pr\left(#1\right)}}
+\providecommand{\qfunc}[1]{\ensuremath{Q\left(#1\right)}}
+	\newcommand*{\permcomb}[4][0mu]{{{}^{#3}\mkern#1#2_{#4}}}
+\newcommand*{\perm}[1][-3mu]{\permcomb[#1]{P}}
+\newcommand*{\comb}[1][-1mu]{\permcomb[#1]{C}}
+\providecommand{\qfunc}[1]{\ensuremath{Q\left(#1\right)}}
+\providecommand{\gauss}[2]{\mathcal{N}\ensuremath{\left(#1,#2\right)}}
+\providecommand{\diff}[2]{\ensuremath{\frac{d{#1}}{d{#2}}}}
+\providecommand{\myceil}[1]{\left \lceil #1 \right \rceil }
+\newcommand\figref{Fig.~\ref}
+\newcommand\tabref{Table~\ref}
+\newcommand{\sinc}{\,\text{sinc}\,}
+\newcommand{\rect}{\,\text{rect}\,}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\let\vec\mathbf
+
+\newcounter{matchleft}\newcounter{matchright}
+
+\newenvironment{matchtabular}{%
+  \setcounter{matchleft}{0}%
+  \setcounter{matchright}{0}%
+  \tabularx{\textwidth}{%
+    >{\leavevmode\hbox to 1.5em{\stepcounter{matchleft}\arabic{matchleft}.}}X%
+    >{\leavevmode\hbox to 1.5em{\stepcounter{matchright}\alph{matchright})}}X%
+    }%
+}{\endtabularx}
+
+\setmarginsrb{3 cm}{2.5 cm}{3 cm}{2.5 cm}{1 cm}{1.5 cm}{1 cm}{1.5 cm}
+
+\title{2}								
+% Title
+\author{Group 11}						
+% Author
+\date{today's date}
+% Date
+
+\makeatletter
+\let\thetitle\@title
+\let\theauthor\@author
+\let\thedate\@date
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\theauthor}
+\lhead{\thetitle}
+\cfoot{\thepage}
+\begin{document}
+
+
+\begin{titlepage}
+	\centering
+    \vspace*{0.5 cm}
+   % \includegraphics[scale = 0.075]{bsulogo.png}\\[1.0 cm]	% University Logo
+\begin{center}    \textsc{\Large Differential Equations and Transform Techniques}\\[2.0 cm]	\end{center}% University Name
+	\textsc{\Large Group Quiz}\\[0.5 cm]				% Course Code
+	\rule{\linewidth}{0.2 mm} \\[0.4 cm]
+	{ \huge \bfseries \thetitle}\\
+	\rule{\linewidth}{0.2 mm} \\[1.5 cm]
+	
+	\begin{minipage}{0.4\textwidth}
+		\begin{flushleft} \large
+		%	\emph{Submitted To:}\\
+		%	Name\\
+          % Affiliation\\
+           %contact info\\
+			\end{flushleft}
+			\end{minipage}~
+			\begin{minipage}{0.4\textwidth}
+            
+			\begin{flushright} \large
+			\emph{Group :} \\
+		      Group 11  
+		\end{flushright}
+           
+	\end{minipage}\\[2 cm]
+    % \begin{figure}[H]
+    %     \centering
+    %     \includegraphics[width=0.8\linewidth]{images/Horizontallogo.png}
+    %     \label{fig:enter-label}
+    % \end{figure}
+    
+    
+    
+    
+	
+\end{titlepage}
+
+\tableofcontents
+\pagebreak
+
+\renewcommand{\thesection}{\arabic{section}}
+
+\section{Analytical Approach}
+\begin{align}
+    \boxed{y\brak{t} = \brak{f * h}\brak{t}}\\
+    \boxed{y\brak{t} = \int_{-\infty}^{\infty} f\brak{\tau}h\brak{t - \tau}\, d\tau}
+\end{align}
+\section{Algebraic}
+\section{Integral Approach}
+\begin{itemize}
+    \item In this Assume the function to be an algebraic function of order n
+    \begin{align}
+        f\brak{t} = \sum_{i} a_it^i 
+    \end{align}
+    \item The Kernal $h\brak{t}$ given in the Problem Statement is 
+    \[
+    h(t) = 
+    \begin{cases}
+    1 & \text{if } -T \leq t \leq T \\
+    0 & \text{otherwise}
+    \end{cases}
+    \]
+    \item The limits for $h(t - \tau)$ where $\tau$ is variable
+    \begin{align}
+        -T \leq t - \tau \leq T\\
+        -T - t \leq -\tau \leq T - t\\
+        t - T \leq \tau \leq T + t
+    \end{align}
+    \begin{enumerate}
+        \item The function to be convoluted
+        \begin{align}
+        f(t) = \sum_i^{(0,n)}a_it^i
+        \end{align}
+        \item The convolution of the signal is as follows
+        \begin{align}
+            y(t) &= \int_{-\infty}^{\infty} f(\tau)h(t - \tau)\,d\tau\\
+            &= \int_{t-T}^{t+T} \sum_i^{(0,n)}a_i\tau^i\,d\tau \\
+            &= \sbrak{\sum_i^{(0,n)}\frac{a_i}{i + 1}t^{i + 1}}_{t - T}^{t + T}\\
+            &= \sum_i^{(0,n)}\frac{a_i}{i + 1}\sbrak{(t + T)^{i + 1} - (t - T)^{i + 1}}
+        \end{align}
+    \end{enumerate}
+    \subsection{Modified kernel for $t > 0$}
+    \begin{itemize}
+        \item In the original problem, we had a rectangular kernel that was 1 between -T and T, and 0 elsewhere. This means the kernel was symmetric around zero.
+        \item Now, we're asked to modify the kernel to only consider the positive part (t > 0). This gives us a kernel that is:
+        \begin{enumerate}
+            \item 1 when t is between 0 and T
+            \item 0 everywhere else
+        \end{enumerate}
+        This changes our convolution result in several important ways:
+        \begin{enumerate}
+            \item \textbf{Integration range is halved:}\\
+            Instead of integrating from (t-T) to (t+T) as in the original problem, we now only integrate from (t-T) to t. This means we're considering a smaller portion of the input function.
+            \item \textbf{Asymmetric response:}\\ The original kernel gave us a symmetric integration window around t, but now we're only looking at the past values of the input function (from t-T up to the current time t). The future values (from t to t+T) no longer contribute.
+            \item \textbf{Smaller output magnitude:} Since we're integrating over a window of size T instead of 2T, the output values will generally be smaller.
+        \end{enumerate}
+        \item The original kernel is:
+        $$h(t) = \begin{cases}
+        1 & \text{if } -T \leq t \leq T \\
+        0 & \text{otherwise}
+        \end{cases}$$
+        \item The modified kernel that only considers t > 0 becomes:
+            $$h_{\text{mod}}(t) = \begin{cases}
+            1 & \text{if } 0 < t \leq T \\
+            0 & \text{otherwise}
+    \end{cases}$$
+        \item For the convolution with the algebraic function $f(t) = \sum_i a_it^i$, we need to find:
+$$y_{\text{mod}}(t) = \int_{-\infty}^{\infty} f(\tau)h_{\text{mod}}(t - \tau)\,d\tau$$
+
+The limits for $h_{\text{mod}}(t - \tau)$ where $\tau$ is variable:
+\begin{itemize}
+    \item For $h_{\text{mod}}(t - \tau)$ to be 1, we need: $0 < t - \tau \leq T$
+    \item This gives us: $t - T \leq \tau < t$
+\end{itemize}
+
+Therefore:
+$$y_{\text{mod}}(t) = \int_{t-T}^{t} \sum_i^{(0,n)}a_i\tau^i\,d\tau$$
+
+Computing this integral:
+$$y_{\text{mod}}(t) = \left[\sum_i^{(0,n)}\frac{a_i}{i + 1}\tau^{i + 1}\right]_{t-T}^{t} = \sum_i^{(0,n)}\frac{a_i}{i + 1}[t^{i + 1} - (t - T)^{i + 1}]$$
+    \end{itemize}
+    \subsection{Shifted kernel by time $\tau_0$}
+    For this part, we shift the original kernel by a time $\tau_0$. This means the kernel is now:
+\begin{itemize}
+    \item 1 when $t$ is between $(\tau_0-T)$ and $(\tau_0+T)$
+    \item 0 everywhere else
+\end{itemize}
+
+The effect of this shift on the convolution:
+\begin{enumerate}
+    \item \textbf{Time delay}: The entire output signal is delayed by $\tau_0$. If the original output was $y(t)$, the new output is essentially $y(t-\tau_0)$.
+    
+    \item \textbf{Integration limits shift}: Instead of integrating from $(t-T)$ to $(t+T)$, we now integrate from $(t-\tau_0-T)$ to $(t-\tau_0+T)$.
+    
+    \item \textbf{Shape preservation}: While the timing changes, the overall shape and character of the response remain the same, just shifted in time.
+    The shifted kernel is: 
+$$h_{\text{shift}}(t) = \begin{cases} 
+1 & \text{if } -T \leq t - \tau_0 \leq T \\
+0 & \text{otherwise} 
+\end{cases}$$
+
+Which can be written as: 
+$$h_{\text{shift}}(t) = \begin{cases} 
+1 & \text{if } \tau_0 - T \leq t \leq \tau_0 + T \\
+0 & \text{otherwise} 
+\end{cases}$$
+
+For the convolution:
+$$y_{\text{shift}}(t) = \int_{-\infty}^{\infty} f(\tau)h_{\text{shift}}(t - \tau)\,d\tau$$
+
+The limits for $h_{\text{shift}}(t - \tau)$:
+\begin{itemize}
+    \item For $h_{\text{shift}}(t - \tau)$ to be 1, we need: $-T \leq (t - \tau) - \tau_0 \leq T$
+    \item This gives us: $t - \tau_0 - T \leq \tau \leq t - \tau_0 + T$
+\end{itemize}
+
+Therefore:
+$$y_{\text{shift}}(t) = \int_{t-\tau_0-T}^{t-\tau_0+T} \sum_i^{(0,n)}a_i\tau^i\,d\tau$$
+
+Computing this integral:
+$$y_{\text{shift}}(t) = \left[\sum_i^{(0,n)}\frac{a_i}{i + 1}\tau^{i + 1}\right]_{t-\tau_0-T}^{t-\tau_0+T} = \sum_i^{(0,n)}\frac{a_i}{i + 1}[(t-\tau_0+T)^{i + 1} - (t-\tau_0-T)^{i + 1}]$$
+\end{enumerate}
+    \item We take Two cases 
+    \begin{enumerate}
+        \item \textbf{Case - 1} Polynomial $(n \geq 0)$
+        \item \textbf{Case - 2} Laurent Polynomials $(n < 0)$
+    \end{enumerate}
+    
+    \subsection{Polynomial}
+    \begin{enumerate}
+        \item \textbf{Example -1}
+        \begin{align}
+            x(t) = t^2 ,\, T= 1
+        \end{align}
+        The convoluted signal
+        \begin{align}
+            y(t) = \frac{(t+1)^3 -(t -1)^3}{3}
+        \end{align}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/NORMALCONVO1.png}
+            \caption{Convoluted signal}
+            \label{fig:enter-label}
+        \end{figure}
+        With shifts 2 and -2 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO1.png}
+            \caption{With shift -2}
+            \label{fig:enter-label}
+        \end{figure}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO2.png}
+            \caption{With shift 2}
+            \label{fig:enter-label}
+        \end{figure}
+        Modified kernel for $t > 0$
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/MODCONVO1.png}
+            \caption{Modified kernel for $t > 0$}
+            \label{fig:enter-label}
+        \end{figure}
+        \item \textbf{Example - 2}
+        \begin{align}
+            x(t) = 2t^3 - t ,\, T = 0.5
+        \end{align}
+        The convoluted signal
+        \begin{align}
+            y(t) = \frac{1}{2}\brak{(t + 0.5)^4 - (t - 0.5)^4} - \frac{1}{2}\brak{(t + 0.5)^2 - (t - 0.5)^2}
+        \end{align}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/NORMALCONVO2.png}
+            \caption{Convoluted signal}
+            \label{fig:enter-label}
+        \end{figure}
+        \newpage
+        With shifts 2 and -2 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO3.png}
+            \caption{With shift -2}
+            \label{fig:enter-label}
+        \end{figure}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO4.png}
+            \caption{With shift 2}
+            \label{fig:enter-label}
+        \end{figure}
+        Modified kernel for $t > 0$
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/MODCONVO2.png}
+            \caption{Modified kernel for $t > 0$}
+            \label{fig:enter-label}
+        \end{figure}
+    \end{enumerate}
+
+    \subsection{Laurent Polynomial}
+    \begin{enumerate}
+        \item \textbf{Example -1}
+        \begin{align}
+            x(t) = t^{-2} ,\, T= 1
+        \end{align}
+        The convoluted signal
+        \begin{align}
+            y(t) = \frac{(t+1)^{-1} -(t -1)^{-1}}{-1}
+        \end{align}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/laur/NORMALCONVO1.png}
+            \caption{Convoluted signal}
+            \label{fig:enter-label}
+        \end{figure}
+        With shifts 2 and -2 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/laur/SHIFTCONVO1.png}
+            \caption{With shift -2}
+            \label{fig:enter-label}
+        \end{figure}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/laur/SHIFTCONVO2.png}
+            \caption{With shift 2}
+            \label{fig:enter-label}
+        \end{figure}
+        Modified kernel for $t > 0$
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/laur/MODCONVO1.png}
+            \caption{Modified kernel for $t > 0$}
+            \label{fig:enter-label}
+        \end{figure}
+    \end{enumerate}
+    
+\end{itemize}
+
+ \end{document}

@@ -1,0 +1,1370 @@
+\documentclass[12pt]{report}
+\usepackage[english]{babel}
+%\usepackage{natbib}
+\usepackage{url}
+\usepackage[utf8x]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{vmargin}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{txfonts}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{gensymb}
+\usepackage{comment}
+\usepackage[breaklinks=true]{hyperref}
+\usepackage{tkz-euclide} 
+%\def\inputGnumericTable{}                           
+\usepackage{xparse}
+\usepackage{booktabs}
+\usepackage{color}                              
+\usepackage{array}                              
+\usepackage{longtable}                          
+\usepackage{calc}                               
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{hhline}                             
+\usepackage{ifthen}                             
+\usepackage{lscape}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{decorations.pathmorphing}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{problem}{Problem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}{Example}[section]
+\newtheorem{definition}[problem]{Definition}
+\newcommand{\BEQA}{\begin{eqnarray}}
+\newcommand{\EEQA}{\end{eqnarray}}
+\newcommand{\define}{\stackrel{\triangle}{=}}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\providecommand{\qfunc}[1]{\ensuremath{Q\left(#1\right)}}
+\providecommand{\sbrak}[1]{\ensuremath{{}\left[#1\right]}}
+\providecommand{\lsbrak}[1]{\ensuremath{{}\left[#1\right.}}
+\providecommand{\rsbrak}[1]{\ensuremath{{}\left.#1\right]}}
+\providecommand{\brak}[1]{\ensuremath{\left(#1\right)}}
+\providecommand{\lbrak}[1]{\ensuremath{\left(#1\right.}}
+\providecommand{\rbrak}[1]{\ensuremath{\left.#1\right)}}
+\providecommand{\cbrak}[1]{\ensuremath{\left\{#1\right\}}}
+\providecommand{\lcbrak}[1]{\ensuremath{\left\{#1\right.}}
+\providecommand{\rcbrak}[1]{\ensuremath{\left.#1\right\}}}
+\newcommand{\sgn}{\mathop{\mathrm{sgn}}}
+\providecommand{\abs}[1]{\left\vert#1\right\vert}
+\providecommand{\res}[1]{\Res\displaylimits_{#1}} 
+\providecommand{\norm}[1]{\left\lVert#1\right\rVert}
+%\providecommand{\norm}[1]{\lVert#1\rVert}
+\providecommand{\mtx}[1]{\mathbf{#1}}
+\providecommand{\mean}[1]{E\left[ #1 \right]}
+\providecommand{\cond}[2]{#1\middle|#2}
+\providecommand{\fourier}{\overset{\mathcal{F}}{ \rightleftharpoons}}
+\providecommand{\ztransform}{\overset{\mathcal{Z}}{ \rightleftharpoons}}
+\newenvironment{amatrix}[1]{%
+  \left(\begin{array}{@{}*{#1}{c}|c@{}}
+}{%
+  \end{array}\right)
+}
+%\providecommand{\hilbert}{\overset{\mathcal{H}}{ \rightleftharpoons}}
+%\providecommand{\system}{\overset{\mathcal{H}}{ \longleftrightarrow}}
+	%\newcommand{\solution}[2]{\textbf{Solution:}{#1}}
+\newcommand{\solution}{\noindent \textbf{Solution: }}
+\newcommand{\cosec}{\,\text{cosec}\,}
+\providecommand{\dec}[2]{\ensuremath{\overset{#1}{\underset{#2}{\gtrless}}}}
+\newcommand{\myvec}[1]{\ensuremath{\begin{pmatrix}#1\end{pmatrix}}}
+\newcommand{\mydet}[1]{\ensuremath{\begin{vmatrix}#1\end{vmatrix}}}
+\newcommand{\myaugvec}[2]{\ensuremath{\begin{amatrix}{#1}#2\end{amatrix}}}
+\providecommand{\rank}{\text{rank}}
+\providecommand{\pr}[1]{\ensuremath{\Pr\left(#1\right)}}
+\providecommand{\qfunc}[1]{\ensuremath{Q\left(#1\right)}}
+	\newcommand*{\permcomb}[4][0mu]{{{}^{#3}\mkern#1#2_{#4}}}
+\newcommand*{\perm}[1][-3mu]{\permcomb[#1]{P}}
+\newcommand*{\comb}[1][-1mu]{\permcomb[#1]{C}}
+\providecommand{\qfunc}[1]{\ensuremath{Q\left(#1\right)}}
+\providecommand{\gauss}[2]{\mathcal{N}\ensuremath{\left(#1,#2\right)}}
+\providecommand{\diff}[2]{\ensuremath{\frac{d{#1}}{d{#2}}}}
+\providecommand{\myceil}[1]{\left \lceil #1 \right \rceil }
+\newcommand\figref{Fig.~\ref}
+\newcommand\tabref{Table~\ref}
+\newcommand{\sinc}{\,\text{sinc}\,}
+\newcommand{\rect}{\,\text{rect}\,}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+%%
+%	%\newcommand{\solution}[2]{\textbf{Solution:}{#1}}
+%\newcommand{\solution}{\noindent \textbf{Solution: }}
+%\newcommand{\cosec}{\,\text{cosec}\,}
+%\numberwithin{equation}{section}
+%\numberwithin{equation}{subsection}
+%\numberwithin{problem}{section}
+%\numberwithin{definition}{section}
+%\makeatletter
+%\@addtoreset{figure}{problem}
+%\makeatother
+
+%\let\StandardTheFigure\thefigure
+\let\vec\mathbf
+%\renewcommand{\thefigure}{\theproblem.\arabic{figure}}
+%\renewcommand{\thefigure}{\theproblem}
+%\setlist[enumerate,1]{before=\renewcommand\theequation{\theenumi.\arabic{equation}}
+%\counterwithin{equation}{enumi}
+
+
+%\renewcommand{\theequation}{\arabic{subsection}.\arabic{equation}}
+
+%\def\putbox#1#2#3{\makebox[0in][l]{\makebox[#1][l]{}\raisebox{\baselineskip}[0in][0in]{\raisebox{#2}[0in][0in]{#3}}}}
+%     \def\rightbox#1{\makebox[0in][r]{#1}}
+%     \def\centbox#1{\makebox[0in]{#1}}
+%     \def\topbox#1{\raisebox{-\baselineskip}[0in][0in]{#1}}
+%     \def\midbox#1{\raisebox{-0.5\baselineskip}[0in][0in]{#1}}
+\newcounter{matchleft}\newcounter{matchright}
+
+\newenvironment{matchtabular}{%
+  \setcounter{matchleft}{0}%
+  \setcounter{matchright}{0}%
+  \tabularx{\textwidth}{%
+    >{\leavevmode\hbox to 1.5em{\stepcounter{matchleft}\arabic{matchleft}.}}X%
+    >{\leavevmode\hbox to 1.5em{\stepcounter{matchright}\alph{matchright})}}X%
+    }%
+}{\endtabularx}
+
+\setmarginsrb{3 cm}{2.5 cm}{3 cm}{2.5 cm}{1 cm}{1.5 cm}{1 cm}{1.5 cm}
+
+\title{Convolution with Rectangular Pulse}								
+% Title
+\author{Group 11}						
+% Author
+\date{05-05-2025}
+% Date
+
+\makeatletter
+\let\thetitle\@title
+\let\theauthor\@author
+\let\thedate\@date
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\theauthor}
+\lhead{\thetitle}
+\cfoot{\thepage}
+
+\renewcommand{\thesection}{\arabic{section}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{titlepage}
+	\centering
+    \vspace*{0.5 cm}
+   % \includegraphics[scale = 0.075]{bsulogo.png}\\[1.0 cm]	% University Logo
+\begin{center}    \textsc{\Large Differential Equations and Transform Techniques}\\[2.0 cm]	\end{center}
+	\textsc{\Large Group Quiz}\\[0.5 cm]				% Course Code
+	\rule{\linewidth}{0.2 mm} \\[0.4 cm]
+	{ \huge \bfseries \thetitle}\\
+	\rule{\linewidth}{0.2 mm} \\[1.5 cm]
+	
+	\begin{minipage}{0.4\textwidth}
+		\begin{flushleft} \large
+		%	\emph{Submitted To:}\\
+		%	Name\\
+          % Affiliation\\
+           %contact info\\
+			\end{flushleft}
+			\end{minipage}~
+			\begin{minipage}{0.4\textwidth}
+            
+			\begin{flushright} \large
+			\emph{Group 11}
+		\end{flushright}
+           
+	\end{minipage}\\[2 cm]
+    % \begin{figure}[H]
+    %     \centering
+    %     \includegraphics[width=0.8\linewidth]{images/Horizontallogo.png}
+    %     \label{fig:enter-label}
+    % \end{figure}
+    
+    
+    
+    
+	
+\end{titlepage}
+
+
+\section*{Introduction}
+Convolution is a fundamental mathematical operation that plays a crucial role in signal processing, systems theory, and various engineering applications. It describes how an input signal is transformed by a system, represented by its impulse response or kernel function. Mathematically, the convolution of two functions $f(t)$ and $h(t)$ is defined as:
+\begin{align*}
+    y\brak{t} = \brak{f\ast h}\brak{x} = \int_{-\infty}^{\infty}f\brak{\tau}h\brak{t-\tau}d\tau
+\end{align*}
+
+This operation effectively combines two functions to produce a third function that represents how the shape of one is modified by the other. Intuitively, convolution can be understood as a weighted average of the input signal $f(t)$, where the weights are determined by the kernel function $h(t)$.
+
+In this comprehensive analysis, we explore the convolution of various signal types with rectangular kernels. We examine how different input signals-including algebraic functions, trigonometric functions (sine and cosine), exponential functions, logarithmic functions, inverse trigonometric functions, and Gaussian distributions-behave when convolved with rectangular kernels. For each signal type, we derive analytical solutions and analyse the system's response.
+
+Additionally, we investigate how modifications to the rectangular kernel affect the convolution output. Specifically, we consider:
+\begin{enumerate}
+    \item A causal kernel that is active only for positive time ($t > 0$)
+    \item A time-shifted kernel centered at $\tau_0$ instead of the origin
+\end{enumerate}
+
+These modifications provide insights into practical system behaviours such as causality, time delay, and phase shifts. Through mathematical derivations and visual representations, we demonstrate how convolution transforms signals and how kernel modifications alter these transformations.
+
+The analysis presented here serves as a foundation for understanding more complex systems and signal processing applications, including filtering, smoothing, and system response characterisation. By examining diverse signal types and kernel modifications, we build a comprehensive framework for predicting how signals are transformed when passing through linear time-invariant systems.
+
+\section*{Exponential Function}
+\subsection*{Analytical Solution}
+
+The convolution is defined as
+\[
+(f * h)(t) = \int_{-\infty}^{\infty} f(\tau) h(t-\tau) \, d\tau
+\]
+Using the \textbf{commutativity of convolution}, we can write:
+\[
+(f * h)(t) = \int_{-\infty}^{\infty} h(\tau) f(t-\tau) \, d\tau
+\]
+
+If \( h(\tau) \) is nonzero only in \( [-T, T] \), the limits reduce:
+\[
+y(t) = \int_{-T}^{T} f(t-\tau) \, d\tau
+\]
+Given \( f(t) = e^{a t} \), we have:
+\[
+f(t-\tau) = e^{at} e^{-a\tau}
+\Rightarrow
+y(t) = e^{at} \int_{-T}^{T} e^{-a\tau} \, d\tau
+\]
+Evaluating:
+\[
+\int_{-T}^{T} e^{-a\tau} \, d\tau = \left[ \frac{e^{-a\tau}}{-a} \right]_{-T}^{T} = \frac{1}{a}(e^{aT} - e^{-aT})
+\]
+Thus,
+\[
+\boxed{y(t) = e^{at} \cdot \frac{1}{a}(e^{aT} - e^{-aT})}
+\]
+
+\subsection*{Convolution with Causal Kernel}
+
+When the kernel is causal:
+\[
+h_{\text{causal}}(t) =
+\begin{cases}
+1, & 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+then,
+\[
+y_{\text{causal}}(t) = \int_{0}^{T} f(t-\tau) \, d\tau
+= e^{at} \int_0^T e^{-a\tau} \, d\tau = e^{at} \cdot \frac{1}{a}(1 - e^{-aT})
+\]
+\[
+\boxed{y_{\text{causal}}(t) = e^{at} \cdot \frac{1}{a}(1 - e^{-aT})}
+\]
+
+\subsection*{Convolution with Shifted Kernel}
+
+If the kernel is shifted by \(\tau_0\), then:
+\[
+h_{\text{shifted}}(t) =
+\begin{cases}
+1, & \tau_0 - T \leq t \leq \tau_0 + T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+The convolution becomes:
+\[
+y_{\text{shifted}}(t) = \int_{\tau_0 - T}^{\tau_0 + T} f(t-\tau) \, d\tau
+= e^{at} \int_{\tau_0 - T}^{\tau_0 + T} e^{-a\tau} \, d\tau
+\]
+\[
+= e^{at} \cdot \frac{1}{a}(e^{-a(\tau_0 - T)} - e^{-a(\tau_0 + T)})
+\]
+\[
+\boxed{y_{\text{shifted}}(t) = e^{at} \cdot \frac{1}{a}(e^{-a(\tau_0 - T)} - e^{-a(\tau_0 + T)})}
+\]
+
+\subsection*{Correct Visual Analysis of Kernel Effects}
+
+\subsubsection*{Symmetric Kernel \([-T, T]\)}
+The kernel is symmetric, but the signal \( f(t) = e^{at} \) is not. Therefore, the convolution output is not symmetric. The output grows exponentially due to the \( e^{at} \) factor and is scaled by a symmetric integral.
+
+\subsubsection*{Causal Kernel \([0, T]\)}
+The output is zero for \( t < 0 \) since there is no overlap. After \(t=0 \), the response grows exponentially but is scaled differently compared to the symmetric kernel. This models a system with a causal response.
+
+\subsubsection*{Shifted Kernel \([\tau_0 - T, \tau_0 + T]\)}
+Shifting the kernel changes the bounds of integration and alters the scaling factor. However, the result is still exponential in time. It does not shift the output in time but rather changes its amplitude. For time-shifting the output itself, the input \( f \) must be time-shifted.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{exponential.png}
+\end{figure}
+
+\section*{Logarithmic}
+\subsection*{Analytical Solution}
+Since \( h(t-\tau) \) is nonzero only when \( -T \leq t-\tau \leq T \), it follows that:
+\[
+t-T \leq \tau \leq t+T
+\]
+Thus, the convolution becomes:
+\[
+y(t) = \int_{t-T}^{t+T} \log \tau \, d\tau
+\]
+
+Using the integral:
+\[
+\int \log \tau \, d\tau = \tau \log \tau - \tau + C
+\]
+We obtain:
+\[
+y(t) = \left[ \tau \log \tau - \tau \right]_{t-T}^{t+T}
+\]
+Expanding:
+\[
+y(t) = (t+T)\log(t+T) - (t+T) - (t-T)\log(t-T) + (t-T)
+\]
+Simplifying:
+\[
+\boxed{y(t) = (t+T)\log(t+T) - (t-T)\log(t-T) - 2T}
+\]
+
+\subsection*{Behavior Analysis for Different \( T \)}
+\textbf{Near \( t=0 \)}: \( \log 0 \) is undefined; restrict domain to \( t > T \).
+\begin{itemize}
+    \item \textbf{Small \( T \)}: Localized smoothing around \( t \). Mean squared error between analytical and simulated plots: 0.00206248319793766
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{log1.png}
+    \end{figure}
+    
+    \item \textbf{Large \( T \)}: Broad averaging, heavy smoothing. Mean squared error between analytical and simulated plots: 0.14497976045750576
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{log2.png}
+    \end{figure}
+   
+\end{itemize}
+
+\subsection*{Modifications}
+
+\subsubsection*{(a) Kernel Considering Only \( t>0 \)}
+
+Modified kernel:
+\[
+h(t) =
+\begin{cases}
+1, & 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+Nonzero range:
+\[
+t-T \leq \tau \leq t
+\]
+
+Thus:
+\[
+y(t) = \int_{t-T}^{t} \log \tau \, d\tau
+\]
+
+Evaluating:
+\[
+y(t) = \left[ \tau \log \tau - \tau \right]_{t-T}^{t}
+\]
+\[
+y(t) = t\log t - t - (t-T)\log(t-T) + (t-T)
+\]
+Simplifying:
+\[
+\boxed{y(t) = t\log t - (t-T)\log(t-T) - T}
+\]
+
+\textbf{Impact:} The system becomes \textit{causal}, depending only on past values.
+
+\subsubsection*{(b) Shifted Kernel by \( \tau_0 \)}
+
+Shifted kernel \( h(t-\tau_0) \) is nonzero when:
+\[
+\tau_0-T \leq t \leq \tau_0+T
+\]
+
+In convolution:
+\[
+y(t) = \int_{t-\tau_0-T}^{t-\tau_0+T} \log \tau \, d\tau
+\]
+
+Evaluating:
+\[
+y(t) = \left[ \tau \log \tau - \tau \right]_{t-\tau_0-T}^{t-\tau_0+T}
+\]
+\[
+y(t) = (t-\tau_0+T)\log(t-\tau_0+T) - (t-\tau_0+T) - (t-\tau_0-T)\log(t-\tau_0-T) + (t-\tau_0-T)
+\]
+Simplifying:
+\[
+\boxed{y(t) = (t-\tau_0+T)\log(t-\tau_0+T) - (t-\tau_0-T)\log(t-\tau_0-T) - 2T}
+\]
+
+\textbf{Impact:} Introducing a shift \( \tau_0 \) causes a \textit{time delay} in the output.
+
+\subsection*{Summary}
+
+\begin{itemize}
+    \item Original convolution averages symmetrically.
+    \item Modified kernel (\( t>0 \)) yields a causal system.
+    \item Shifting the kernel results in delayed outputs, significant in time-delayed systems.
+    \item Care must be taken near \( t=0 \) due to \( \log 0 \) being undefined.
+\end{itemize}
+
+\section*{Algebraic Functions}
+\subsection*{Integral Approach}
+\begin{itemize}
+    \item In this, assume the function to be an algebraic function of order n
+    \begin{align}
+        f\brak{t} = \sum_{i} a_it^i 
+    \end{align}
+    \item The Kernal $h\brak{t}$ given in the Problem Statement is 
+    \[
+    h(t) = 
+    \begin{cases}
+    1 & \text{if } -T \leq t \leq T \\
+    0 & \text{otherwise}
+    \end{cases}
+    \]
+    \item The limits for $h(t - \tau)$ where $\tau$ is variable
+    \begin{align}
+        -T \leq t - \tau \leq T\\
+        -T - t \leq -\tau \leq T - t\\
+        t - T \leq \tau \leq T + t
+    \end{align}
+    \begin{enumerate}
+        \item The function to be convoluted
+        \begin{align}
+        f(t) = \sum_i^{(0,n)}a_it^i
+        \end{align}
+        \item The convolution of the signal is as follows
+        \begin{align}
+            y(t) &= \int_{-\infty}^{\infty} f(\tau)h(t - \tau)\,d\tau\\
+            &= \int_{t-T}^{t+T} \sum_i^{(0,n)}a_i\tau^i\,d\tau \\
+            &= \sbrak{\sum_i^{(0,n)}\frac{a_i}{i + 1}t^{i + 1}}_{t - T}^{t + T}\\
+            &= \sum_i^{(0,n)}\frac{a_i}{i + 1}\sbrak{(t + T)^{i + 1} - (t - T)^{i + 1}}
+        \end{align}
+    \end{enumerate}
+    \subsection*{Modified kernel for $t > 0$}
+    \begin{itemize}
+        \item In the original problem, we had a rectangular kernel that was 1 between -T and T, and 0 elsewhere. This means the kernel was symmetric around zero.
+        \item Now, we're asked to modify the kernel to only consider the positive part (t > 0). This gives us a kernel that is:
+        \begin{enumerate}
+            \item 1 when t is between 0 and T
+            \item 0 everywhere else
+        \end{enumerate}
+        This changes our convolution result in several important ways:
+        \begin{enumerate}
+            \item \textbf{Integration range is halved:}\\
+            Instead of integrating from (t-T) to (t+T) as in the original problem, we now only integrate from (t-T) to t. This means we're considering a smaller portion of the input function.
+            \item \textbf{Asymmetric response:}\\ The original kernel gave us a symmetric integration window around t, but now we're only looking at the past values of the input function (from t-T up to the current time t). The future values (from t to t+T) no longer contribute.
+            \item \textbf{Smaller output magnitude:} Since we're integrating over a window of size T instead of 2T, the output values will generally be smaller.
+        \end{enumerate}
+        \item The original kernel is:
+        $$h(t) = \begin{cases}
+        1 & \text{if } -T \leq t \leq T \\
+        0 & \text{otherwise}
+        \end{cases}$$
+        \item The modified kernel that only considers t > 0 becomes:
+            $$h_{\text{mod}}(t) = \begin{cases}
+            1 & \text{if } 0 < t \leq T \\
+            0 & \text{otherwise}
+    \end{cases}$$
+        \item For the convolution with the algebraic function $f(t) = \sum_i a_it^i$, we need to find:
+$$y_{\text{mod}}(t) = \int_{-\infty}^{\infty} f(\tau)h_{\text{mod}}(t - \tau)\,d\tau$$
+
+The limits for $h_{\text{mod}}(t - \tau)$ where $\tau$ is variable:
+\begin{itemize}
+    \item For $h_{\text{mod}}(t - \tau)$ to be 1, we need: $0 < t - \tau \leq T$
+    \item This gives us: $t - T \leq \tau < t$
+\end{itemize}
+
+Therefore:
+$$y_{\text{mod}}(t) = \int_{t-T}^{t} \sum_i^{(0,n)}a_i\tau^i\,d\tau$$
+
+Computing this integral:
+$$y_{\text{mod}}(t) = \left[\sum_i^{(0,n)}\frac{a_i}{i + 1}\tau^{i + 1}\right]_{t-T}^{t} = \sum_i^{(0,n)}\frac{a_i}{i + 1}[t^{i + 1} - (t - T)^{i + 1}]$$
+    \end{itemize}
+    \subsection*{Shifted kernel by time $\tau_0$}
+    For this part, we shift the original kernel by a time $\tau_0$. This means the kernel is now:
+\begin{itemize}
+    \item 1 when $t$ is between $(\tau_0-T)$ and $(\tau_0+T)$
+    \item 0 everywhere else
+\end{itemize}
+
+The effect of this shift on the convolution:
+\begin{enumerate}
+    \item \textbf{Time delay}: The entire output signal is delayed by $\tau_0$. If the original output was $y(t)$, the new output is essentially $y(t-\tau_0)$.
+    
+    \item \textbf{Integration limits shift}: Instead of integrating from $(t-T)$ to $(t+T)$, we now integrate from $(t-\tau_0-T)$ to $(t-\tau_0+T)$.
+    
+    \item \textbf{Shape preservation}: While the timing changes, the overall shape and character of the response remain the same, just shifted in time.
+    The shifted kernel is: 
+$$h_{\text{shift}}(t) = \begin{cases} 
+1 & \text{if } -T \leq t - \tau_0 \leq T \\
+0 & \text{otherwise} 
+\end{cases}$$
+
+Which can be written as: 
+$$h_{\text{shift}}(t) = \begin{cases} 
+1 & \text{if } \tau_0 - T \leq t \leq \tau_0 + T \\
+0 & \text{otherwise} 
+\end{cases}$$
+
+For the convolution:
+$$y_{\text{shift}}(t) = \int_{-\infty}^{\infty} f(\tau)h_{\text{shift}}(t - \tau)\,d\tau$$
+
+The limits for $h_{\text{shift}}(t - \tau)$:
+\begin{itemize}
+    \item For $h_{\text{shift}}(t - \tau)$ to be 1, we need: $-T \leq (t - \tau) - \tau_0 \leq T$
+    \item This gives us: $t - \tau_0 - T \leq \tau \leq t - \tau_0 + T$
+\end{itemize}
+
+Therefore:
+$$y_{\text{shift}}(t) = \int_{t-\tau_0-T}^{t-\tau_0+T} \sum_i^{(0,n)}a_i\tau^i\,d\tau$$
+
+Computing this integral:
+$$y_{\text{shift}}(t) = \left[\sum_i^{(0,n)}\frac{a_i}{i + 1}\tau^{i + 1}\right]_{t-\tau_0-T}^{t-\tau_0+T} = \sum_i^{(0,n)}\frac{a_i}{i + 1}[(t-\tau_0+T)^{i + 1} - (t-\tau_0-T)^{i + 1}]$$
+\end{enumerate}
+    
+\subsection*{Plots}
+    \begin{enumerate}
+        \item \textbf{Example -1}
+        \begin{align}
+            x(t) = t^2 ,\, T= 1
+        \end{align}
+        The convoluted signal
+        \begin{align}
+            y(t) = \frac{(t+1)^3 -(t -1)^3}{3}
+        \end{align}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/NORMALCONVO1.png}
+            \caption{Convoluted signal}
+            \label{fig:enter-label}
+        \end{figure}
+        With shifts 2 and -2 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO1.png}
+            \caption{With shift-2}
+            \label{fig:enter-label}
+        \end{figure}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO2.png}
+            \caption{With shift-2}
+            \label{fig:enter-label}
+        \end{figure}
+        Modified kernel for $t > 0$
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/MODCONVO1.png}
+            \caption{Modified kernel for $t > 0$}
+            \label{fig:enter-label}
+        \end{figure}
+        \item \textbf{Example - 2}
+        \begin{align}
+            x(t) = 2t^3 - t ,\, T = 0.5
+        \end{align}
+        The convoluted signal
+        \begin{align}
+            y(t) = \frac{1}{2}\brak{(t + 0.5)^4 - (t - 0.5)^4} - \frac{1}{2}\brak{(t + 0.5)^2 - (t - 0.5)^2}
+        \end{align}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/NORMALCONVO2.png}
+            \caption{Convoluted signal}
+            \label{fig:enter-label}
+        \end{figure}
+        \newpage
+        With shifts 2 and -2 
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO3.png}
+            \caption{With shift-2}
+            \label{fig:enter-label}
+        \end{figure}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/SHIFTCONVO4.png}
+            \caption{With shift 2}
+            \label{fig:enter-label}
+        \end{figure}
+        Modified kernel for $t > 0$
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{figs/poly/MODCONVO2.png}
+            \caption{Modified kernel for $t > 0$}
+            \label{fig:enter-label}
+        \end{figure}
+    \end{enumerate}
+
+\end{itemize}
+
+\subsection*{Laplace Transform}
+\quad In addition to the integral Approach, we can also solve these problems using the Laplace transform
+For a function, $f(t)$, the Laplace transform $F(s)$ is 
+\begin{align}
+    F(s) = \mathcal{L}\{f(t)\} = \int_{-\infty}^{\infty} e^{-st}f(t)\,dt
+\end{align}
+\textbf{Step 1: Define the Laplace Transforms}
+
+The Laplace transform of the rectangular kernel $h(t)$ is:
+\begin{align}
+\mathcal{L}\{h(t)\} &= H(s) = \int_{-T}^{T} e^{-st} \, dt \\
+&= \left[ \frac{-1}{s}e^{-st} \right]_{-T}^{T} \\
+&= \frac{1}{s}(e^{sT} - e^{-sT}) \\
+&= \frac{2\sinh(sT)}{s}
+\end{align}
+
+For $f(t) = \sum_{i=-n}^{n} a_i t^i$, we need to find the Laplace transform of each term:
+
+\textbf{For positive powers ($i > 0$):}
+\begin{equation}
+\mathcal{L}\{t^i\} = \frac{i!}{s^{i+1}} \quad \text{for integer } i > 0
+\end{equation}
+
+\textbf{For the constant term ($i = 0$):}
+\begin{equation}
+\mathcal{L}\{a_0\} = \frac{a_0}{s}
+\end{equation}
+
+\textbf{For negative powers ($i < 0$):}
+These require special consideration as standard Laplace transforms don't directly apply due to singularities at $t=0$.
+
+\textbf{Step 2: Apply the Convolution Theorem}
+
+For terms where the Laplace transform exists:
+\begin{equation}
+Y(s) = F(s) \times H(s) = \left(\sum_{i=0}^{n} a_i\mathcal{L}\{t^i\}\right) \times \frac{2\sinh(sT)}{s}
+\end{equation}
+
+Let's expand for each non-negative power:
+
+\begin{align}
+Y_0(s) &= \frac{a_0}{s} \times \frac{2\sinh(sT)}{s} = \frac{2a_0\sinh(sT)}{s^2} \\
+Y_1(s) &= \frac{a_1}{s^2} \times \frac{2\sinh(sT)}{s} = \frac{2a_1\sinh(sT)}{s^3} \\
+Y_2(s) &= \frac{2a_2}{s^3} \times \frac{2\sinh(sT)}{s} = \frac{4a_2\sinh(sT)}{s^4}
+\end{align}
+
+And generally for $i > 0$:
+\begin{equation}
+Y_i(s) = \frac{i!a_i}{s^{i+1}} \times \frac{2\sinh(sT)}{s} = \frac{2i!a_i\sinh(sT)}{s^{i+2}}
+\end{equation}
+
+\textbf{Step 3: Inverse Laplace Transform}
+
+We can rewrite $\sinh(sT)$ as $\frac{e^{sT} - e^{-sT}}{2}$, so:
+
+\begin{equation}
+Y_i(s) = i!a_i\left(\frac{e^{sT}}{s^{i+2}} - \frac{e^{-sT}}{s^{i+2}}\right)
+\end{equation}
+
+For each term, we apply the shifting property of Laplace transforms:
+\begin{align}
+\mathcal{L}^{-1}\{e^{sT}F(s)\} &= f(t-T) \\
+\mathcal{L}^{-1}\{e^{-sT}F(s)\} &= f(t+T)
+\end{align}
+
+For $i = 0$:
+\begin{equation}
+y_0(t) = a_0\left[(t-T) - (t+T)\right]
+\end{equation}
+
+For $i = 1$:
+\begin{equation}
+y_1(t) = a_1\left[\frac{(t-T)^2}{2} - \frac{(t+T)^2}{2}\right]
+\end{equation}
+
+For general $i > 0$:
+\begin{equation}
+y_i(t) = a_i\left[\frac{(t-T)^{i+1}}{(i+1)} - \frac{(t+T)^{i+1}}{(i+1)}\right]
+\end{equation}
+
+\textbf{Step 4: Handling Negative Powers}
+
+For negative powers ($i < 0$), direct integration of the convolution integral is more practical:
+
+\begin{equation}
+y_{-i}(t) = \int_{t-T}^{t+T} a_{-i}\tau^{-i} \, d\tau
+\end{equation}
+
+For $i = - 1$ (handling $t^{-1}$):
+\begin{align}
+y_{-1}(t) &= a_{-1}\int_{t-T}^{t+T} \tau^{-1} \, d\tau \\
+&= a_{-1}[\ln|\tau|]_{t-T}^{t+T} \\
+&= a_{-1}\ln\left|\frac{t+T}{t-T}\right|
+\end{align}
+
+For $i > 1$ (handling $t^{-i}$):
+\begin{align}
+y_{-i}(t) &= a_{-i}\int_{t-T}^{t+T} \tau^{-i} \, d\tau \\
+&= a_{-i}\left[\frac{\tau^{-i+1}}{-i+1}\right]_{t-T}^{t+T} \\
+&= \frac{a_{-i}}{(-i+1)}\left[(t+T)^{-i+1} - (t-T)^{-i+1}\right]
+\end{align}
+
+Note: For $t^{-i}$ where $i \geq 2$, we need to be careful about the domain as these functions have singularities at $t=0$.
+
+\textbf{Step 5: Complete Solution}
+
+The complete convolution result is the sum of all components:
+
+\begin{equation}
+y(t) = \sum_{i=-n}^{n} y_i(t)
+\end{equation}
+
+Where:
+\begin{itemize}
+\item For $i > 0$: $y_i(t) = a_i\left[\frac{(t-T)^{i+1}}{(i+1)} - \frac{(t+T)^{i+1}}{(i+1)}\right]$
+\item For $i = 0$: $y_0(t)$ as defined above
+\item For $i = -1$: $y_{-1}(t) = a_{-1}\ln\left|\frac{t+T}{t-T}\right|$
+\item For $i < -1$: $y_{i}(t) = \frac{a_{i}}{(i+1)}\left[(t+T)^{i+1} - (t-T)^{i+1}\right]$
+\end{itemize}
+
+\subsection*{Analysis of Modified Scenarios}
+
+\subsection*{Modified kernel for $t > 0$}
+
+Let's consider the modified kernel that only exists for $t > 0$:
+\begin{equation}
+h'(t) = 
+\begin{cases}
+1, & \text{for } 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\end{equation}
+
+\textbf{Laplace Transform of the Modified Kernel}
+\begin{align}
+\mathcal{L}\{h'(t)\} &= H'(s) = \int_{0}^{T} e^{-st} \, dt \\
+&= \left[ \frac{-1}{s}e^{-st} \right]_{0}^{T} \\
+&= \frac{1}{s}(1 - e^{-sT})
+\end{align}
+
+\textbf{Convolution in Laplace Domain}
+For each term in our polynomial input, we have:
+\begin{equation}
+Y'_i(s) = \mathcal{L}\{t^i\} \times H'(s) = \frac{i!a_i}{s^{i+1}} \times \frac{1-e^{-sT}}{s} = \frac{i!a_i(1-e^{-sT})}{s^{i+2}}
+\end{equation}
+
+\textbf{Inverse Laplace Transform}
+We can rewrite this as:
+\begin{equation}
+Y'_i(s) = \frac{i!a_i}{s^{i+2}} - \frac{i!a_i e^{-sT}}{s^{i+2}}
+\end{equation}
+
+Applying the inverse Laplace transform:
+\begin{align}
+\mathcal{L}^{-1}\left\{\frac{i!a_i}{s^{i+2}}\right\} &= a_i\frac{t^{i+1}}{(i+1)!} \times i! = a_i\frac{t^{i+1}}{i+1} \\
+\mathcal{L}^{-1}\left\{\frac{i!a_i e^{-sT}}{s^{i+2}}\right\} &= a_i\frac{(t-T)^{i+1}}{i+1}
+\end{align}
+
+For $i \geq 0$, the time-domain response is:
+\begin{equation}
+y'_i(t) = a_i\frac{t^{i+1}}{i+1} - a_i\frac{(t-T)^{i+1}}{i+1}
+\end{equation}
+
+Which can be written as:
+\begin{equation}
+y'_i(t) = 
+\begin{cases}
+a_i\frac{t^{i+1}}{i+1}, & \text{for } 0 \leq t < T \\
+a_i\frac{t^{i+1} - (t-T)^{i+1}}{i+1}, & \text{for } t \geq T
+\end{cases}
+\end{equation}
+
+For negative powers ($i < 0$), we can use direct integration:
+\begin{equation}
+y'_i(t) = \int_{t-T}^{t} a_i\tau^i \, d\tau \quad \text{for } t > T
+\end{equation}
+
+Which gives:
+
+For $ i < -1$
+\begin{equation}
+y'_i(t) = 
+\begin{cases}
+\int_{0}^{t} a_i\tau^i \, d\tau = \frac{a_i t^{i+1}}{i+1}, & \text{for } 0 < t < T \\
+\int_{t-T}^{t} a_i\tau^i \, d\tau = \frac{a_i}{i+1}[t^{i+1} - (t-T)^{i+1}], & \text{for } t \geq T
+\end{cases}
+\end{equation}
+
+For $i = - 1$ (handling $t^{-1}$):
+\begin{align}
+y_{-1}(t) &= a_{-1}\int_{t-T}^{t+T} \tau^{-1} \, d\tau \\
+&= a_{-1}[\ln|\tau|]_{t-T}^{t+T} \\
+&= a_{-1}\ln\left|\frac{t+T}{t-T}\right|
+\end{align}
+
+This confirms that the modified kernel makes the system causal - the output at time $t$ depends only on past values of the input, specifically from $t-T$ to $t$.
+
+\subsection*{Shifted kernel by time $\tau_0$}
+
+Consider a time-shifted rectangular kernel:
+\begin{equation}
+h''(t) = h(t - \tau_0) = 
+\begin{cases}
+1, & \text{for } -T+\tau_0 \leq t \leq T+\tau_0 \\
+0, & \text{otherwise}
+\end{cases}
+\end{equation}
+
+\textbf{Laplace Transform of the Shifted Kernel}
+Using the time-shifting property of Laplace transforms:
+\begin{equation}
+\mathcal{L}\{h(t-\tau_0)\} = e^{-s\tau_0}H(s) = e^{-s\tau_0}\frac{2\sinh(sT)}{s}
+\end{equation}
+
+\textbf{Convolution in Laplace Domain}
+For each term in our polynomial:
+\begin{equation}
+Y''_i(s) = \mathcal{L}\{t^i\} \times H''(s) = \frac{i!a_i}{s^{i+1}} \times e^{-s\tau_0}\frac{2\sinh(sT)}{s} = \frac{2i!a_i e^{-s\tau_0}\sinh(sT)}{s^{i+2}}
+\end{equation}
+
+We can rewrite this using $\sinh(sT) = \frac{e^{sT} - e^{-sT}}{2}$:
+\begin{equation}
+Y''_i(s) = i!a_i\left(\frac{e^{-s\tau_0+sT}}{s^{i+2}} - \frac{e^{-s\tau_0-sT}}{s^{i+2}}\right) = i!a_i\left(\frac{e^{-s(\tau_0-T)}}{s^{i+2}} - \frac{e^{-s(\tau_0+T)}}{s^{i+2}}\right)
+\end{equation}
+
+\textbf{Inverse Laplace Transform}
+Using the time-shifting property for the inverse transform:
+\begin{align}
+\mathcal{L}^{-1}\left\{\frac{e^{-s(\tau_0-T)}}{s^{i+2}}\right\} &= \frac{(t-(\tau_0-T))^{i+1}}{(i+1)!}) \\
+\mathcal{L}^{-1}\left\{\frac{e^{-s(\tau_0+T)}}{s^{i+2}}\right\} &= \frac{(t-(\tau_0+T))^{i+1}}{(i+1)!})
+\end{align}
+
+Therefore, for $i \geq 0$:
+\begin{equation}
+y''_i(t) = a_i\left[\frac{(t-\tau_0+T)^{i+1}}{i+1} - \frac{(t-\tau_0-T)^{i+1}}{i+1}\right]
+\end{equation}
+
+This can be simplified into regions:
+\begin{equation}
+y''_i(t) = 
+\begin{cases}
+0, & \text{for } t < \tau_0-T \\
+a_i\frac{(t-\tau_0+T)^{i+1}}{i+1}, & \text{for } \tau_0-T \leq t < \tau_0+T \\
+a_i\frac{(t-\tau_0+T)^{i+1} - (t-\tau_0-T)^{i+1}}{i+1}, & \text{for } t \geq \tau_0+T
+\end{cases}
+\end{equation}
+
+For negative powers ($i < 0$), using direct integration:
+\begin{equation}
+y''_i(t) = \int_{t-T-\tau_0}^{t+T-\tau_0} a_i\tau^i \, d\tau
+\end{equation}
+
+For $i = -1$:
+\begin{equation}
+y''_{-1}(t) = a_{-1}\ln\left|\frac{t+T-\tau_0}{t-T-\tau_0}\right|
+\end{equation}
+
+For $i < -1$:
+\begin{equation}
+y''_i(t) = \frac{a_i}{i+1}\left[(t+T-\tau_0)^{i+1} - (t-T-\tau_0)^{i+1}\right]
+\end{equation}
+
+\subsection*{Conclusion}
+We have derived the complete analytical convolution of a polynomial signal $f(t) = \sum_{i=-n}^{n} a_i t^i$ with a rectangular kernel using Laplace transform methods. We've shown how modifications to the kernel affect the system's behaviour, particularly regarding causality and time-delay characteristics.
+
+The approach demonstrates the power of Laplace transform techniques in handling complex convolution problems, especially when dealing with piecewise functions and systems with time delays.
+
+
+\section*{Trigonometric Functions}
+
+\subsection*{Mathematical Analysis}
+The convolution integral is:
+\[
+y(t) = \int_{-\infty}^{\infty} \sin(\omega \tau) h(t - \tau) \, d\tau
+\]
+Since \( h(t - \tau) = 1 \) when \( -T \leq t - \tau \leq T \), the limits reduce to \( \tau \in [t - T, t + T] \). Substituting \( f(\tau) = \sin(\omega \tau) \):
+\[
+y(t) = \int_{t-T}^{t+T} \sin(\omega \tau) \, d\tau
+\]
+Integrate \( \sin(\omega \tau) \):
+\[
+y(t) = \left[ -\frac{\cos(\omega \tau)}{\omega} \right]_{t-T}^{t+T} = \frac{-\cos(\omega (t + T)) + \cos(\omega (t - T))}{\omega}
+\]
+Using the identity \( \cos(A - B) - \cos(A + B) = 2\sin(A)\sin(B) \):
+\[
+y(t) = \frac{2}{\omega} \sin(\omega T) \sin(\omega t)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude scaling: \( \frac{2}{\omega} \sin(\omega T) \).
+    \item Notch frequencies occur at \( \omega T = n\pi \) (\( n \in \mathbb{Z} \)), where \( y(t) = 0 \).
+    \item Symmetric kernel preserves phase; no time delay.
+\end{itemize}
+
+\subsubsection*{Part (a): Causal Kernel \( h_a(t) \)}
+The modified kernel is:
+\[
+h_a(t) = 
+\begin{cases} 
+1, & 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+The convolution integral becomes:
+\[
+y_a(t) = \int_{t-T}^{t} \sin(\omega \tau) \, d\tau
+\]
+Evaluate the integral:
+\[
+y_a(t) = \left[ -\frac{\cos(\omega \tau)}{\omega} \right]_{t-T}^{t} = \frac{-\cos(\omega t) + \cos(\omega (t - T))}{\omega}
+\]
+Apply the identity \( \cos(A - B) - \cos(A) = 2\sin\left(A - \frac{B}{2}\right)\sin\left(\frac{B}{2}\right) \):
+\[
+y_a(t) = \frac{2}{\omega} \sin\left(\frac{\omega T}{2}\right) \sin\left(\omega t - \frac{\omega T}{2}\right)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude reduced by \( \sin\left(\frac{\omega T}{2}\right) \). Notches at \( \omega = \frac{2n\pi}{T} \).
+    \item Phase shift: \( -\frac{\omega T}{2} \), equivalent to a time delay of \( \frac{T}{2} \).
+    \item Causal kernel halves the integration window, altering both amplitude and phase.
+\end{itemize}
+
+\subsubsection*{Part (b): Shifted Kernel \( h_b(t) = h(t - \tau_0) \)}
+The shifted kernel changes the integration limits to \( \tau \in [t - \tau_0 - T, t - \tau_0 + T] \):
+\[
+y_b(t) = \int_{t-\tau_0 - T}^{t-\tau_0 + T} \sin(\omega \tau) \, d\tau
+\]
+Following steps similar to the original convolution:
+\[
+y_b(t) = \frac{2}{\omega} \sin(\omega T) \sin\left(\omega (t - \tau_0)\right)
+\]
+\textbf{Analysis:}
+\begin{enumerate}
+    \item Amplitude Preservation - The amplitude of the output remains \( \frac{2}{\omega} \sin(\omega T) \), identical to the original convolution. The shift \( \tau_0 \) does not alter the magnitude.
+    \item Phase Shift - The term \( \sin\left(\omega(t - \tau_0)\right) \) introduces:
+\begin{itemize}
+    \item A \textbf{time delay} of \( \tau_0 \) seconds in the output.
+    \item A \textbf{linear phase shift} of \( -\omega \tau_0 \) radians.
+\end{itemize}
+    \item Linear Time-Invariant (LTI) Systems
+\begin{itemize}
+    \item Demonstrates \textbf{time invariance}: Shifting the input by \( \tau_0 \) shifts the output equally.
+    \item Mathematically: If \( f(t) \to y(t) \), then \( f(t - \tau_0) \to y(t - \tau_0) \).
+\end{itemize}
+\end{enumerate}
+
+\subsection*{Conclusion}
+\begin{itemize}
+    \item \textbf{Shift Impact}: Introduces a time delay \( \tau_0 \) without altering amplitude or notch frequencies.
+    \item \textbf{Significance}: Essential for modelling delays, ensuring causality, and analysing phase effects in LTI systems.
+    \item \textbf{Key Insight}: The linear phase shift \( -\omega \tau_0 \) preserves waveform fidelity, crucial for timing-sensitive applications.
+\end{itemize}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{1.png}
+  \caption{Original convolution. $\omega = \pi$, $T = 0.5$}
+  \label{fig:original-convolution}
+\end{figure}
+
+\begin{figure}[H]
+   \centering
+   omega = $\pi$  \quad
+T = 0.5    
+   \includegraphics[width=0.7\linewidth]{2.png}
+   \caption{part a. $\omega = \pi$, $T = 0.5$}
+\end{figure}
+
+\begin{figure}[H]
+   \centering
+   omega = $\pi$  \quad
+T = 0.5    \quad $\tau_0 = 3.2$
+   \includegraphics[width=0.7\linewidth]{3.png}
+   \caption{part b}
+\end{figure}
+\section*{Gaussian Kernel and its Blurring Effects}
+\subsection*{Introduction}
+Convolution is a fundamental mathematical operation that combines two functions to produce a third, expressing how the shape of one is "smeared" or modified by the other. Formally, the continuous one-dimensional convolution of functions $f$ and $g$ is defined as
+\begin{align}
+    f\ast g = \int_{-\infty}^{\infty}f\brak{\tau}g\brak{t-\tau}d\tau
+\end{align}
+Intuitively, this computes a weighted overlap between $f$ and a shifted, reflected version of $g$. Equivalently, one may reverse which function is shifted, since convolution is commutative. Convolution with a suitable kernel function (often a probability distribution or filter) produces a smoothed output. In the graphical sense, convolution "blends" or averages neighbouring values – it suppresses high-frequency components and enhances low-frequency ones. Convolution appears as a smoothing or filtering operation in many fields (signal processing, probability).
+
+\subsection*{Gaussian Kernel}
+A common choice of smoothing kernel is the Gaussian function (the normal distribution). The Gaussian (with mean $\mu$ and standard deviation $\sigma$) is given by
+\begin{align}
+    G\brak{x} = \frac{1}{\sigma\sqrt{2\pi}}\exp\brak{-\frac{\brak{x-\mu}^2}{2\sigma^2}}
+\end{align}
+Here $G\brak{x}$ is symmetric (a "bell curve") centred at $\mu$, with total area 1 (normalisation constant $\frac{1}{\sigma\sqrt{2\pi}}$
+. In smoothing, one typically uses a zero-mean Gaussian $\brak{\mu = 0}$, so that
+
+\begin{align}
+    G\brak{x} = \frac{1}{\sigma\sqrt{2\pi}}\exp\brak{-\frac{x^2}{2\sigma^2}}
+\end{align}
+The parameter $\sigma$ controls the width of the kernel: a larger $\sigma$ yields a broader, more spread-out curve and hence stronger smoothing. The Gaussian kernel has several useful properties: it is always non-negative, symmetric about 0, and it integrates to 1, making it a valid averaging filter.
+
+Because of these properties, convolving a signal with a Gaussian effectively computes a local weighted average. In image and signal processing, applying a Gaussian blur means convolving the data with a Gaussian kernel. This operation attenuates sharp changes: high-frequency components (abrupt edges or noise) are reduced, producing a smooth (low-pass filtered) output. A Gaussian blur is mathematically equivalent to convolution with a Gaussian function.
+
+\subsection*{1D Convolution with a Gaussian Kernel}
+For one-dimensional continuous functions, the convolution of a signal $f\brak{x}$ with a Gaussian kernel $G\brak{x}$ is given by substituting $g\brak{x}=G\brak{x}$ into the convolution integral:
+\begin{align}
+    \brak{f\ast G}\brak{x} &= \int_{-\infty}^{\infty}f\brak{t}G\brak{x-t}dt\\
+    \brak{f\ast G}\brak{x} &= \frac{1}{\sigma\sqrt{2\pi}}\int_{-\infty}^{\infty}f\brak{t} \exp\brak{-\frac{\brak{x-t}^2}{2\sigma^2}}dt 
+\end{align}
+
+Because the Gaussian is an even function, one can also write this as a weighted average of values around $x$, substituting $u = x-t$ gives
+\begin{align}
+    \brak{f \ast G}\brak{x} = \frac{1}{\sigma\sqrt{2\pi}}\int_{-\infty}^{\infty}f\brak{x-u}\exp\brak{-\frac{u^2}{2\sigma^2}}du
+\end{align}
+This shows that $\brak{f\ast G}\brak{x}$ is a Gaussian-weighted average of $f$ near $x$. The points $f\brak{t}$ close to $t=x$ (small $\abs{u}$) have a large weight, whereas the distant points are nearly zero weighted. Because the weights sum (integrate) to 1, constant parts of $f$ are preserved (no gain or loss on average), but high-frequency fluctuations tend to cancel out in averaging.
+
+An interesting mathematical property is that the class of Gaussian functions is closed under convolution: the convolution of two Gaussians is another Gaussian whose variance is the sum of the variances. In particular, if $f\brak{x}$ itself is a Gaussian with variance ${\sigma_f}^2$, then.
+\begin{align}
+    \brak{f \ast G}\brak{x} = \text{Gaussian}\brak{{\sigma_f}^2 + \sigma^2}
+\end{align}
+This "self-similarity" under convolution explains why successive Gaussian smoothings simply broaden the curve further. In practice, one often works with discrete signals $f\sbrak{n} = \sum_{k=-\infty}^{\infty}f\sbrak{k}G\sbrak{n-k}$. In implementation, the Gaussian kernel is truncated to a finite window and normalised so that $\sum_{k}G[k]=1$. The result is a blurred version of the original sequence.
+
+\subsection*{Blurring effect of Gaussian Convolution}
+Gaussian convolution produces blurring by averaging neighbours. Each output value $\brak{f\ast G}\brak{x}$ incorporates nearby values of $f$; sharp transitions (high-frequency features) get smoothed out. As noted above, smoothing has the effect of blurring the sharp edges in the data and suppressing rapid variations. In Fourier terms, the Gaussian acts as a low-pass filter: its smooth bell shape has a Fourier transform that decays at high frequency, so convolution with a Gaussian attenuates high-frequency components. Concretely, imagine $f\brak{x}$ has a sudden jump (an edge). The convolution with $G$ will produce a gentle slope instead of a sharp jump: the contributions from the two sides of the jump are averaged. Noise and fine details (small-scale wiggles) are similarly averaged out. Thus, Gaussian convolution produces an output with 'blurred' or rounded features. In image processing, this means edges become less distinct, textures appear smoother, and noise is reduced. In one-dimensional signals, spikes and oscillations are damped.
+
+\subsection*{Convolution with Rectangular pulse}
+Let
+\[
+h(t)=
+\begin{cases}
+1, & -T \le t \le T,\\
+0, & \text{otherwise},
+\end{cases}
+\]
+and let
+\[
+G(u)=\frac{1}{\sigma\sqrt{2\pi}}
+      \exp\!\Bigl(-\frac{u^2}{2\sigma^2}\Bigr)
+\]
+be the zero‐mean Gaussian kernel (normalized so that $\int_{-\infty}^{\infty}G(u)\,du=1$).  Then the convolution
+\[
+(h*G)(x)\;=\;\int_{-\infty}^{\infty}h(t)\,G(x-t)\,dt
+\]
+Reduces to an integral over the support of $h$:
+
+\begin{align}
+(h*G)(x)
+&=\;\frac{1}{\sigma\sqrt{2\pi}}
+     \int_{t=-T}^{T}
+       \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt
+\label{eq:conv1}\\
+&=\;\frac{1}{\sigma\sqrt{2\pi}}
+     \int_{t=-T}^{T}
+       \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt.
+\end{align}
+
+\medskip
+\noindent
+To evaluate this, perform the change of variables
+\[
+u = \frac{x - t}{\sigma},
+\qquad
+dt = -\,\sigma\,du.
+\]
+When $t=-T$, $u=(x+T)/\sigma$; when $t=+T$, $u=(x-T)/\sigma$.  Hence
+
+\begin{align}
+(h*G)(x)
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{t=-T}^{T}
+      \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt
+\;=\;\frac{1}{\sigma\sqrt{2\pi}}
+    \int_{u=\frac{x+T}{\sigma}}^{\frac{x-T}{\sigma}}
+      e^{-u^2/2}\,(-\sigma\,du)
+\notag\\
+&= \frac{1}{\sqrt{2\pi}}
+    \int_{\frac{x-T}{\sigma}}^{\frac{x+T}{\sigma}}
+      e^{-u^2/2}\,du.
+\label{eq:conv2}
+\end{align}
+
+\medskip
+\noindent
+Recognising this as the difference of the standard normal cumulative distribution function,
+\[
+\Phi(z) \;=\; \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{z} e^{-t^2/2}\,dt,
+\]
+We obtain the closed‐form result:
+
+\begin{equation}
+\boxed{
+(h*G)(x)
+= \Phi\!\Bigl(\tfrac{x+T}{\sigma}\Bigr)
+  \;-\;\Phi\!\Bigl(\tfrac{x-T}{\sigma}\Bigr).
+}
+\label{eq:final}
+\end{equation}
+
+\section*{Convolution with a Shifted Rectangular Pulse}
+
+Let us now consider a shifted rectangular pulse $h_\tau(t)$ defined as:
+\[
+h_\tau(t)=
+\begin{cases}
+1, & -T+\tau \le t \le T+\tau,\\
+0, & \text{otherwise},
+\end{cases}
+\]
+Where $\tau$ represents the shift parameter. The convolution of this shifted pulse with the Gaussian kernel becomes:
+
+\begin{align}
+(h_\tau*G)(x)
+&=\;\int_{-\infty}^{\infty}h_\tau(t)\,G(x-t)\,dt\\
+&=\;\frac{1}{\sigma\sqrt{2\pi}}
+     \int_{t=-T+\tau}^{T+\tau}
+       \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt
+\end{align}
+
+Using the same change of variables as before, $u = \frac{x - t}{\sigma}$, $dt = -\,\sigma\,du$, we get:
+
+\begin{align}
+(h_\tau*G)(x)
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{t=-T+\tau}^{T+\tau}
+      \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt\\
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{u=\frac{x-(T+\tau)}{\sigma}}^{\frac{x-(-T+\tau)}{\sigma}}
+      e^{-u^2/2}\,(-\sigma\,du)\\
+&= \frac{1}{\sqrt{2\pi}}
+    \int_{\frac{x-(T+\tau)}{\sigma}}^{\frac{x+T-\tau}{\sigma}}
+      e^{-u^2/2}\,du
+\end{align}
+
+This gives us the closed-form result:
+
+\begin{equation}
+\boxed{
+(h_\tau*G)(x)
+= \Phi\!\Bigl(\tfrac{x+T-\tau}{\sigma}\Bigr)
+  \;-\;\Phi\!\Bigl(\tfrac{x-(T+\tau)}{\sigma}\Bigr)
+}
+\end{equation}
+
+The effect of the shift $\tau$ is to translate the entire blurred output by $\tau$ units along the x-axis. This is a direct consequence of the time-shifting property of convolution: if $f(t) \ast g(t) = h(t)$, then $f(t-\tau) \ast g(t) = h(t-\tau)$. The shape of the blurred pulse remains identical, but its position is shifted by $\tau$.
+
+\subsection*{Convolution with a One-Sided Rectangular Pulse}
+
+Now, let us examine the case where the rectangular pulse is one-sided, defined as:
+\[
+h_1(t)=
+\begin{cases}
+1, & 0 \le t \le T,\\
+0, & \text{otherwise},
+\end{cases}
+\]
+
+The convolution with the Gaussian kernel becomes:
+
+\begin{align}
+(h_1*G)(x)
+&=\;\int_{-\infty}^{\infty}h_1(t)\,G(x-t)\,dt\\
+&=\;\frac{1}{\sigma\sqrt{2\pi}}
+     \int_{t=0}^{T}
+       \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt
+\end{align}
+
+Using the same substitution, $u = \frac{x - t}{\sigma}$, $dt = -\,\sigma\,du$, we get:
+
+\begin{align}
+(h_1*G)(x)
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{t=0}^{T}
+      \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt\\
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{u=\frac{x-T}{\sigma}}^{\frac{x}{\sigma}}
+      e^{-u^2/2}\,(-\sigma\,du)\\
+&= \frac{1}{\sqrt{2\pi}}
+    \int_{\frac{x-T}{\sigma}}^{\frac{x}{\sigma}}
+      e^{-u^2/2}\,du
+\end{align}
+
+This gives us the closed-form result:
+
+\begin{equation}
+\boxed{
+(h_1*G)(x)
+= \Phi\!\Bigl(\tfrac{x}{\sigma}\Bigr)
+  \;-\;\Phi\!\Bigl(\tfrac{x-T}{\sigma}\Bigr)
+}
+\end{equation}
+
+This result shows that the convolution of a one-sided rectangular pulse with a Gaussian kernel produces an asymmetric blurring effect. The leading edge (at $t=0$) and trailing edge (at $t=T$) are both smoothed, but the overall shape is no longer symmetric around the centre of the pulse.
+
+\subsection*{Limiting Case: T Approaching Infinity when $h$ is rectangular pulse}
+
+As $T$ approaches infinity in the rectangular pulse, the function becomes $h\brak{t} = 1$. The convolution becomes:
+
+\begin{align}
+(h_\infty*G)(x)
+&=\;\int_{-\infty}^{\infty}h_\infty(t)\,G(x-t)\,dt\\
+&=\;\frac{1}{\sigma\sqrt{2\pi}}
+     \int_{t=-\infty}^{\infty}
+       \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt
+\end{align}
+
+Using the substitution $u = \frac{x - t}{\sigma}$, we get:
+
+\begin{align}
+(h_\infty*G)(x)
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{t=-\infty}^{\infty}
+      \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt\\
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{u=-\infty}^{\infty}
+      e^{-u^2/2}\,(-\sigma\,du)\\
+&= \frac{1}{\sqrt{2\pi}}
+    \int_{-\infty}^{\infty}
+      e^{-u^2/2}\,du
+\end{align}
+
+This gives us the closed-form result:
+
+\begin{equation}
+\boxed{
+(h_\infty*G)(x)
+= 1}
+\end{equation}
+
+This result is expected as a smoothed out version of $h\brak{t} = 1$ is the same function itself as the average of the function at every single point is the value of the function itself.
+
+\section*{Limiting Case: T Approaching Infinity  when $h$ is one-sided rectangular pulse}
+
+Let us consider what happens when $T$ approaches infinity in the one-sided rectangular pulse:
+\[
+h_\infty(t)=
+\begin{cases}
+1, & t \ge 0,\\
+0, & t < 0,
+\end{cases}
+\]
+
+This function is also known as the Heaviside step function. The convolution becomes:
+
+\begin{align}
+(h_\infty*G)(x)
+&=\;\int_{-\infty}^{\infty}h_\infty(t)\,G(x-t)\,dt\\
+&=\;\frac{1}{\sigma\sqrt{2\pi}}
+     \int_{t=0}^{\infty}
+       \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt
+\end{align}
+
+Using the substitution $u = \frac{x - t}{\sigma}$, we get:
+
+\begin{align}
+(h_\infty*G)(x)
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{t=0}^{\infty}
+      \exp\!\Bigl(-\frac{(x-t)^2}{2\sigma^2}\Bigr)\,dt\\
+&= \frac{1}{\sigma\sqrt{2\pi}}
+    \int_{u=-\infty}^{\frac{x}{\sigma}}
+      e^{-u^2/2}\,(-\sigma\,du)\\
+&= \frac{1}{\sqrt{2\pi}}
+    \int_{-\infty}^{\frac{x}{\sigma}}
+      e^{-u^2/2}\,du
+\end{align}
+
+This gives us the closed-form result:
+
+\begin{equation}
+\boxed{
+(h_\infty*G)(x)
+= \Phi\!\Bigl(\tfrac{x}{\sigma}\Bigr)
+}
+\end{equation}
+
+This result shows that the convolution of the Heaviside step function with a Gaussian kernel produces a smoothed step function that transitions from 0 to 1 around $x=0$, with the transition width controlled by $\sigma$. This is known as the error function or the cumulative distribution function of the standard normal distribution.
+
+\subsection*{Plots and Blurring Effect Interpretation}
+Convolution with a Gaussian kernel averages neighbouring values of \(f\) with weights decreasing with distance. Sharp features are smoothed (edges become less distinct), and high-frequency noise is attenuated. The following plots are the result of convolving the rectangular pulse with a Gaussian kernel in the above-specified cases.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{rectangularpulse.png}
+    \caption{Rectangular Pulse with $T=3$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{onesidedrectangularpulse.png}
+    \caption{One-sided Rectangular Pulse with $T=3$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{noshiftTis3.png}
+    \caption{Gaussian Convolution for rectangular pulse}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{shiftTis3.png}
+    \caption{Gaussian Convolution for Shifted rectangular pulse}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{onesidedasTtoinf.png}
+    \caption{Gaussian Convolution for One-sided rectangular pulse with large $T$}
+\end{figure}
+
+\subsection*{Conclusion}
+Gaussian convolution offers a mathematically tractable and easily implemented method for smoothing signals. By adjusting \(\sigma\), one controls the trade-off between detail preservation and noise reduction, making it a versatile tool in engineering applications.
+
+The analysis of shifted rectangular pulses shows that the convolution operation preserves the shift property, merely translating the output by the same amount as the input shift. For one-sided rectangular pulses, the convolution produces an asymmetric smoothing effect, with the transition at each edge of the pulse being smoothed according to the Gaussian profile.
+
+In the limiting case where the rectangular pulse extends to infinity in one direction (the Heaviside step function), the convolution simplifies to a single cumulative distribution function evaluation. This represents a smoothed transition from 0 to 1, with the width of the transition region proportional to the standard deviation of the Gaussian kernel.
+
+These analytical results provide valuable insights into how Gaussian convolution affects signals with sharp transitions, which is fundamental to understanding filtering operations in signal processing and image analysis.
+
+\end{document}

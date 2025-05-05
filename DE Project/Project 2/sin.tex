@@ -1,0 +1,160 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+
+\title{Convolution with Trigonometric Signal: Detailed Solutions}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem Statement}
+Given a trigonometric signal \( f(t) = \sin(\omega t) \), compute its convolution with a rectangular kernel \( h(t) \) defined as:
+\[
+h(t) = 
+\begin{cases} 
+1, & -T \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+Analyze the convolution for:
+\begin{itemize}
+    \item[(a)] A modified kernel \( h_a(t) \) active only for \( t > 0 \).
+    \item[(b)] A shifted kernel \( h_b(t) = h(t - \tau_0) \).
+\end{itemize}
+
+\section*{Original Convolution \( y(t) = (f * h)(t) \)}
+The convolution integral is:
+\[
+y(t) = \int_{-\infty}^{\infty} \sin(\omega \tau) h(t - \tau) \, d\tau
+\]
+Since \( h(t - \tau) = 1 \) when \( -T \leq t - \tau \leq T \), the limits reduce to \( \tau \in [t - T, t + T] \). Substituting \( f(\tau) = \sin(\omega \tau) \):
+\[
+y(t) = \int_{t-T}^{t+T} \sin(\omega \tau) \, d\tau
+\]
+Integrate \( \sin(\omega \tau) \):
+\[
+y(t) = \left[ -\frac{\cos(\omega \tau)}{\omega} \right]_{t-T}^{t+T} = \frac{-\cos(\omega (t + T)) + \cos(\omega (t - T))}{\omega}
+\]
+Using the identity \( \cos(A - B) - \cos(A + B) = 2\sin(A)\sin(B) \):
+\[
+y(t) = \frac{2}{\omega} \sin(\omega T) \sin(\omega t)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude scaling: \( \frac{2}{\omega} \sin(\omega T) \).
+    \item Notch frequencies occur at \( \omega T = n\pi \) (\( n \in \mathbb{Z} \)), where \( y(t) = 0 \).
+    \item Symmetric kernel preserves phase; no time delay.
+\end{itemize}
+
+\section*{Part (a): Causal Kernel \( h_a(t) \)}
+The modified kernel is:
+\[
+h_a(t) = 
+\begin{cases} 
+1, & 0 \leq t \leq T \\
+0, & \text{otherwise}
+\end{cases}
+\]
+The convolution integral becomes:
+\[
+y_a(t) = \int_{t-T}^{t} \sin(\omega \tau) \, d\tau
+\]
+Evaluate the integral:
+\[
+y_a(t) = \left[ -\frac{\cos(\omega \tau)}{\omega} \right]_{t-T}^{t} = \frac{-\cos(\omega t) + \cos(\omega (t - T))}{\omega}
+\]
+Apply the identity \( \cos(A - B) - \cos(A) = 2\sin\left(A - \frac{B}{2}\right)\sin\left(\frac{B}{2}\right) \):
+\[
+y_a(t) = \frac{2}{\omega} \sin\left(\frac{\omega T}{2}\right) \sin\left(\omega t - \frac{\omega T}{2}\right)
+\]
+\textbf{Analysis:}
+\begin{itemize}
+    \item Amplitude reduced by \( \sin\left(\frac{\omega T}{2}\right) \). Notches at \( \omega = \frac{2n\pi}{T} \).
+    \item Phase shift: \( -\frac{\omega T}{2} \), equivalent to a time delay of \( \frac{T}{2} \).
+    \item Causal kernel halves the integration window, altering both amplitude and phase.
+\end{itemize}
+
+\section*{Part (b): Shifted Kernel \( h_b(t) = h(t - \tau_0) \)}
+The shifted kernel changes the integration limits to \( \tau \in [t - \tau_0 - T, t - \tau_0 + T] \):
+\[
+y_b(t) = \int_{t-\tau_0 - T}^{t-\tau_0 + T} \sin(\omega \tau) \, d\tau
+\]
+Following steps similar to the original convolution:
+\[
+y_b(t) = \frac{2}{\omega} \sin(\omega T) \sin\left(\omega (t - \tau_0)\right)
+\]
+\textbf{Analysis:}
+
+
+
+
+
+
+\section{Impact of the Shift \( \tau_0 \)}
+\subsection{Amplitude Preservation}
+The amplitude of the output remains \( \frac{2}{\omega} \sin(\omega T) \), identical to the original convolution. The shift \( \tau_0 \) does not alter the magnitude.
+
+\subsection{Phase Shift}
+The term \( \sin\left(\omega(t - \tau_0)\right) \) introduces:
+\begin{itemize}
+    \item A \textbf{time delay} of \( \tau_0 \) seconds in the output.
+    \item A \textbf{linear phase shift} of \( -\omega \tau_0 \) radians.
+\end{itemize}
+
+\subsection{Notch Frequencies}
+The notch frequencies (where \( \sin(\omega T) = 0 \)) remain at \( \omega T = n\pi \) (\( n \in \mathbb{Z} \)). The shift \( \tau_0 \) does not affect these frequencies.
+
+\section{Significance in Time-Delayed Systems}
+
+
+\subsection{Linear Time-Invariant (LTI) Systems}
+\begin{itemize}
+    \item Demonstrates \textbf{time invariance}: Shifting the input by \( \tau_0 \) shifts the output equally.
+    \item Mathematically: If \( f(t) \to y(t) \), then \( f(t - \tau_0) \to y(t - \tau_0) \).
+\end{itemize}
+
+
+\section{Conclusion}
+\begin{itemize}
+    \item \textbf{Shift Impact}: Introduces a time delay \( \tau_0 \) without altering amplitude or notch frequencies.
+    \item \textbf{Significance}: Essential for modeling delays, ensuring causality, and analyzing phase effects in LTI systems.
+    \item \textbf{Key Insight}: The linear phase shift \( -\omega \tau_0 \) preserves waveform fidelity, crucial for timing-sensitive applications.
+\end{itemize}
+
+
+\begin{figure}[h!]
+   \centering
+   omega = $\pi$  \quad
+T = 0.5    
+   \includegraphics[width=0.7\linewidth]{1.png}
+   \caption{original convolution}
+\end{figure}
+
+
+\begin{figure}[h!]
+   \centering
+   omega = $\pi$  \quad
+T = 0.5    
+   \includegraphics[width=0.7\linewidth]{2.png}
+   \caption{part a}
+\end{figure}
+
+\begin{figure}[h!]
+   \centering
+   omega = $\pi$  \quad
+T = 0.5    \quad $\tau_0 = 3.2$
+   \includegraphics[width=0.7\linewidth]{3.png}
+   \caption{part b}
+\end{figure}
+
+
+
+\end{document}
