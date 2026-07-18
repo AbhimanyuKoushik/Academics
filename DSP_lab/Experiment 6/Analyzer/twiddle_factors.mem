@@ -1,0 +1,7 @@
+// Twiddle Factors for N=8, Format: Q3.4
+// Layout: {Imaginary[7:0], Real[7:0]}
+
+0010
+F50B
+F000
+F5F5

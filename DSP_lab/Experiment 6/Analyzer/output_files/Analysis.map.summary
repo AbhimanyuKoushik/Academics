@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Sun Apr 12 21:39:40 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : Analysis
+Top-level Entity Name : fft
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 8584
+Total pins : 150
+Total virtual pins : 0
+Total block memory bits : 3,920
+Total DSP Blocks : 12
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0
+Total DLLs : 0

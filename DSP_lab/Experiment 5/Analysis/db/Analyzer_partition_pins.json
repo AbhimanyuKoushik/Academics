@@ -1,0 +1,157 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "outputSignalValue[0]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[1]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[2]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[3]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[4]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[5]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[6]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[7]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[8]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[9]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[10]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[11]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[12]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[13]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[14]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[15]",
+					"strict" : false
+				},
+				{
+					"name" : "outputSignalValue[16]",
+					"strict" : false
+				},
+				{
+					"name" : "outputReady",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "reset",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[0]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[1]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[2]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[3]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[4]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[5]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[6]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[7]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[8]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[9]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[10]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[11]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[12]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[13]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[14]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[15]",
+					"strict" : false
+				},
+				{
+					"name" : "inputSignalValue[16]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,3153 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x5bed17726db0 .scope module, "TbFilter3" "TbFilter3" 2 3;
+ .timescale -9 -12;
+P_0x5bed175cdfb0 .param/l "FRACTION_BITS" 1 2 5, +C4<00000000000000000000000000001110>;
+P_0x5bed175cdff0 .param/l "INTEGER_BITS" 1 2 4, +C4<00000000000000000000000000000010>;
+P_0x5bed175ce030 .param/l "NUM_TAPS" 1 2 7, +C4<00000000000000000000000001100100>;
+P_0x5bed175ce070 .param/l "TOTAL_BITS" 1 2 6, +C4<000000000000000000000000000010000>;
+v0x5bed17771770_0 .var "clk", 0 0;
+v0x5bed17771810_0 .var/i "fileIn", 31 0;
+v0x5bed177718b0_0 .var/i "fileOut", 31 0;
+v0x5bed17771980_0 .var/i "flush_idx", 31 0;
+v0x5bed17771a20_0 .var/s "inputSignalValue", 16 0;
+v0x5bed17771b10_0 .net/s "outputSignalValue", 16 0, v0x5bed1776fc30_0;  1 drivers
+v0x5bed17771be0_0 .var "reset", 0 0;
+v0x5bed17771cb0_0 .var/i "scanStatus", 31 0;
+v0x5bed17771d50_0 .var "simActive", 0 0;
+S_0x5bed177242d0 .scope module, "dut" "LowpassFilter3" 2 26, 3 1 0, S_0x5bed17726db0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "reset";
+    .port_info 2 /INPUT 17 "inputSignalValue";
+    .port_info 3 /OUTPUT 17 "outputSignalValue";
+P_0x5bed17727970 .param/l "ACCUM_BITS" 1 3 14, +C4<00000000000000000000000000000000000000000000000000000000000100000>;
+P_0x5bed177279b0 .param/l "FRACTION_BITS" 0 3 3, +C4<00000000000000000000000000001110>;
+P_0x5bed177279f0 .param/l "INTEGER_BITS" 0 3 2, +C4<00000000000000000000000000000010>;
+P_0x5bed17727a30 .param/l "MAX_VAL" 1 3 16, +C4<000000000000000001111111111111111>;
+P_0x5bed17727a70 .param/l "MIN_VAL" 1 3 17, +C4<111111111111111110000000000000000>;
+P_0x5bed17727ab0 .param/l "NUM_TAPS" 0 3 4, +C4<00000000000000000000000001100100>;
+P_0x5bed17727af0 .param/l "TOTAL_BITS" 1 3 13, +C4<000000000000000000000000000010000>;
+v0x5bed1776d190_0 .net *"_ivl_6", 18 0, L_0x5bed17771030;  1 drivers
+L_0x7647609b7018 .functor BUFT 1, C4<000000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x5bed1776d290 .array "accumCascade", 100 0;
+v0x5bed1776d290_0 .net/s v0x5bed1776d290 0, 32 0, L_0x7647609b7018; 1 drivers
+v0x5bed1776d290_1 .net/s v0x5bed1776d290 1, 32 0, L_0x5bed17772180; 1 drivers
+v0x5bed1776d290_2 .net/s v0x5bed1776d290 2, 32 0, L_0x5bed17772680; 1 drivers
+v0x5bed1776d290_3 .net/s v0x5bed1776d290 3, 32 0, L_0x5bed17772b00; 1 drivers
+v0x5bed1776d290_4 .net/s v0x5bed1776d290 4, 32 0, L_0x5bed17772f50; 1 drivers
+v0x5bed1776d290_5 .net/s v0x5bed1776d290 5, 32 0, L_0x5bed177733a0; 1 drivers
+v0x5bed1776d290_6 .net/s v0x5bed1776d290 6, 32 0, L_0x5bed177737f0; 1 drivers
+v0x5bed1776d290_7 .net/s v0x5bed1776d290 7, 32 0, L_0x5bed17773c40; 1 drivers
+v0x5bed1776d290_8 .net/s v0x5bed1776d290 8, 32 0, L_0x5bed17774090; 1 drivers
+v0x5bed1776d290_9 .net/s v0x5bed1776d290 9, 32 0, L_0x5bed177744e0; 1 drivers
+v0x5bed1776d290_10 .net/s v0x5bed1776d290 10, 32 0, L_0x5bed17774930; 1 drivers
+v0x5bed1776d290_11 .net/s v0x5bed1776d290 11, 32 0, L_0x5bed17774d80; 1 drivers
+v0x5bed1776d290_12 .net/s v0x5bed1776d290 12, 32 0, L_0x5bed177751d0; 1 drivers
+v0x5bed1776d290_13 .net/s v0x5bed1776d290 13, 32 0, L_0x5bed17775620; 1 drivers
+v0x5bed1776d290_14 .net/s v0x5bed1776d290 14, 32 0, L_0x5bed17775a70; 1 drivers
+v0x5bed1776d290_15 .net/s v0x5bed1776d290 15, 32 0, L_0x5bed17775ec0; 1 drivers
+v0x5bed1776d290_16 .net/s v0x5bed1776d290 16, 32 0, L_0x5bed17776310; 1 drivers
+v0x5bed1776d290_17 .net/s v0x5bed1776d290 17, 32 0, L_0x5bed17776760; 1 drivers
+v0x5bed1776d290_18 .net/s v0x5bed1776d290 18, 32 0, L_0x5bed17776bb0; 1 drivers
+v0x5bed1776d290_19 .net/s v0x5bed1776d290 19, 32 0, L_0x5bed17777000; 1 drivers
+v0x5bed1776d290_20 .net/s v0x5bed1776d290 20, 32 0, L_0x5bed17777450; 1 drivers
+v0x5bed1776d290_21 .net/s v0x5bed1776d290 21, 32 0, L_0x5bed177778a0; 1 drivers
+v0x5bed1776d290_22 .net/s v0x5bed1776d290 22, 32 0, L_0x5bed17777cf0; 1 drivers
+v0x5bed1776d290_23 .net/s v0x5bed1776d290 23, 32 0, L_0x5bed17778140; 1 drivers
+v0x5bed1776d290_24 .net/s v0x5bed1776d290 24, 32 0, L_0x5bed17778590; 1 drivers
+v0x5bed1776d290_25 .net/s v0x5bed1776d290 25, 32 0, L_0x5bed177789e0; 1 drivers
+v0x5bed1776d290_26 .net/s v0x5bed1776d290 26, 32 0, L_0x5bed17778e30; 1 drivers
+v0x5bed1776d290_27 .net/s v0x5bed1776d290 27, 32 0, L_0x5bed17779280; 1 drivers
+v0x5bed1776d290_28 .net/s v0x5bed1776d290 28, 32 0, L_0x5bed177796d0; 1 drivers
+v0x5bed1776d290_29 .net/s v0x5bed1776d290 29, 32 0, L_0x5bed17779b20; 1 drivers
+v0x5bed1776d290_30 .net/s v0x5bed1776d290 30, 32 0, L_0x5bed17779f70; 1 drivers
+v0x5bed1776d290_31 .net/s v0x5bed1776d290 31, 32 0, L_0x5bed1777a3c0; 1 drivers
+v0x5bed1776d290_32 .net/s v0x5bed1776d290 32, 32 0, L_0x5bed1777a810; 1 drivers
+v0x5bed1776d290_33 .net/s v0x5bed1776d290 33, 32 0, L_0x5bed1777ac60; 1 drivers
+v0x5bed1776d290_34 .net/s v0x5bed1776d290 34, 32 0, L_0x5bed1777b0b0; 1 drivers
+v0x5bed1776d290_35 .net/s v0x5bed1776d290 35, 32 0, L_0x5bed1777b500; 1 drivers
+v0x5bed1776d290_36 .net/s v0x5bed1776d290 36, 32 0, L_0x5bed1777b950; 1 drivers
+v0x5bed1776d290_37 .net/s v0x5bed1776d290 37, 32 0, L_0x5bed1777bda0; 1 drivers
+v0x5bed1776d290_38 .net/s v0x5bed1776d290 38, 32 0, L_0x5bed1777c1f0; 1 drivers
+v0x5bed1776d290_39 .net/s v0x5bed1776d290 39, 32 0, L_0x5bed1777c640; 1 drivers
+v0x5bed1776d290_40 .net/s v0x5bed1776d290 40, 32 0, L_0x5bed1777ca90; 1 drivers
+v0x5bed1776d290_41 .net/s v0x5bed1776d290 41, 32 0, L_0x5bed1777cee0; 1 drivers
+v0x5bed1776d290_42 .net/s v0x5bed1776d290 42, 32 0, L_0x5bed1777d330; 1 drivers
+v0x5bed1776d290_43 .net/s v0x5bed1776d290 43, 32 0, L_0x5bed1777d780; 1 drivers
+v0x5bed1776d290_44 .net/s v0x5bed1776d290 44, 32 0, L_0x5bed1777dbd0; 1 drivers
+v0x5bed1776d290_45 .net/s v0x5bed1776d290 45, 32 0, L_0x5bed1777e020; 1 drivers
+v0x5bed1776d290_46 .net/s v0x5bed1776d290 46, 32 0, L_0x5bed1777e470; 1 drivers
+v0x5bed1776d290_47 .net/s v0x5bed1776d290 47, 32 0, L_0x5bed1777e8c0; 1 drivers
+v0x5bed1776d290_48 .net/s v0x5bed1776d290 48, 32 0, L_0x5bed1777ed10; 1 drivers
+v0x5bed1776d290_49 .net/s v0x5bed1776d290 49, 32 0, L_0x5bed1777f160; 1 drivers
+v0x5bed1776d290_50 .net/s v0x5bed1776d290 50, 32 0, L_0x5bed1777f5b0; 1 drivers
+v0x5bed1776d290_51 .net/s v0x5bed1776d290 51, 32 0, L_0x5bed1777fa00; 1 drivers
+v0x5bed1776d290_52 .net/s v0x5bed1776d290 52, 32 0, L_0x5bed1777fe50; 1 drivers
+v0x5bed1776d290_53 .net/s v0x5bed1776d290 53, 32 0, L_0x5bed177802a0; 1 drivers
+v0x5bed1776d290_54 .net/s v0x5bed1776d290 54, 32 0, L_0x5bed177806f0; 1 drivers
+v0x5bed1776d290_55 .net/s v0x5bed1776d290 55, 32 0, L_0x5bed17780b40; 1 drivers
+v0x5bed1776d290_56 .net/s v0x5bed1776d290 56, 32 0, L_0x5bed17780f90; 1 drivers
+v0x5bed1776d290_57 .net/s v0x5bed1776d290 57, 32 0, L_0x5bed177813e0; 1 drivers
+v0x5bed1776d290_58 .net/s v0x5bed1776d290 58, 32 0, L_0x5bed17781830; 1 drivers
+v0x5bed1776d290_59 .net/s v0x5bed1776d290 59, 32 0, L_0x5bed17781c80; 1 drivers
+v0x5bed1776d290_60 .net/s v0x5bed1776d290 60, 32 0, L_0x5bed177820d0; 1 drivers
+v0x5bed1776d290_61 .net/s v0x5bed1776d290 61, 32 0, L_0x5bed17782520; 1 drivers
+v0x5bed1776d290_62 .net/s v0x5bed1776d290 62, 32 0, L_0x5bed17782970; 1 drivers
+v0x5bed1776d290_63 .net/s v0x5bed1776d290 63, 32 0, L_0x5bed17782dc0; 1 drivers
+v0x5bed1776d290_64 .net/s v0x5bed1776d290 64, 32 0, L_0x5bed17783210; 1 drivers
+v0x5bed1776d290_65 .net/s v0x5bed1776d290 65, 32 0, L_0x5bed17783660; 1 drivers
+v0x5bed1776d290_66 .net/s v0x5bed1776d290 66, 32 0, L_0x5bed17783ab0; 1 drivers
+v0x5bed1776d290_67 .net/s v0x5bed1776d290 67, 32 0, L_0x5bed17783f00; 1 drivers
+v0x5bed1776d290_68 .net/s v0x5bed1776d290 68, 32 0, L_0x5bed17784350; 1 drivers
+v0x5bed1776d290_69 .net/s v0x5bed1776d290 69, 32 0, L_0x5bed177847a0; 1 drivers
+v0x5bed1776d290_70 .net/s v0x5bed1776d290 70, 32 0, L_0x5bed17784bf0; 1 drivers
+v0x5bed1776d290_71 .net/s v0x5bed1776d290 71, 32 0, L_0x5bed17785040; 1 drivers
+v0x5bed1776d290_72 .net/s v0x5bed1776d290 72, 32 0, L_0x5bed17785490; 1 drivers
+v0x5bed1776d290_73 .net/s v0x5bed1776d290 73, 32 0, L_0x5bed177858e0; 1 drivers
+v0x5bed1776d290_74 .net/s v0x5bed1776d290 74, 32 0, L_0x5bed17785d30; 1 drivers
+v0x5bed1776d290_75 .net/s v0x5bed1776d290 75, 32 0, L_0x5bed17786180; 1 drivers
+v0x5bed1776d290_76 .net/s v0x5bed1776d290 76, 32 0, L_0x5bed177865d0; 1 drivers
+v0x5bed1776d290_77 .net/s v0x5bed1776d290 77, 32 0, L_0x5bed17786a20; 1 drivers
+v0x5bed1776d290_78 .net/s v0x5bed1776d290 78, 32 0, L_0x5bed17786e70; 1 drivers
+v0x5bed1776d290_79 .net/s v0x5bed1776d290 79, 32 0, L_0x5bed177872c0; 1 drivers
+v0x5bed1776d290_80 .net/s v0x5bed1776d290 80, 32 0, L_0x5bed17787710; 1 drivers
+v0x5bed1776d290_81 .net/s v0x5bed1776d290 81, 32 0, L_0x5bed17787b60; 1 drivers
+v0x5bed1776d290_82 .net/s v0x5bed1776d290 82, 32 0, L_0x5bed17787fb0; 1 drivers
+v0x5bed1776d290_83 .net/s v0x5bed1776d290 83, 32 0, L_0x5bed17788400; 1 drivers
+v0x5bed1776d290_84 .net/s v0x5bed1776d290 84, 32 0, L_0x5bed17788850; 1 drivers
+v0x5bed1776d290_85 .net/s v0x5bed1776d290 85, 32 0, L_0x5bed17788ca0; 1 drivers
+v0x5bed1776d290_86 .net/s v0x5bed1776d290 86, 32 0, L_0x5bed177890f0; 1 drivers
+v0x5bed1776d290_87 .net/s v0x5bed1776d290 87, 32 0, L_0x5bed17789540; 1 drivers
+v0x5bed1776d290_88 .net/s v0x5bed1776d290 88, 32 0, L_0x5bed17789990; 1 drivers
+v0x5bed1776d290_89 .net/s v0x5bed1776d290 89, 32 0, L_0x5bed17789de0; 1 drivers
+v0x5bed1776d290_90 .net/s v0x5bed1776d290 90, 32 0, L_0x5bed1778a230; 1 drivers
+v0x5bed1776d290_91 .net/s v0x5bed1776d290 91, 32 0, L_0x5bed1778a680; 1 drivers
+v0x5bed1776d290_92 .net/s v0x5bed1776d290 92, 32 0, L_0x5bed1778aad0; 1 drivers
+v0x5bed1776d290_93 .net/s v0x5bed1776d290 93, 32 0, L_0x5bed1778af20; 1 drivers
+v0x5bed1776d290_94 .net/s v0x5bed1776d290 94, 32 0, L_0x5bed1778b370; 1 drivers
+v0x5bed1776d290_95 .net/s v0x5bed1776d290 95, 32 0, L_0x5bed1778b7c0; 1 drivers
+v0x5bed1776d290_96 .net/s v0x5bed1776d290 96, 32 0, L_0x5bed1778bc10; 1 drivers
+v0x5bed1776d290_97 .net/s v0x5bed1776d290 97, 32 0, L_0x5bed177701c0; 1 drivers
+v0x5bed1776d290_98 .net/s v0x5bed1776d290 98, 32 0, L_0x5bed17770610; 1 drivers
+v0x5bed1776d290_99 .net/s v0x5bed1776d290 99, 32 0, L_0x5bed17770a60; 1 drivers
+v0x5bed1776d290_100 .net/s v0x5bed1776d290 100, 32 0, L_0x5bed17770eb0; 1 drivers
+v0x5bed1776f570_0 .net "clk", 0 0, v0x5bed17771770_0;  1 drivers
+v0x5bed1776f610 .array/s "hValues", 99 0, 16 0;
+v0x5bed1776faa0_0 .net/s "inputSignalValue", 16 0, v0x5bed17771a20_0;  1 drivers
+v0x5bed1776fb90_0 .var/i "j", 31 0;
+v0x5bed1776fc30_0 .var/s "outputSignalValue", 16 0;
+v0x5bed1776fcd0_0 .net "reset", 0 0, v0x5bed17771be0_0;  1 drivers
+v0x5bed1776fd70 .array/s "shiftReg", 99 0, 16 0;
+v0x5bed177713d0_0 .net/s "shiftedAccumulator", 32 0, L_0x5bed177710d0;  1 drivers
+E_0x5bed175e3ad0 .event posedge, v0x5bed1776f570_0;
+L_0x5bed17771030 .part L_0x5bed17770eb0, 14, 19;
+L_0x5bed177710d0 .extend/s 33, L_0x5bed17771030;
+S_0x5bed17726c20 .scope generate, "unrolledMac[0]" "unrolledMac[0]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17714030 .param/l "i" 1 3 48, +C4<00>;
+S_0x5bed1771e590 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17726c20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17722af0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17722b30 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17725080_0 .net/s *"_ivl_0", 32 0, L_0x5bed17771e80;  1 drivers
+v0x5bed17669ac0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17771f50;  1 drivers
+v0x5bed1766a260_0 .net/s *"_ivl_5", 32 0, L_0x5bed17772040;  1 drivers
+v0x5bed1766ac20_0 .net/s "accumIn", 32 0, L_0x7647609b7018;  alias, 1 drivers
+v0x5bed1766b110_0 .net/s "accumOut", 32 0, L_0x5bed17772180;  alias, 1 drivers
+v0x5bed1776f610_0 .array/port v0x5bed1776f610, 0;
+v0x5bed17722550_0 .net/s "hIn", 16 0, v0x5bed1776f610_0;  1 drivers
+v0x5bed1776fd70_0 .array/port v0x5bed1776fd70, 0;
+v0x5bed17725120_0 .net/s "xIn", 16 0, v0x5bed1776fd70_0;  1 drivers
+L_0x5bed17771e80 .extend/s 33, v0x5bed1776fd70_0;
+L_0x5bed17771f50 .extend/s 33, v0x5bed1776f610_0;
+L_0x5bed17772040 .arith/mult 33, L_0x5bed17771e80, L_0x5bed17771f50;
+L_0x5bed17772180 .arith/sum 33, L_0x7647609b7018, L_0x5bed17772040;
+S_0x5bed1771c8f0 .scope generate, "unrolledMac[1]" "unrolledMac[1]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17715cd0 .param/l "i" 1 3 48, +C4<01>;
+S_0x5bed1771ac50 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1771c8f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176fb3b0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176fb3f0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176fcd40_0 .net/s *"_ivl_0", 32 0, L_0x5bed17772360;  1 drivers
+v0x5bed176fd000_0 .net/s *"_ivl_2", 32 0, L_0x5bed17772450;  1 drivers
+v0x5bed176fd320_0 .net/s *"_ivl_5", 32 0, L_0x5bed17772540;  1 drivers
+v0x5bed176fe990_0 .net/s "accumIn", 32 0, L_0x5bed17772180;  alias, 1 drivers
+v0x5bed176feca0_0 .net/s "accumOut", 32 0, L_0x5bed17772680;  alias, 1 drivers
+v0x5bed1776f610_1 .array/port v0x5bed1776f610, 1;
+v0x5bed176fefc0_0 .net/s "hIn", 16 0, v0x5bed1776f610_1;  1 drivers
+v0x5bed1776fd70_1 .array/port v0x5bed1776fd70, 1;
+v0x5bed17700630_0 .net/s "xIn", 16 0, v0x5bed1776fd70_1;  1 drivers
+L_0x5bed17772360 .extend/s 33, v0x5bed1776fd70_1;
+L_0x5bed17772450 .extend/s 33, v0x5bed1776f610_1;
+L_0x5bed17772540 .arith/mult 33, L_0x5bed17772360, L_0x5bed17772450;
+L_0x5bed17772680 .arith/sum 33, L_0x5bed17772180, L_0x5bed17772540;
+S_0x5bed17718fb0 .scope generate, "unrolledMac[2]" "unrolledMac[2]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1771cf50 .param/l "i" 1 3 48, +C4<010>;
+S_0x5bed17717310 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17718fb0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176fb6d0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176fb710 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17700c60_0 .net/s *"_ivl_0", 32 0, L_0x5bed177727e0;  1 drivers
+v0x5bed177022d0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177728d0;  1 drivers
+v0x5bed177025e0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177729c0;  1 drivers
+v0x5bed17702900_0 .net/s "accumIn", 32 0, L_0x5bed17772680;  alias, 1 drivers
+v0x5bed17703f70_0 .net/s "accumOut", 32 0, L_0x5bed17772b00;  alias, 1 drivers
+v0x5bed1776f610_2 .array/port v0x5bed1776f610, 2;
+v0x5bed17704280_0 .net/s "hIn", 16 0, v0x5bed1776f610_2;  1 drivers
+v0x5bed1776fd70_2 .array/port v0x5bed1776fd70, 2;
+v0x5bed177045a0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_2;  1 drivers
+L_0x5bed177727e0 .extend/s 33, v0x5bed1776fd70_2;
+L_0x5bed177728d0 .extend/s 33, v0x5bed1776f610_2;
+L_0x5bed177729c0 .arith/mult 33, L_0x5bed177727e0, L_0x5bed177728d0;
+L_0x5bed17772b00 .arith/sum 33, L_0x5bed17772680, L_0x5bed177729c0;
+S_0x5bed17715670 .scope generate, "unrolledMac[3]" "unrolledMac[3]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17705c10 .param/l "i" 1 3 48, +C4<011>;
+S_0x5bed177139d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17715670;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17700940 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17700980 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177078b0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17772c30;  1 drivers
+v0x5bed17707bc0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17772d20;  1 drivers
+v0x5bed17707ee0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17772e10;  1 drivers
+v0x5bed17709550_0 .net/s "accumIn", 32 0, L_0x5bed17772b00;  alias, 1 drivers
+v0x5bed17709860_0 .net/s "accumOut", 32 0, L_0x5bed17772f50;  alias, 1 drivers
+v0x5bed1776f610_3 .array/port v0x5bed1776f610, 3;
+v0x5bed17709b80_0 .net/s "hIn", 16 0, v0x5bed1776f610_3;  1 drivers
+v0x5bed1776fd70_3 .array/port v0x5bed1776fd70, 3;
+v0x5bed1770b1f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_3;  1 drivers
+L_0x5bed17772c30 .extend/s 33, v0x5bed1776fd70_3;
+L_0x5bed17772d20 .extend/s 33, v0x5bed1776f610_3;
+L_0x5bed17772e10 .arith/mult 33, L_0x5bed17772c30, L_0x5bed17772d20;
+L_0x5bed17772f50 .arith/sum 33, L_0x5bed17772b00, L_0x5bed17772e10;
+S_0x5bed17711d30 .scope generate, "unrolledMac[4]" "unrolledMac[4]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17709c40 .param/l "i" 1 3 48, +C4<0100>;
+S_0x5bed17710090 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17711d30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17705f70 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17705fb0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1770ce90_0 .net/s *"_ivl_0", 32 0, L_0x5bed17773080;  1 drivers
+v0x5bed1770d1a0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17773170;  1 drivers
+v0x5bed1770d4c0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17773260;  1 drivers
+v0x5bed1770eb30_0 .net/s "accumIn", 32 0, L_0x5bed17772f50;  alias, 1 drivers
+v0x5bed1770ee40_0 .net/s "accumOut", 32 0, L_0x5bed177733a0;  alias, 1 drivers
+v0x5bed1776f610_4 .array/port v0x5bed1776f610, 4;
+v0x5bed1770f160_0 .net/s "hIn", 16 0, v0x5bed1776f610_4;  1 drivers
+v0x5bed1776fd70_4 .array/port v0x5bed1776fd70, 4;
+v0x5bed177107d0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_4;  1 drivers
+L_0x5bed17773080 .extend/s 33, v0x5bed1776fd70_4;
+L_0x5bed17773170 .extend/s 33, v0x5bed1776f610_4;
+L_0x5bed17773260 .arith/mult 33, L_0x5bed17773080, L_0x5bed17773170;
+L_0x5bed177733a0 .arith/sum 33, L_0x5bed17772f50, L_0x5bed17773260;
+S_0x5bed1770e3f0 .scope generate, "unrolledMac[5]" "unrolledMac[5]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1770ebf0 .param/l "i" 1 3 48, +C4<0101>;
+S_0x5bed1770c750 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1770e3f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1770b820 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1770b860 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17712470_0 .net/s *"_ivl_0", 32 0, L_0x5bed177734d0;  1 drivers
+v0x5bed17712780_0 .net/s *"_ivl_2", 32 0, L_0x5bed177735c0;  1 drivers
+v0x5bed17712aa0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177736b0;  1 drivers
+v0x5bed17714110_0 .net/s "accumIn", 32 0, L_0x5bed177733a0;  alias, 1 drivers
+v0x5bed17714420_0 .net/s "accumOut", 32 0, L_0x5bed177737f0;  alias, 1 drivers
+v0x5bed1776f610_5 .array/port v0x5bed1776f610, 5;
+v0x5bed17714740_0 .net/s "hIn", 16 0, v0x5bed1776f610_5;  1 drivers
+v0x5bed1776fd70_5 .array/port v0x5bed1776fd70, 5;
+v0x5bed17715db0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_5;  1 drivers
+L_0x5bed177734d0 .extend/s 33, v0x5bed1776fd70_5;
+L_0x5bed177735c0 .extend/s 33, v0x5bed1776f610_5;
+L_0x5bed177736b0 .arith/mult 33, L_0x5bed177734d0, L_0x5bed177735c0;
+L_0x5bed177737f0 .arith/sum 33, L_0x5bed177733a0, L_0x5bed177736b0;
+S_0x5bed1770aab0 .scope generate, "unrolledMac[6]" "unrolledMac[6]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177141d0 .param/l "i" 1 3 48, +C4<0110>;
+S_0x5bed17708e10 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1770aab0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17710e00 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17710e40 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17717ac0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17773920;  1 drivers
+v0x5bed17717dc0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17773a10;  1 drivers
+v0x5bed177180a0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17773b00;  1 drivers
+v0x5bed177196f0_0 .net/s "accumIn", 32 0, L_0x5bed177737f0;  alias, 1 drivers
+v0x5bed17719a00_0 .net/s "accumOut", 32 0, L_0x5bed17773c40;  alias, 1 drivers
+v0x5bed1776f610_6 .array/port v0x5bed1776f610, 6;
+v0x5bed17719d20_0 .net/s "hIn", 16 0, v0x5bed1776f610_6;  1 drivers
+v0x5bed1776fd70_6 .array/port v0x5bed1776fd70, 6;
+v0x5bed1771b390_0 .net/s "xIn", 16 0, v0x5bed1776fd70_6;  1 drivers
+L_0x5bed17773920 .extend/s 33, v0x5bed1776fd70_6;
+L_0x5bed17773a10 .extend/s 33, v0x5bed1776f610_6;
+L_0x5bed17773b00 .arith/mult 33, L_0x5bed17773920, L_0x5bed17773a10;
+L_0x5bed17773c40 .arith/sum 33, L_0x5bed177737f0, L_0x5bed17773b00;
+S_0x5bed17707170 .scope generate, "unrolledMac[7]" "unrolledMac[7]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1771b6f0 .param/l "i" 1 3 48, +C4<0111>;
+S_0x5bed177054d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17707170;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177163e0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17716420 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1771d3b0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17773d70;  1 drivers
+v0x5bed1771d6c0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17773e60;  1 drivers
+v0x5bed1771ecf0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17773f50;  1 drivers
+v0x5bed1771efe0_0 .net/s "accumIn", 32 0, L_0x5bed17773c40;  alias, 1 drivers
+v0x5bed1771f300_0 .net/s "accumOut", 32 0, L_0x5bed17774090;  alias, 1 drivers
+v0x5bed1776f610_7 .array/port v0x5bed1776f610, 7;
+v0x5bed1771fc80_0 .net/s "hIn", 16 0, v0x5bed1776f610_7;  1 drivers
+v0x5bed1776fd70_7 .array/port v0x5bed1776fd70, 7;
+v0x5bed1771f930_0 .net/s "xIn", 16 0, v0x5bed1776fd70_7;  1 drivers
+L_0x5bed17773d70 .extend/s 33, v0x5bed1776fd70_7;
+L_0x5bed17773e60 .extend/s 33, v0x5bed1776f610_7;
+L_0x5bed17773f50 .arith/mult 33, L_0x5bed17773d70, L_0x5bed17773e60;
+L_0x5bed17774090 .arith/sum 33, L_0x5bed17773c40, L_0x5bed17773f50;
+S_0x5bed17703830 .scope generate, "unrolledMac[8]" "unrolledMac[8]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177203f0 .param/l "i" 1 3 48, +C4<01000>;
+S_0x5bed17701b90 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17703830;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176a40b0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176a40f0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176a0860_0 .net/s *"_ivl_0", 32 0, L_0x5bed177741c0;  1 drivers
+v0x5bed1769ebd0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177742b0;  1 drivers
+v0x5bed1769cf60_0 .net/s *"_ivl_5", 32 0, L_0x5bed177743a0;  1 drivers
+v0x5bed1769b330_0 .net/s "accumIn", 32 0, L_0x5bed17774090;  alias, 1 drivers
+v0x5bed17699700_0 .net/s "accumOut", 32 0, L_0x5bed177744e0;  alias, 1 drivers
+v0x5bed1776f610_8 .array/port v0x5bed1776f610, 8;
+v0x5bed17697ad0_0 .net/s "hIn", 16 0, v0x5bed1776f610_8;  1 drivers
+v0x5bed1776fd70_8 .array/port v0x5bed1776fd70, 8;
+v0x5bed17695ea0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_8;  1 drivers
+L_0x5bed177741c0 .extend/s 33, v0x5bed1776fd70_8;
+L_0x5bed177742b0 .extend/s 33, v0x5bed1776f610_8;
+L_0x5bed177743a0 .arith/mult 33, L_0x5bed177741c0, L_0x5bed177742b0;
+L_0x5bed177744e0 .arith/sum 33, L_0x5bed17774090, L_0x5bed177743a0;
+S_0x5bed176ffef0 .scope generate, "unrolledMac[9]" "unrolledMac[9]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1769d030 .param/l "i" 1 3 48, +C4<01001>;
+S_0x5bed176fe250 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176ffef0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176a2440 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176a2480 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17690a10_0 .net/s *"_ivl_0", 32 0, L_0x5bed17774610;  1 drivers
+v0x5bed1768ede0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17774700;  1 drivers
+v0x5bed1768d1b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177747f0;  1 drivers
+v0x5bed1768b580_0 .net/s "accumIn", 32 0, L_0x5bed177744e0;  alias, 1 drivers
+v0x5bed176a55d0_0 .net/s "accumOut", 32 0, L_0x5bed17774930;  alias, 1 drivers
+v0x5bed1776f610_9 .array/port v0x5bed1776f610, 9;
+v0x5bed176892d0_0 .net/s "hIn", 16 0, v0x5bed1776f610_9;  1 drivers
+v0x5bed1776fd70_9 .array/port v0x5bed1776fd70, 9;
+v0x5bed176876a0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_9;  1 drivers
+L_0x5bed17774610 .extend/s 33, v0x5bed1776fd70_9;
+L_0x5bed17774700 .extend/s 33, v0x5bed1776f610_9;
+L_0x5bed177747f0 .arith/mult 33, L_0x5bed17774610, L_0x5bed17774700;
+L_0x5bed17774930 .arith/sum 33, L_0x5bed177744e0, L_0x5bed177747f0;
+S_0x5bed176fc5b0 .scope generate, "unrolledMac[10]" "unrolledMac[10]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1768eec0 .param/l "i" 1 3 48, +C4<01010>;
+S_0x5bed176fa910 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176fc5b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17692640 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17692680 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17682210_0 .net/s *"_ivl_0", 32 0, L_0x5bed17774a60;  1 drivers
+v0x5bed176805e0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17774b50;  1 drivers
+v0x5bed1767e9b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17774c40;  1 drivers
+v0x5bed1767cd80_0 .net/s "accumIn", 32 0, L_0x5bed17774930;  alias, 1 drivers
+v0x5bed1767b150_0 .net/s "accumOut", 32 0, L_0x5bed17774d80;  alias, 1 drivers
+v0x5bed1776f610_10 .array/port v0x5bed1776f610, 10;
+v0x5bed17679520_0 .net/s "hIn", 16 0, v0x5bed1776f610_10;  1 drivers
+v0x5bed1776fd70_10 .array/port v0x5bed1776fd70, 10;
+v0x5bed176778f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_10;  1 drivers
+L_0x5bed17774a60 .extend/s 33, v0x5bed1776fd70_10;
+L_0x5bed17774b50 .extend/s 33, v0x5bed1776f610_10;
+L_0x5bed17774c40 .arith/mult 33, L_0x5bed17774a60, L_0x5bed17774b50;
+L_0x5bed17774d80 .arith/sum 33, L_0x5bed17774930, L_0x5bed17774c40;
+S_0x5bed176f8c70 .scope generate, "unrolledMac[11]" "unrolledMac[11]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1767ce70 .param/l "i" 1 3 48, +C4<01011>;
+S_0x5bed176f6fd0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176f8c70;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17685ac0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17685b00 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17674090_0 .net/s *"_ivl_0", 32 0, L_0x5bed17774eb0;  1 drivers
+v0x5bed17672460_0 .net/s *"_ivl_2", 32 0, L_0x5bed17774fa0;  1 drivers
+v0x5bed17670830_0 .net/s *"_ivl_5", 32 0, L_0x5bed17775090;  1 drivers
+v0x5bed1771f670_0 .net/s "accumIn", 32 0, L_0x5bed17774d80;  alias, 1 drivers
+v0x5bed1771d9d0_0 .net/s "accumOut", 32 0, L_0x5bed177751d0;  alias, 1 drivers
+v0x5bed1776f610_11 .array/port v0x5bed1776f610, 11;
+v0x5bed1771da90_0 .net/s "hIn", 16 0, v0x5bed1776f610_11;  1 drivers
+v0x5bed1776fd70_11 .array/port v0x5bed1776fd70, 11;
+v0x5bed1771bd30_0 .net/s "xIn", 16 0, v0x5bed1776fd70_11;  1 drivers
+L_0x5bed17774eb0 .extend/s 33, v0x5bed1776fd70_11;
+L_0x5bed17774fa0 .extend/s 33, v0x5bed1776f610_11;
+L_0x5bed17775090 .arith/mult 33, L_0x5bed17774eb0, L_0x5bed17774fa0;
+L_0x5bed177751d0 .arith/sum 33, L_0x5bed17774d80, L_0x5bed17775090;
+S_0x5bed176f5330 .scope generate, "unrolledMac[12]" "unrolledMac[12]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17672540 .param/l "i" 1 3 48, +C4<01100>;
+S_0x5bed176f3690 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176f5330;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176822d0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17682310 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17716750_0 .net/s *"_ivl_0", 32 0, L_0x5bed17775300;  1 drivers
+v0x5bed17714ab0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177753f0;  1 drivers
+v0x5bed17712e10_0 .net/s *"_ivl_5", 32 0, L_0x5bed177754e0;  1 drivers
+v0x5bed17711170_0 .net/s "accumIn", 32 0, L_0x5bed177751d0;  alias, 1 drivers
+v0x5bed1770f4d0_0 .net/s "accumOut", 32 0, L_0x5bed17775620;  alias, 1 drivers
+v0x5bed1776f610_12 .array/port v0x5bed1776f610, 12;
+v0x5bed1770d830_0 .net/s "hIn", 16 0, v0x5bed1776f610_12;  1 drivers
+v0x5bed1776fd70_12 .array/port v0x5bed1776fd70, 12;
+v0x5bed1770bb90_0 .net/s "xIn", 16 0, v0x5bed1776fd70_12;  1 drivers
+L_0x5bed17775300 .extend/s 33, v0x5bed1776fd70_12;
+L_0x5bed177753f0 .extend/s 33, v0x5bed1776f610_12;
+L_0x5bed177754e0 .arith/mult 33, L_0x5bed17775300, L_0x5bed177753f0;
+L_0x5bed17775620 .arith/sum 33, L_0x5bed177751d0, L_0x5bed177754e0;
+S_0x5bed176f19f0 .scope generate, "unrolledMac[13]" "unrolledMac[13]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177184e0 .param/l "i" 1 3 48, +C4<01101>;
+S_0x5bed176efd50 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176f19f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1771a130 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1771a170 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17708250_0 .net/s *"_ivl_0", 32 0, L_0x5bed17775750;  1 drivers
+v0x5bed177065b0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17775840;  1 drivers
+v0x5bed17704910_0 .net/s *"_ivl_5", 32 0, L_0x5bed17775930;  1 drivers
+v0x5bed17702c70_0 .net/s "accumIn", 32 0, L_0x5bed17775620;  alias, 1 drivers
+v0x5bed17700fd0_0 .net/s "accumOut", 32 0, L_0x5bed17775a70;  alias, 1 drivers
+v0x5bed1776f610_13 .array/port v0x5bed1776f610, 13;
+v0x5bed17701090_0 .net/s "hIn", 16 0, v0x5bed1776f610_13;  1 drivers
+v0x5bed1776fd70_13 .array/port v0x5bed1776fd70, 13;
+v0x5bed176ff330_0 .net/s "xIn", 16 0, v0x5bed1776fd70_13;  1 drivers
+L_0x5bed17775750 .extend/s 33, v0x5bed1776fd70_13;
+L_0x5bed17775840 .extend/s 33, v0x5bed1776f610_13;
+L_0x5bed17775930 .arith/mult 33, L_0x5bed17775750, L_0x5bed17775840;
+L_0x5bed17775a70 .arith/sum 33, L_0x5bed17775620, L_0x5bed17775930;
+S_0x5bed176ee0b0 .scope generate, "unrolledMac[14]" "unrolledMac[14]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17702d60 .param/l "i" 1 3 48, +C4<01110>;
+S_0x5bed176ec410 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176ee0b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17709ef0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17709f30 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176fba60_0 .net/s *"_ivl_0", 32 0, L_0x5bed17775ba0;  1 drivers
+v0x5bed176f9d70_0 .net/s *"_ivl_2", 32 0, L_0x5bed17775c90;  1 drivers
+v0x5bed176f80b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17775d80;  1 drivers
+v0x5bed176f6410_0 .net/s "accumIn", 32 0, L_0x5bed17775a70;  alias, 1 drivers
+v0x5bed176f4770_0 .net/s "accumOut", 32 0, L_0x5bed17775ec0;  alias, 1 drivers
+v0x5bed1776f610_14 .array/port v0x5bed1776f610, 14;
+v0x5bed176f2ad0_0 .net/s "hIn", 16 0, v0x5bed1776f610_14;  1 drivers
+v0x5bed1776fd70_14 .array/port v0x5bed1776fd70, 14;
+v0x5bed176f0e30_0 .net/s "xIn", 16 0, v0x5bed1776fd70_14;  1 drivers
+L_0x5bed17775ba0 .extend/s 33, v0x5bed1776fd70_14;
+L_0x5bed17775c90 .extend/s 33, v0x5bed1776f610_14;
+L_0x5bed17775d80 .arith/mult 33, L_0x5bed17775ba0, L_0x5bed17775c90;
+L_0x5bed17775ec0 .arith/sum 33, L_0x5bed17775a70, L_0x5bed17775d80;
+S_0x5bed176ea770 .scope generate, "unrolledMac[15]" "unrolledMac[15]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176f81a0 .param/l "i" 1 3 48, +C4<01111>;
+S_0x5bed176e8ad0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176ea770;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176fd6e0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176fd720 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176ed560_0 .net/s *"_ivl_0", 32 0, L_0x5bed17775ff0;  1 drivers
+v0x5bed176eb850_0 .net/s *"_ivl_2", 32 0, L_0x5bed177760e0;  1 drivers
+v0x5bed176eb910_0 .net/s *"_ivl_5", 32 0, L_0x5bed177761d0;  1 drivers
+v0x5bed176e9c00_0 .net/s "accumIn", 32 0, L_0x5bed17775ec0;  alias, 1 drivers
+v0x5bed176e7f10_0 .net/s "accumOut", 32 0, L_0x5bed17776310;  alias, 1 drivers
+v0x5bed1776f610_15 .array/port v0x5bed1776f610, 15;
+v0x5bed176e6270_0 .net/s "hIn", 16 0, v0x5bed1776f610_15;  1 drivers
+v0x5bed1776fd70_15 .array/port v0x5bed1776fd70, 15;
+v0x5bed176e45d0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_15;  1 drivers
+L_0x5bed17775ff0 .extend/s 33, v0x5bed1776fd70_15;
+L_0x5bed177760e0 .extend/s 33, v0x5bed1776f610_15;
+L_0x5bed177761d0 .arith/mult 33, L_0x5bed17775ff0, L_0x5bed177760e0;
+L_0x5bed17776310 .arith/sum 33, L_0x5bed17775ec0, L_0x5bed177761d0;
+S_0x5bed176e6e30 .scope generate, "unrolledMac[16]" "unrolledMac[16]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176e6350 .param/l "i" 1 3 48, +C4<010000>;
+S_0x5bed176e5190 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176e6e30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1771d030 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1771d070 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176e0d50_0 .net/s *"_ivl_0", 32 0, L_0x5bed17776440;  1 drivers
+v0x5bed176df050_0 .net/s *"_ivl_2", 32 0, L_0x5bed17776530;  1 drivers
+v0x5bed176dd350_0 .net/s *"_ivl_5", 32 0, L_0x5bed17776620;  1 drivers
+v0x5bed176db6b0_0 .net/s "accumIn", 32 0, L_0x5bed17776310;  alias, 1 drivers
+v0x5bed176d9a10_0 .net/s "accumOut", 32 0, L_0x5bed17776760;  alias, 1 drivers
+v0x5bed1776f610_16 .array/port v0x5bed1776f610, 16;
+v0x5bed176d7d70_0 .net/s "hIn", 16 0, v0x5bed1776f610_16;  1 drivers
+v0x5bed1776fd70_16 .array/port v0x5bed1776fd70, 16;
+v0x5bed176d60d0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_16;  1 drivers
+L_0x5bed17776440 .extend/s 33, v0x5bed1776fd70_16;
+L_0x5bed17776530 .extend/s 33, v0x5bed1776f610_16;
+L_0x5bed17776620 .arith/mult 33, L_0x5bed17776440, L_0x5bed17776530;
+L_0x5bed17776760 .arith/sum 33, L_0x5bed17776310, L_0x5bed17776620;
+S_0x5bed176e34f0 .scope generate, "unrolledMac[17]" "unrolledMac[17]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176db7c0 .param/l "i" 1 3 48, +C4<010001>;
+S_0x5bed176e1850 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176e34f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176ef1e0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176ef220 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176d2800_0 .net/s *"_ivl_0", 32 0, L_0x5bed17776890;  1 drivers
+v0x5bed176d0b10_0 .net/s *"_ivl_2", 32 0, L_0x5bed17776980;  1 drivers
+v0x5bed176cee50_0 .net/s *"_ivl_5", 32 0, L_0x5bed17776a70;  1 drivers
+v0x5bed176cd1b0_0 .net/s "accumIn", 32 0, L_0x5bed17776760;  alias, 1 drivers
+v0x5bed176cb510_0 .net/s "accumOut", 32 0, L_0x5bed17776bb0;  alias, 1 drivers
+v0x5bed1776f610_17 .array/port v0x5bed1776f610, 17;
+v0x5bed176c9870_0 .net/s "hIn", 16 0, v0x5bed1776f610_17;  1 drivers
+v0x5bed1776fd70_17 .array/port v0x5bed1776fd70, 17;
+v0x5bed176c7bd0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_17;  1 drivers
+L_0x5bed17776890 .extend/s 33, v0x5bed1776fd70_17;
+L_0x5bed17776980 .extend/s 33, v0x5bed1776f610_17;
+L_0x5bed17776a70 .arith/mult 33, L_0x5bed17776890, L_0x5bed17776980;
+L_0x5bed17776bb0 .arith/sum 33, L_0x5bed17776760, L_0x5bed17776a70;
+S_0x5bed176dfbb0 .scope generate, "unrolledMac[18]" "unrolledMac[18]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176cef40 .param/l "i" 1 3 48, +C4<010010>;
+S_0x5bed176ddf10 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176dfbb0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176d4480 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176d44c0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176c4300_0 .net/s *"_ivl_0", 32 0, L_0x5bed17776ce0;  1 drivers
+v0x5bed176c25f0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17776dd0;  1 drivers
+v0x5bed176c26b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17776ec0;  1 drivers
+v0x5bed176c09a0_0 .net/s "accumIn", 32 0, L_0x5bed17776bb0;  alias, 1 drivers
+v0x5bed176becb0_0 .net/s "accumOut", 32 0, L_0x5bed17777000;  alias, 1 drivers
+v0x5bed1776f610_18 .array/port v0x5bed1776f610, 18;
+v0x5bed176bd010_0 .net/s "hIn", 16 0, v0x5bed1776f610_18;  1 drivers
+v0x5bed1776fd70_18 .array/port v0x5bed1776fd70, 18;
+v0x5bed176bb370_0 .net/s "xIn", 16 0, v0x5bed1776fd70_18;  1 drivers
+L_0x5bed17776ce0 .extend/s 33, v0x5bed1776fd70_18;
+L_0x5bed17776dd0 .extend/s 33, v0x5bed1776f610_18;
+L_0x5bed17776ec0 .arith/mult 33, L_0x5bed17776ce0, L_0x5bed17776dd0;
+L_0x5bed17777000 .arith/sum 33, L_0x5bed17776bb0, L_0x5bed17776ec0;
+S_0x5bed176dc270 .scope generate, "unrolledMac[19]" "unrolledMac[19]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176bd0f0 .param/l "i" 1 3 48, +C4<010011>;
+S_0x5bed176da5d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176dc270;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176c5f80 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176c5fc0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176b5d90_0 .net/s *"_ivl_0", 32 0, L_0x5bed17777130;  1 drivers
+v0x5bed176b40f0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17777220;  1 drivers
+v0x5bed176b2450_0 .net/s *"_ivl_5", 32 0, L_0x5bed17777310;  1 drivers
+v0x5bed176b07b0_0 .net/s "accumIn", 32 0, L_0x5bed17777000;  alias, 1 drivers
+v0x5bed176aeb10_0 .net/s "accumOut", 32 0, L_0x5bed17777450;  alias, 1 drivers
+v0x5bed1776f610_19 .array/port v0x5bed1776f610, 19;
+v0x5bed176ace70_0 .net/s "hIn", 16 0, v0x5bed1776f610_19;  1 drivers
+v0x5bed1776fd70_19 .array/port v0x5bed1776fd70, 19;
+v0x5bed176ab1d0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_19;  1 drivers
+L_0x5bed17777130 .extend/s 33, v0x5bed1776fd70_19;
+L_0x5bed17777220 .extend/s 33, v0x5bed1776f610_19;
+L_0x5bed17777310 .arith/mult 33, L_0x5bed17777130, L_0x5bed17777220;
+L_0x5bed17777450 .arith/sum 33, L_0x5bed17777000, L_0x5bed17777310;
+S_0x5bed176d8930 .scope generate, "unrolledMac[20]" "unrolledMac[20]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176b2540 .param/l "i" 1 3 48, +C4<010100>;
+S_0x5bed176d6c90 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176d8930;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176b7a30 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176b7a70 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176a7890_0 .net/s *"_ivl_0", 32 0, L_0x5bed17777580;  1 drivers
+v0x5bed176a5bf0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17777670;  1 drivers
+v0x5bed176d4ff0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17777760;  1 drivers
+v0x5bed176d50e0_0 .net/s "accumIn", 32 0, L_0x5bed17777450;  alias, 1 drivers
+v0x5bed176d3350_0 .net/s "accumOut", 32 0, L_0x5bed177778a0;  alias, 1 drivers
+v0x5bed1776f610_20 .array/port v0x5bed1776f610, 20;
+v0x5bed176d3440_0 .net/s "hIn", 16 0, v0x5bed1776f610_20;  1 drivers
+v0x5bed1776fd70_20 .array/port v0x5bed1776fd70, 20;
+v0x5bed176d16b0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_20;  1 drivers
+L_0x5bed17777580 .extend/s 33, v0x5bed1776fd70_20;
+L_0x5bed17777670 .extend/s 33, v0x5bed1776f610_20;
+L_0x5bed17777760 .arith/mult 33, L_0x5bed17777580, L_0x5bed17777670;
+L_0x5bed177778a0 .arith/sum 33, L_0x5bed17777450, L_0x5bed17777760;
+S_0x5bed176cfa10 .scope generate, "unrolledMac[21]" "unrolledMac[21]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176cdd70 .param/l "i" 1 3 48, +C4<010101>;
+S_0x5bed176cc0d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176cfa10;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176a9530 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176a9570 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176c8800_0 .net/s *"_ivl_0", 32 0, L_0x5bed177779d0;  1 drivers
+v0x5bed176c6af0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17777ac0;  1 drivers
+v0x5bed176c6bd0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17777bb0;  1 drivers
+v0x5bed176c4e50_0 .net/s "accumIn", 32 0, L_0x5bed177778a0;  alias, 1 drivers
+v0x5bed176c4f40_0 .net/s "accumOut", 32 0, L_0x5bed17777cf0;  alias, 1 drivers
+v0x5bed1776f610_21 .array/port v0x5bed1776f610, 21;
+v0x5bed176c31b0_0 .net/s "hIn", 16 0, v0x5bed1776f610_21;  1 drivers
+v0x5bed1776fd70_21 .array/port v0x5bed1776fd70, 21;
+v0x5bed176c3270_0 .net/s "xIn", 16 0, v0x5bed1776fd70_21;  1 drivers
+L_0x5bed177779d0 .extend/s 33, v0x5bed1776fd70_21;
+L_0x5bed17777ac0 .extend/s 33, v0x5bed1776f610_21;
+L_0x5bed17777bb0 .arith/mult 33, L_0x5bed177779d0, L_0x5bed17777ac0;
+L_0x5bed17777cf0 .arith/sum 33, L_0x5bed177778a0, L_0x5bed17777bb0;
+S_0x5bed176bf870 .scope generate, "unrolledMac[22]" "unrolledMac[22]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176c1600 .param/l "i" 1 3 48, +C4<010110>;
+S_0x5bed176bbf30 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176bf870;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176ca430 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176ca470 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176ba380_0 .net/s *"_ivl_0", 32 0, L_0x5bed17777e20;  1 drivers
+v0x5bed176b8650_0 .net/s *"_ivl_2", 32 0, L_0x5bed17777f10;  1 drivers
+v0x5bed176b6950_0 .net/s *"_ivl_5", 32 0, L_0x5bed17778000;  1 drivers
+v0x5bed176b6a40_0 .net/s "accumIn", 32 0, L_0x5bed17777cf0;  alias, 1 drivers
+v0x5bed176b4cb0_0 .net/s "accumOut", 32 0, L_0x5bed17778140;  alias, 1 drivers
+v0x5bed1776f610_22 .array/port v0x5bed1776f610, 22;
+v0x5bed176b3010_0 .net/s "hIn", 16 0, v0x5bed1776f610_22;  1 drivers
+v0x5bed1776fd70_22 .array/port v0x5bed1776fd70, 22;
+v0x5bed176b30f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_22;  1 drivers
+L_0x5bed17777e20 .extend/s 33, v0x5bed1776fd70_22;
+L_0x5bed17777f10 .extend/s 33, v0x5bed1776f610_22;
+L_0x5bed17778000 .arith/mult 33, L_0x5bed17777e20, L_0x5bed17777f10;
+L_0x5bed17778140 .arith/sum 33, L_0x5bed17777cf0, L_0x5bed17778000;
+S_0x5bed176af6d0 .scope generate, "unrolledMac[23]" "unrolledMac[23]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176b1400 .param/l "i" 1 3 48, +C4<010111>;
+S_0x5bed176ada30 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176af6d0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176bdcb0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176bdcf0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed176aa190_0 .net/s *"_ivl_0", 32 0, L_0x5bed17778270;  1 drivers
+v0x5bed176a8450_0 .net/s *"_ivl_2", 32 0, L_0x5bed17778360;  1 drivers
+v0x5bed176a8510_0 .net/s *"_ivl_5", 32 0, L_0x5bed17778450;  1 drivers
+v0x5bed176a67d0_0 .net/s "accumIn", 32 0, L_0x5bed17778140;  alias, 1 drivers
+v0x5bed176a4b70_0 .net/s "accumOut", 32 0, L_0x5bed17778590;  alias, 1 drivers
+v0x5bed1776f610_23 .array/port v0x5bed1776f610, 23;
+v0x5bed176a2f40_0 .net/s "hIn", 16 0, v0x5bed1776f610_23;  1 drivers
+v0x5bed1776fd70_23 .array/port v0x5bed1776fd70, 23;
+v0x5bed176a3020_0 .net/s "xIn", 16 0, v0x5bed1776fd70_23;  1 drivers
+L_0x5bed17778270 .extend/s 33, v0x5bed1776fd70_23;
+L_0x5bed17778360 .extend/s 33, v0x5bed1776f610_23;
+L_0x5bed17778450 .arith/mult 33, L_0x5bed17778270, L_0x5bed17778360;
+L_0x5bed17778590 .arith/sum 33, L_0x5bed17778140, L_0x5bed17778450;
+S_0x5bed176a1310 .scope generate, "unrolledMac[24]" "unrolledMac[24]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1769f700 .param/l "i" 1 3 48, +C4<011000>;
+S_0x5bed1769dab0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176a1310;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed176abe30 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed176abe70 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1769a2c0_0 .net/s *"_ivl_0", 32 0, L_0x5bed177786c0;  1 drivers
+v0x5bed17698620_0 .net/s *"_ivl_2", 32 0, L_0x5bed177787b0;  1 drivers
+v0x5bed17698700_0 .net/s *"_ivl_5", 32 0, L_0x5bed177788a0;  1 drivers
+v0x5bed176969f0_0 .net/s "accumIn", 32 0, L_0x5bed17778590;  alias, 1 drivers
+v0x5bed17696ae0_0 .net/s "accumOut", 32 0, L_0x5bed177789e0;  alias, 1 drivers
+v0x5bed1776f610_24 .array/port v0x5bed1776f610, 24;
+v0x5bed17694de0_0 .net/s "hIn", 16 0, v0x5bed1776f610_24;  1 drivers
+v0x5bed1776fd70_24 .array/port v0x5bed1776fd70, 24;
+v0x5bed17694ec0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_24;  1 drivers
+L_0x5bed177786c0 .extend/s 33, v0x5bed1776fd70_24;
+L_0x5bed177787b0 .extend/s 33, v0x5bed1776f610_24;
+L_0x5bed177788a0 .arith/mult 33, L_0x5bed177786c0, L_0x5bed177787b0;
+L_0x5bed177789e0 .arith/sum 33, L_0x5bed17778590, L_0x5bed177788a0;
+S_0x5bed17691560 .scope generate, "unrolledMac[25]" "unrolledMac[25]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed176932c0 .param/l "i" 1 3 48, +C4<011001>;
+S_0x5bed1768dd00 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17691560;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1769be80 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1769bec0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1768a4a0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17778b10;  1 drivers
+v0x5bed1768a5a0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17778c00;  1 drivers
+v0x5bed17688870_0 .net/s *"_ivl_5", 32 0, L_0x5bed17778cf0;  1 drivers
+v0x5bed17688960_0 .net/s "accumIn", 32 0, L_0x5bed177789e0;  alias, 1 drivers
+v0x5bed17686c70_0 .net/s "accumOut", 32 0, L_0x5bed17778e30;  alias, 1 drivers
+v0x5bed1776f610_25 .array/port v0x5bed1776f610, 25;
+v0x5bed17685010_0 .net/s "hIn", 16 0, v0x5bed1776f610_25;  1 drivers
+v0x5bed1776fd70_25 .array/port v0x5bed1776fd70, 25;
+v0x5bed176850f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_25;  1 drivers
+L_0x5bed17778b10 .extend/s 33, v0x5bed1776fd70_25;
+L_0x5bed17778c00 .extend/s 33, v0x5bed1776f610_25;
+L_0x5bed17778cf0 .arith/mult 33, L_0x5bed17778b10, L_0x5bed17778c00;
+L_0x5bed17778e30 .arith/sum 33, L_0x5bed177789e0, L_0x5bed17778cf0;
+S_0x5bed176817b0 .scope generate, "unrolledMac[26]" "unrolledMac[26]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17683470 .param/l "i" 1 3 48, +C4<011010>;
+S_0x5bed1767fb80 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed176817b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1768fa40 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1768fa80 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1767c3c0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17778f60;  1 drivers
+v0x5bed1767a6f0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17779050;  1 drivers
+v0x5bed1767a7b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17779140;  1 drivers
+v0x5bed17678ae0_0 .net/s "accumIn", 32 0, L_0x5bed17778e30;  alias, 1 drivers
+v0x5bed17676e90_0 .net/s "accumOut", 32 0, L_0x5bed17779280;  alias, 1 drivers
+v0x5bed1776f610_26 .array/port v0x5bed1776f610, 26;
+v0x5bed17675260_0 .net/s "hIn", 16 0, v0x5bed1776f610_26;  1 drivers
+v0x5bed1776fd70_26 .array/port v0x5bed1776fd70, 26;
+v0x5bed17675340_0 .net/s "xIn", 16 0, v0x5bed1776fd70_26;  1 drivers
+L_0x5bed17778f60 .extend/s 33, v0x5bed1776fd70_26;
+L_0x5bed17779050 .extend/s 33, v0x5bed1776f610_26;
+L_0x5bed17779140 .arith/mult 33, L_0x5bed17778f60, L_0x5bed17779050;
+L_0x5bed17779280 .arith/sum 33, L_0x5bed17778e30, L_0x5bed17779140;
+S_0x5bed17673630 .scope generate, "unrolledMac[27]" "unrolledMac[27]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17671a20 .param/l "i" 1 3 48, +C4<011011>;
+S_0x5bed1766fdd0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17673630;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1767dff0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1767e030 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17729cd0_0 .net/s *"_ivl_0", 32 0, L_0x5bed177793b0;  1 drivers
+v0x5bed17729dd0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177794a0;  1 drivers
+v0x5bed175ea790_0 .net/s *"_ivl_5", 32 0, L_0x5bed17779590;  1 drivers
+v0x5bed175ea880_0 .net/s "accumIn", 32 0, L_0x5bed17779280;  alias, 1 drivers
+v0x5bed175ea970_0 .net/s "accumOut", 32 0, L_0x5bed177796d0;  alias, 1 drivers
+v0x5bed1776f610_27 .array/port v0x5bed1776f610, 27;
+v0x5bed175eaa80_0 .net/s "hIn", 16 0, v0x5bed1776f610_27;  1 drivers
+v0x5bed1776fd70_27 .array/port v0x5bed1776fd70, 27;
+v0x5bed175eab60_0 .net/s "xIn", 16 0, v0x5bed1776fd70_27;  1 drivers
+L_0x5bed177793b0 .extend/s 33, v0x5bed1776fd70_27;
+L_0x5bed177794a0 .extend/s 33, v0x5bed1776f610_27;
+L_0x5bed17779590 .arith/mult 33, L_0x5bed177793b0, L_0x5bed177794a0;
+L_0x5bed177796d0 .arith/sum 33, L_0x5bed17779280, L_0x5bed17779590;
+S_0x5bed175ec740 .scope generate, "unrolledMac[28]" "unrolledMac[28]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed175ec920 .param/l "i" 1 3 48, +C4<011100>;
+S_0x5bed175eca00 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed175ec740;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17724b00 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17724b40 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed175a86b0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17779800;  1 drivers
+v0x5bed175a87b0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177798f0;  1 drivers
+v0x5bed1772f490_0 .net/s *"_ivl_5", 32 0, L_0x5bed177799e0;  1 drivers
+v0x5bed1772f530_0 .net/s "accumIn", 32 0, L_0x5bed177796d0;  alias, 1 drivers
+v0x5bed1772f600_0 .net/s "accumOut", 32 0, L_0x5bed17779b20;  alias, 1 drivers
+v0x5bed1776f610_28 .array/port v0x5bed1776f610, 28;
+v0x5bed1772f710_0 .net/s "hIn", 16 0, v0x5bed1776f610_28;  1 drivers
+v0x5bed1776fd70_28 .array/port v0x5bed1776fd70, 28;
+v0x5bed1772f7f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_28;  1 drivers
+L_0x5bed17779800 .extend/s 33, v0x5bed1776fd70_28;
+L_0x5bed177798f0 .extend/s 33, v0x5bed1776f610_28;
+L_0x5bed177799e0 .arith/mult 33, L_0x5bed17779800, L_0x5bed177798f0;
+L_0x5bed17779b20 .arith/sum 33, L_0x5bed177796d0, L_0x5bed177799e0;
+S_0x5bed1772f950 .scope generate, "unrolledMac[29]" "unrolledMac[29]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1772fb50 .param/l "i" 1 3 48, +C4<011101>;
+S_0x5bed1772fc30 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1772f950;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed175a8530 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed175a8570 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17730010_0 .net/s *"_ivl_0", 32 0, L_0x5bed17779c50;  1 drivers
+v0x5bed17730110_0 .net/s *"_ivl_2", 32 0, L_0x5bed17779d40;  1 drivers
+v0x5bed177301f0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17779e30;  1 drivers
+v0x5bed177302e0_0 .net/s "accumIn", 32 0, L_0x5bed17779b20;  alias, 1 drivers
+v0x5bed177303d0_0 .net/s "accumOut", 32 0, L_0x5bed17779f70;  alias, 1 drivers
+v0x5bed1776f610_29 .array/port v0x5bed1776f610, 29;
+v0x5bed177304e0_0 .net/s "hIn", 16 0, v0x5bed1776f610_29;  1 drivers
+v0x5bed1776fd70_29 .array/port v0x5bed1776fd70, 29;
+v0x5bed177305c0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_29;  1 drivers
+L_0x5bed17779c50 .extend/s 33, v0x5bed1776fd70_29;
+L_0x5bed17779d40 .extend/s 33, v0x5bed1776f610_29;
+L_0x5bed17779e30 .arith/mult 33, L_0x5bed17779c50, L_0x5bed17779d40;
+L_0x5bed17779f70 .arith/sum 33, L_0x5bed17779b20, L_0x5bed17779e30;
+S_0x5bed17730720 .scope generate, "unrolledMac[30]" "unrolledMac[30]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17730920 .param/l "i" 1 3 48, +C4<011110>;
+S_0x5bed17730a00 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17730720;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1772fe60 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1772fea0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17730de0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777a0a0;  1 drivers
+v0x5bed17730ee0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777a190;  1 drivers
+v0x5bed17730fc0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777a280;  1 drivers
+v0x5bed177310b0_0 .net/s "accumIn", 32 0, L_0x5bed17779f70;  alias, 1 drivers
+v0x5bed177311a0_0 .net/s "accumOut", 32 0, L_0x5bed1777a3c0;  alias, 1 drivers
+v0x5bed1776f610_30 .array/port v0x5bed1776f610, 30;
+v0x5bed177312b0_0 .net/s "hIn", 16 0, v0x5bed1776f610_30;  1 drivers
+v0x5bed1776fd70_30 .array/port v0x5bed1776fd70, 30;
+v0x5bed17731390_0 .net/s "xIn", 16 0, v0x5bed1776fd70_30;  1 drivers
+L_0x5bed1777a0a0 .extend/s 33, v0x5bed1776fd70_30;
+L_0x5bed1777a190 .extend/s 33, v0x5bed1776f610_30;
+L_0x5bed1777a280 .arith/mult 33, L_0x5bed1777a0a0, L_0x5bed1777a190;
+L_0x5bed1777a3c0 .arith/sum 33, L_0x5bed17779f70, L_0x5bed1777a280;
+S_0x5bed177314f0 .scope generate, "unrolledMac[31]" "unrolledMac[31]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177316f0 .param/l "i" 1 3 48, +C4<011111>;
+S_0x5bed177317d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177314f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17730c30 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17730c70 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17731bb0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777a4f0;  1 drivers
+v0x5bed17731cb0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777a5e0;  1 drivers
+v0x5bed17731d90_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777a6d0;  1 drivers
+v0x5bed17731e80_0 .net/s "accumIn", 32 0, L_0x5bed1777a3c0;  alias, 1 drivers
+v0x5bed17731f70_0 .net/s "accumOut", 32 0, L_0x5bed1777a810;  alias, 1 drivers
+v0x5bed1776f610_31 .array/port v0x5bed1776f610, 31;
+v0x5bed17732080_0 .net/s "hIn", 16 0, v0x5bed1776f610_31;  1 drivers
+v0x5bed1776fd70_31 .array/port v0x5bed1776fd70, 31;
+v0x5bed17732160_0 .net/s "xIn", 16 0, v0x5bed1776fd70_31;  1 drivers
+L_0x5bed1777a4f0 .extend/s 33, v0x5bed1776fd70_31;
+L_0x5bed1777a5e0 .extend/s 33, v0x5bed1776f610_31;
+L_0x5bed1777a6d0 .arith/mult 33, L_0x5bed1777a4f0, L_0x5bed1777a5e0;
+L_0x5bed1777a810 .arith/sum 33, L_0x5bed1777a3c0, L_0x5bed1777a6d0;
+S_0x5bed177322c0 .scope generate, "unrolledMac[32]" "unrolledMac[32]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177324c0 .param/l "i" 1 3 48, +C4<0100000>;
+S_0x5bed17732580 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177322c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17731a00 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17731a40 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17732980_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777a940;  1 drivers
+v0x5bed17732a80_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777aa30;  1 drivers
+v0x5bed17732b60_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777ab20;  1 drivers
+v0x5bed17732c50_0 .net/s "accumIn", 32 0, L_0x5bed1777a810;  alias, 1 drivers
+v0x5bed17732d40_0 .net/s "accumOut", 32 0, L_0x5bed1777ac60;  alias, 1 drivers
+v0x5bed1776f610_32 .array/port v0x5bed1776f610, 32;
+v0x5bed17732e50_0 .net/s "hIn", 16 0, v0x5bed1776f610_32;  1 drivers
+v0x5bed1776fd70_32 .array/port v0x5bed1776fd70, 32;
+v0x5bed17732f30_0 .net/s "xIn", 16 0, v0x5bed1776fd70_32;  1 drivers
+L_0x5bed1777a940 .extend/s 33, v0x5bed1776fd70_32;
+L_0x5bed1777aa30 .extend/s 33, v0x5bed1776f610_32;
+L_0x5bed1777ab20 .arith/mult 33, L_0x5bed1777a940, L_0x5bed1777aa30;
+L_0x5bed1777ac60 .arith/sum 33, L_0x5bed1777a810, L_0x5bed1777ab20;
+S_0x5bed17733090 .scope generate, "unrolledMac[33]" "unrolledMac[33]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17733290 .param/l "i" 1 3 48, +C4<0100001>;
+S_0x5bed17733350 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17733090;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177327d0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17732810 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17733750_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777ad90;  1 drivers
+v0x5bed17733850_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777ae80;  1 drivers
+v0x5bed17733930_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777af70;  1 drivers
+v0x5bed17733a20_0 .net/s "accumIn", 32 0, L_0x5bed1777ac60;  alias, 1 drivers
+v0x5bed17733b10_0 .net/s "accumOut", 32 0, L_0x5bed1777b0b0;  alias, 1 drivers
+v0x5bed1776f610_33 .array/port v0x5bed1776f610, 33;
+v0x5bed17733c20_0 .net/s "hIn", 16 0, v0x5bed1776f610_33;  1 drivers
+v0x5bed1776fd70_33 .array/port v0x5bed1776fd70, 33;
+v0x5bed17733d00_0 .net/s "xIn", 16 0, v0x5bed1776fd70_33;  1 drivers
+L_0x5bed1777ad90 .extend/s 33, v0x5bed1776fd70_33;
+L_0x5bed1777ae80 .extend/s 33, v0x5bed1776f610_33;
+L_0x5bed1777af70 .arith/mult 33, L_0x5bed1777ad90, L_0x5bed1777ae80;
+L_0x5bed1777b0b0 .arith/sum 33, L_0x5bed1777ac60, L_0x5bed1777af70;
+S_0x5bed17733e60 .scope generate, "unrolledMac[34]" "unrolledMac[34]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17734060 .param/l "i" 1 3 48, +C4<0100010>;
+S_0x5bed17734120 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17733e60;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177335a0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177335e0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17734520_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777b1e0;  1 drivers
+v0x5bed17734620_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777b2d0;  1 drivers
+v0x5bed17734700_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777b3c0;  1 drivers
+v0x5bed177347f0_0 .net/s "accumIn", 32 0, L_0x5bed1777b0b0;  alias, 1 drivers
+v0x5bed177348e0_0 .net/s "accumOut", 32 0, L_0x5bed1777b500;  alias, 1 drivers
+v0x5bed1776f610_34 .array/port v0x5bed1776f610, 34;
+v0x5bed177349f0_0 .net/s "hIn", 16 0, v0x5bed1776f610_34;  1 drivers
+v0x5bed1776fd70_34 .array/port v0x5bed1776fd70, 34;
+v0x5bed17734ad0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_34;  1 drivers
+L_0x5bed1777b1e0 .extend/s 33, v0x5bed1776fd70_34;
+L_0x5bed1777b2d0 .extend/s 33, v0x5bed1776f610_34;
+L_0x5bed1777b3c0 .arith/mult 33, L_0x5bed1777b1e0, L_0x5bed1777b2d0;
+L_0x5bed1777b500 .arith/sum 33, L_0x5bed1777b0b0, L_0x5bed1777b3c0;
+S_0x5bed17734c30 .scope generate, "unrolledMac[35]" "unrolledMac[35]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17734e30 .param/l "i" 1 3 48, +C4<0100011>;
+S_0x5bed17734ef0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17734c30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17734370 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177343b0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177352f0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777b630;  1 drivers
+v0x5bed177353f0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777b720;  1 drivers
+v0x5bed177354d0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777b810;  1 drivers
+v0x5bed177355c0_0 .net/s "accumIn", 32 0, L_0x5bed1777b500;  alias, 1 drivers
+v0x5bed177356b0_0 .net/s "accumOut", 32 0, L_0x5bed1777b950;  alias, 1 drivers
+v0x5bed1776f610_35 .array/port v0x5bed1776f610, 35;
+v0x5bed177357c0_0 .net/s "hIn", 16 0, v0x5bed1776f610_35;  1 drivers
+v0x5bed1776fd70_35 .array/port v0x5bed1776fd70, 35;
+v0x5bed177358a0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_35;  1 drivers
+L_0x5bed1777b630 .extend/s 33, v0x5bed1776fd70_35;
+L_0x5bed1777b720 .extend/s 33, v0x5bed1776f610_35;
+L_0x5bed1777b810 .arith/mult 33, L_0x5bed1777b630, L_0x5bed1777b720;
+L_0x5bed1777b950 .arith/sum 33, L_0x5bed1777b500, L_0x5bed1777b810;
+S_0x5bed17735a00 .scope generate, "unrolledMac[36]" "unrolledMac[36]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17735c00 .param/l "i" 1 3 48, +C4<0100100>;
+S_0x5bed17735cc0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17735a00;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17735140 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17735180 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177360c0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777ba80;  1 drivers
+v0x5bed177361c0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777bb70;  1 drivers
+v0x5bed177362a0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777bc60;  1 drivers
+v0x5bed17736390_0 .net/s "accumIn", 32 0, L_0x5bed1777b950;  alias, 1 drivers
+v0x5bed17736480_0 .net/s "accumOut", 32 0, L_0x5bed1777bda0;  alias, 1 drivers
+v0x5bed1776f610_36 .array/port v0x5bed1776f610, 36;
+v0x5bed17736590_0 .net/s "hIn", 16 0, v0x5bed1776f610_36;  1 drivers
+v0x5bed1776fd70_36 .array/port v0x5bed1776fd70, 36;
+v0x5bed17736670_0 .net/s "xIn", 16 0, v0x5bed1776fd70_36;  1 drivers
+L_0x5bed1777ba80 .extend/s 33, v0x5bed1776fd70_36;
+L_0x5bed1777bb70 .extend/s 33, v0x5bed1776f610_36;
+L_0x5bed1777bc60 .arith/mult 33, L_0x5bed1777ba80, L_0x5bed1777bb70;
+L_0x5bed1777bda0 .arith/sum 33, L_0x5bed1777b950, L_0x5bed1777bc60;
+S_0x5bed177367d0 .scope generate, "unrolledMac[37]" "unrolledMac[37]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177369d0 .param/l "i" 1 3 48, +C4<0100101>;
+S_0x5bed17736a90 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177367d0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17735f10 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17735f50 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17736e90_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777bed0;  1 drivers
+v0x5bed17736f90_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777bfc0;  1 drivers
+v0x5bed17737070_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777c0b0;  1 drivers
+v0x5bed17737160_0 .net/s "accumIn", 32 0, L_0x5bed1777bda0;  alias, 1 drivers
+v0x5bed17737250_0 .net/s "accumOut", 32 0, L_0x5bed1777c1f0;  alias, 1 drivers
+v0x5bed1776f610_37 .array/port v0x5bed1776f610, 37;
+v0x5bed17737360_0 .net/s "hIn", 16 0, v0x5bed1776f610_37;  1 drivers
+v0x5bed1776fd70_37 .array/port v0x5bed1776fd70, 37;
+v0x5bed17737440_0 .net/s "xIn", 16 0, v0x5bed1776fd70_37;  1 drivers
+L_0x5bed1777bed0 .extend/s 33, v0x5bed1776fd70_37;
+L_0x5bed1777bfc0 .extend/s 33, v0x5bed1776f610_37;
+L_0x5bed1777c0b0 .arith/mult 33, L_0x5bed1777bed0, L_0x5bed1777bfc0;
+L_0x5bed1777c1f0 .arith/sum 33, L_0x5bed1777bda0, L_0x5bed1777c0b0;
+S_0x5bed177375a0 .scope generate, "unrolledMac[38]" "unrolledMac[38]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177377a0 .param/l "i" 1 3 48, +C4<0100110>;
+S_0x5bed17737860 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177375a0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17736ce0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17736d20 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17737c60_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777c320;  1 drivers
+v0x5bed17737d60_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777c410;  1 drivers
+v0x5bed17737e40_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777c500;  1 drivers
+v0x5bed17737f30_0 .net/s "accumIn", 32 0, L_0x5bed1777c1f0;  alias, 1 drivers
+v0x5bed17738020_0 .net/s "accumOut", 32 0, L_0x5bed1777c640;  alias, 1 drivers
+v0x5bed1776f610_38 .array/port v0x5bed1776f610, 38;
+v0x5bed17738130_0 .net/s "hIn", 16 0, v0x5bed1776f610_38;  1 drivers
+v0x5bed1776fd70_38 .array/port v0x5bed1776fd70, 38;
+v0x5bed17738210_0 .net/s "xIn", 16 0, v0x5bed1776fd70_38;  1 drivers
+L_0x5bed1777c320 .extend/s 33, v0x5bed1776fd70_38;
+L_0x5bed1777c410 .extend/s 33, v0x5bed1776f610_38;
+L_0x5bed1777c500 .arith/mult 33, L_0x5bed1777c320, L_0x5bed1777c410;
+L_0x5bed1777c640 .arith/sum 33, L_0x5bed1777c1f0, L_0x5bed1777c500;
+S_0x5bed17738370 .scope generate, "unrolledMac[39]" "unrolledMac[39]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17738570 .param/l "i" 1 3 48, +C4<0100111>;
+S_0x5bed17738630 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17738370;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17737ab0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17737af0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17738a30_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777c770;  1 drivers
+v0x5bed17738b30_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777c860;  1 drivers
+v0x5bed17738c10_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777c950;  1 drivers
+v0x5bed17738d00_0 .net/s "accumIn", 32 0, L_0x5bed1777c640;  alias, 1 drivers
+v0x5bed17738df0_0 .net/s "accumOut", 32 0, L_0x5bed1777ca90;  alias, 1 drivers
+v0x5bed1776f610_39 .array/port v0x5bed1776f610, 39;
+v0x5bed17738f00_0 .net/s "hIn", 16 0, v0x5bed1776f610_39;  1 drivers
+v0x5bed1776fd70_39 .array/port v0x5bed1776fd70, 39;
+v0x5bed17738fe0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_39;  1 drivers
+L_0x5bed1777c770 .extend/s 33, v0x5bed1776fd70_39;
+L_0x5bed1777c860 .extend/s 33, v0x5bed1776f610_39;
+L_0x5bed1777c950 .arith/mult 33, L_0x5bed1777c770, L_0x5bed1777c860;
+L_0x5bed1777ca90 .arith/sum 33, L_0x5bed1777c640, L_0x5bed1777c950;
+S_0x5bed17739140 .scope generate, "unrolledMac[40]" "unrolledMac[40]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17739340 .param/l "i" 1 3 48, +C4<0101000>;
+S_0x5bed17739400 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17739140;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17738880 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177388c0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17739800_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777cbc0;  1 drivers
+v0x5bed17739900_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777ccb0;  1 drivers
+v0x5bed177399e0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777cda0;  1 drivers
+v0x5bed17739ad0_0 .net/s "accumIn", 32 0, L_0x5bed1777ca90;  alias, 1 drivers
+v0x5bed17739bc0_0 .net/s "accumOut", 32 0, L_0x5bed1777cee0;  alias, 1 drivers
+v0x5bed1776f610_40 .array/port v0x5bed1776f610, 40;
+v0x5bed17739cd0_0 .net/s "hIn", 16 0, v0x5bed1776f610_40;  1 drivers
+v0x5bed1776fd70_40 .array/port v0x5bed1776fd70, 40;
+v0x5bed17739db0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_40;  1 drivers
+L_0x5bed1777cbc0 .extend/s 33, v0x5bed1776fd70_40;
+L_0x5bed1777ccb0 .extend/s 33, v0x5bed1776f610_40;
+L_0x5bed1777cda0 .arith/mult 33, L_0x5bed1777cbc0, L_0x5bed1777ccb0;
+L_0x5bed1777cee0 .arith/sum 33, L_0x5bed1777ca90, L_0x5bed1777cda0;
+S_0x5bed17739f10 .scope generate, "unrolledMac[41]" "unrolledMac[41]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773a110 .param/l "i" 1 3 48, +C4<0101001>;
+S_0x5bed1773a1d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17739f10;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17739650 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17739690 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773a5d0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777d010;  1 drivers
+v0x5bed1773a6d0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777d100;  1 drivers
+v0x5bed1773a7b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777d1f0;  1 drivers
+v0x5bed1773a8a0_0 .net/s "accumIn", 32 0, L_0x5bed1777cee0;  alias, 1 drivers
+v0x5bed1773a990_0 .net/s "accumOut", 32 0, L_0x5bed1777d330;  alias, 1 drivers
+v0x5bed1776f610_41 .array/port v0x5bed1776f610, 41;
+v0x5bed1773aaa0_0 .net/s "hIn", 16 0, v0x5bed1776f610_41;  1 drivers
+v0x5bed1776fd70_41 .array/port v0x5bed1776fd70, 41;
+v0x5bed1773ab80_0 .net/s "xIn", 16 0, v0x5bed1776fd70_41;  1 drivers
+L_0x5bed1777d010 .extend/s 33, v0x5bed1776fd70_41;
+L_0x5bed1777d100 .extend/s 33, v0x5bed1776f610_41;
+L_0x5bed1777d1f0 .arith/mult 33, L_0x5bed1777d010, L_0x5bed1777d100;
+L_0x5bed1777d330 .arith/sum 33, L_0x5bed1777cee0, L_0x5bed1777d1f0;
+S_0x5bed1773ace0 .scope generate, "unrolledMac[42]" "unrolledMac[42]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773aee0 .param/l "i" 1 3 48, +C4<0101010>;
+S_0x5bed1773afa0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773ace0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773a420 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773a460 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773b3a0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777d460;  1 drivers
+v0x5bed1773b4a0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777d550;  1 drivers
+v0x5bed1773b580_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777d640;  1 drivers
+v0x5bed1773b670_0 .net/s "accumIn", 32 0, L_0x5bed1777d330;  alias, 1 drivers
+v0x5bed1773b760_0 .net/s "accumOut", 32 0, L_0x5bed1777d780;  alias, 1 drivers
+v0x5bed1776f610_42 .array/port v0x5bed1776f610, 42;
+v0x5bed1773b870_0 .net/s "hIn", 16 0, v0x5bed1776f610_42;  1 drivers
+v0x5bed1776fd70_42 .array/port v0x5bed1776fd70, 42;
+v0x5bed1773b950_0 .net/s "xIn", 16 0, v0x5bed1776fd70_42;  1 drivers
+L_0x5bed1777d460 .extend/s 33, v0x5bed1776fd70_42;
+L_0x5bed1777d550 .extend/s 33, v0x5bed1776f610_42;
+L_0x5bed1777d640 .arith/mult 33, L_0x5bed1777d460, L_0x5bed1777d550;
+L_0x5bed1777d780 .arith/sum 33, L_0x5bed1777d330, L_0x5bed1777d640;
+S_0x5bed1773bab0 .scope generate, "unrolledMac[43]" "unrolledMac[43]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773bcb0 .param/l "i" 1 3 48, +C4<0101011>;
+S_0x5bed1773bd70 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773bab0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773b1f0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773b230 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773c170_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777d8b0;  1 drivers
+v0x5bed1773c270_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777d9a0;  1 drivers
+v0x5bed1773c350_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777da90;  1 drivers
+v0x5bed1773c440_0 .net/s "accumIn", 32 0, L_0x5bed1777d780;  alias, 1 drivers
+v0x5bed1773c530_0 .net/s "accumOut", 32 0, L_0x5bed1777dbd0;  alias, 1 drivers
+v0x5bed1776f610_43 .array/port v0x5bed1776f610, 43;
+v0x5bed1773c640_0 .net/s "hIn", 16 0, v0x5bed1776f610_43;  1 drivers
+v0x5bed1776fd70_43 .array/port v0x5bed1776fd70, 43;
+v0x5bed1773c720_0 .net/s "xIn", 16 0, v0x5bed1776fd70_43;  1 drivers
+L_0x5bed1777d8b0 .extend/s 33, v0x5bed1776fd70_43;
+L_0x5bed1777d9a0 .extend/s 33, v0x5bed1776f610_43;
+L_0x5bed1777da90 .arith/mult 33, L_0x5bed1777d8b0, L_0x5bed1777d9a0;
+L_0x5bed1777dbd0 .arith/sum 33, L_0x5bed1777d780, L_0x5bed1777da90;
+S_0x5bed1773c880 .scope generate, "unrolledMac[44]" "unrolledMac[44]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773ca80 .param/l "i" 1 3 48, +C4<0101100>;
+S_0x5bed1773cb40 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773c880;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773bfc0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773c000 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773cf40_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777dd00;  1 drivers
+v0x5bed1773d040_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777ddf0;  1 drivers
+v0x5bed1773d120_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777dee0;  1 drivers
+v0x5bed1773d210_0 .net/s "accumIn", 32 0, L_0x5bed1777dbd0;  alias, 1 drivers
+v0x5bed1773d300_0 .net/s "accumOut", 32 0, L_0x5bed1777e020;  alias, 1 drivers
+v0x5bed1776f610_44 .array/port v0x5bed1776f610, 44;
+v0x5bed1773d410_0 .net/s "hIn", 16 0, v0x5bed1776f610_44;  1 drivers
+v0x5bed1776fd70_44 .array/port v0x5bed1776fd70, 44;
+v0x5bed1773d4f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_44;  1 drivers
+L_0x5bed1777dd00 .extend/s 33, v0x5bed1776fd70_44;
+L_0x5bed1777ddf0 .extend/s 33, v0x5bed1776f610_44;
+L_0x5bed1777dee0 .arith/mult 33, L_0x5bed1777dd00, L_0x5bed1777ddf0;
+L_0x5bed1777e020 .arith/sum 33, L_0x5bed1777dbd0, L_0x5bed1777dee0;
+S_0x5bed1773d650 .scope generate, "unrolledMac[45]" "unrolledMac[45]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773d850 .param/l "i" 1 3 48, +C4<0101101>;
+S_0x5bed1773d910 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773d650;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773cd90 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773cdd0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773dd10_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777e150;  1 drivers
+v0x5bed1773de10_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777e240;  1 drivers
+v0x5bed1773def0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777e330;  1 drivers
+v0x5bed1773dfe0_0 .net/s "accumIn", 32 0, L_0x5bed1777e020;  alias, 1 drivers
+v0x5bed1773e0d0_0 .net/s "accumOut", 32 0, L_0x5bed1777e470;  alias, 1 drivers
+v0x5bed1776f610_45 .array/port v0x5bed1776f610, 45;
+v0x5bed1773e1e0_0 .net/s "hIn", 16 0, v0x5bed1776f610_45;  1 drivers
+v0x5bed1776fd70_45 .array/port v0x5bed1776fd70, 45;
+v0x5bed1773e2c0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_45;  1 drivers
+L_0x5bed1777e150 .extend/s 33, v0x5bed1776fd70_45;
+L_0x5bed1777e240 .extend/s 33, v0x5bed1776f610_45;
+L_0x5bed1777e330 .arith/mult 33, L_0x5bed1777e150, L_0x5bed1777e240;
+L_0x5bed1777e470 .arith/sum 33, L_0x5bed1777e020, L_0x5bed1777e330;
+S_0x5bed1773e420 .scope generate, "unrolledMac[46]" "unrolledMac[46]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773e620 .param/l "i" 1 3 48, +C4<0101110>;
+S_0x5bed1773e6e0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773e420;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773db60 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773dba0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773eae0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777e5a0;  1 drivers
+v0x5bed1773ebe0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777e690;  1 drivers
+v0x5bed1773ecc0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777e780;  1 drivers
+v0x5bed1773edb0_0 .net/s "accumIn", 32 0, L_0x5bed1777e470;  alias, 1 drivers
+v0x5bed1773eea0_0 .net/s "accumOut", 32 0, L_0x5bed1777e8c0;  alias, 1 drivers
+v0x5bed1776f610_46 .array/port v0x5bed1776f610, 46;
+v0x5bed1773efb0_0 .net/s "hIn", 16 0, v0x5bed1776f610_46;  1 drivers
+v0x5bed1776fd70_46 .array/port v0x5bed1776fd70, 46;
+v0x5bed1773f090_0 .net/s "xIn", 16 0, v0x5bed1776fd70_46;  1 drivers
+L_0x5bed1777e5a0 .extend/s 33, v0x5bed1776fd70_46;
+L_0x5bed1777e690 .extend/s 33, v0x5bed1776f610_46;
+L_0x5bed1777e780 .arith/mult 33, L_0x5bed1777e5a0, L_0x5bed1777e690;
+L_0x5bed1777e8c0 .arith/sum 33, L_0x5bed1777e470, L_0x5bed1777e780;
+S_0x5bed1773f1f0 .scope generate, "unrolledMac[47]" "unrolledMac[47]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1773f3f0 .param/l "i" 1 3 48, +C4<0101111>;
+S_0x5bed1773f4b0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773f1f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773e930 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773e970 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1773f8b0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777e9f0;  1 drivers
+v0x5bed1773f9b0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777eae0;  1 drivers
+v0x5bed1773fa90_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777ebd0;  1 drivers
+v0x5bed1773fb80_0 .net/s "accumIn", 32 0, L_0x5bed1777e8c0;  alias, 1 drivers
+v0x5bed1773fc70_0 .net/s "accumOut", 32 0, L_0x5bed1777ed10;  alias, 1 drivers
+v0x5bed1776f610_47 .array/port v0x5bed1776f610, 47;
+v0x5bed1773fd80_0 .net/s "hIn", 16 0, v0x5bed1776f610_47;  1 drivers
+v0x5bed1776fd70_47 .array/port v0x5bed1776fd70, 47;
+v0x5bed1773fe60_0 .net/s "xIn", 16 0, v0x5bed1776fd70_47;  1 drivers
+L_0x5bed1777e9f0 .extend/s 33, v0x5bed1776fd70_47;
+L_0x5bed1777eae0 .extend/s 33, v0x5bed1776f610_47;
+L_0x5bed1777ebd0 .arith/mult 33, L_0x5bed1777e9f0, L_0x5bed1777eae0;
+L_0x5bed1777ed10 .arith/sum 33, L_0x5bed1777e8c0, L_0x5bed1777ebd0;
+S_0x5bed1773ffc0 .scope generate, "unrolledMac[48]" "unrolledMac[48]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177401c0 .param/l "i" 1 3 48, +C4<0110000>;
+S_0x5bed17740280 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1773ffc0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1773f700 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1773f740 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17740680_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777ee40;  1 drivers
+v0x5bed17740780_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777ef30;  1 drivers
+v0x5bed17740860_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777f020;  1 drivers
+v0x5bed17740950_0 .net/s "accumIn", 32 0, L_0x5bed1777ed10;  alias, 1 drivers
+v0x5bed17740a40_0 .net/s "accumOut", 32 0, L_0x5bed1777f160;  alias, 1 drivers
+v0x5bed1776f610_48 .array/port v0x5bed1776f610, 48;
+v0x5bed17740b50_0 .net/s "hIn", 16 0, v0x5bed1776f610_48;  1 drivers
+v0x5bed1776fd70_48 .array/port v0x5bed1776fd70, 48;
+v0x5bed17740c30_0 .net/s "xIn", 16 0, v0x5bed1776fd70_48;  1 drivers
+L_0x5bed1777ee40 .extend/s 33, v0x5bed1776fd70_48;
+L_0x5bed1777ef30 .extend/s 33, v0x5bed1776f610_48;
+L_0x5bed1777f020 .arith/mult 33, L_0x5bed1777ee40, L_0x5bed1777ef30;
+L_0x5bed1777f160 .arith/sum 33, L_0x5bed1777ed10, L_0x5bed1777f020;
+S_0x5bed17740d90 .scope generate, "unrolledMac[49]" "unrolledMac[49]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17740f90 .param/l "i" 1 3 48, +C4<0110001>;
+S_0x5bed17741050 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17740d90;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177404d0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17740510 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17741450_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777f290;  1 drivers
+v0x5bed17741550_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777f380;  1 drivers
+v0x5bed17741630_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777f470;  1 drivers
+v0x5bed17741720_0 .net/s "accumIn", 32 0, L_0x5bed1777f160;  alias, 1 drivers
+v0x5bed17741810_0 .net/s "accumOut", 32 0, L_0x5bed1777f5b0;  alias, 1 drivers
+v0x5bed1776f610_49 .array/port v0x5bed1776f610, 49;
+v0x5bed17741920_0 .net/s "hIn", 16 0, v0x5bed1776f610_49;  1 drivers
+v0x5bed1776fd70_49 .array/port v0x5bed1776fd70, 49;
+v0x5bed17741a00_0 .net/s "xIn", 16 0, v0x5bed1776fd70_49;  1 drivers
+L_0x5bed1777f290 .extend/s 33, v0x5bed1776fd70_49;
+L_0x5bed1777f380 .extend/s 33, v0x5bed1776f610_49;
+L_0x5bed1777f470 .arith/mult 33, L_0x5bed1777f290, L_0x5bed1777f380;
+L_0x5bed1777f5b0 .arith/sum 33, L_0x5bed1777f160, L_0x5bed1777f470;
+S_0x5bed17741b60 .scope generate, "unrolledMac[50]" "unrolledMac[50]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17741d60 .param/l "i" 1 3 48, +C4<0110010>;
+S_0x5bed17741e20 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17741b60;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177412a0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177412e0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17742220_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777f6e0;  1 drivers
+v0x5bed17742320_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777f7d0;  1 drivers
+v0x5bed17742400_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777f8c0;  1 drivers
+v0x5bed177424f0_0 .net/s "accumIn", 32 0, L_0x5bed1777f5b0;  alias, 1 drivers
+v0x5bed177425e0_0 .net/s "accumOut", 32 0, L_0x5bed1777fa00;  alias, 1 drivers
+v0x5bed1776f610_50 .array/port v0x5bed1776f610, 50;
+v0x5bed177426f0_0 .net/s "hIn", 16 0, v0x5bed1776f610_50;  1 drivers
+v0x5bed1776fd70_50 .array/port v0x5bed1776fd70, 50;
+v0x5bed177427d0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_50;  1 drivers
+L_0x5bed1777f6e0 .extend/s 33, v0x5bed1776fd70_50;
+L_0x5bed1777f7d0 .extend/s 33, v0x5bed1776f610_50;
+L_0x5bed1777f8c0 .arith/mult 33, L_0x5bed1777f6e0, L_0x5bed1777f7d0;
+L_0x5bed1777fa00 .arith/sum 33, L_0x5bed1777f5b0, L_0x5bed1777f8c0;
+S_0x5bed17742930 .scope generate, "unrolledMac[51]" "unrolledMac[51]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17742b30 .param/l "i" 1 3 48, +C4<0110011>;
+S_0x5bed17742bf0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17742930;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17742070 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177420b0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17742ff0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777fb30;  1 drivers
+v0x5bed177430f0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1777fc20;  1 drivers
+v0x5bed177431d0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1777fd10;  1 drivers
+v0x5bed177432c0_0 .net/s "accumIn", 32 0, L_0x5bed1777fa00;  alias, 1 drivers
+v0x5bed177433b0_0 .net/s "accumOut", 32 0, L_0x5bed1777fe50;  alias, 1 drivers
+v0x5bed1776f610_51 .array/port v0x5bed1776f610, 51;
+v0x5bed177434c0_0 .net/s "hIn", 16 0, v0x5bed1776f610_51;  1 drivers
+v0x5bed1776fd70_51 .array/port v0x5bed1776fd70, 51;
+v0x5bed177435a0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_51;  1 drivers
+L_0x5bed1777fb30 .extend/s 33, v0x5bed1776fd70_51;
+L_0x5bed1777fc20 .extend/s 33, v0x5bed1776f610_51;
+L_0x5bed1777fd10 .arith/mult 33, L_0x5bed1777fb30, L_0x5bed1777fc20;
+L_0x5bed1777fe50 .arith/sum 33, L_0x5bed1777fa00, L_0x5bed1777fd10;
+S_0x5bed17743700 .scope generate, "unrolledMac[52]" "unrolledMac[52]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17743900 .param/l "i" 1 3 48, +C4<0110100>;
+S_0x5bed177439c0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17743700;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17742e40 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17742e80 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17743dc0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1777ff80;  1 drivers
+v0x5bed17743ec0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17780070;  1 drivers
+v0x5bed17743fa0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17780160;  1 drivers
+v0x5bed17744090_0 .net/s "accumIn", 32 0, L_0x5bed1777fe50;  alias, 1 drivers
+v0x5bed17744180_0 .net/s "accumOut", 32 0, L_0x5bed177802a0;  alias, 1 drivers
+v0x5bed1776f610_52 .array/port v0x5bed1776f610, 52;
+v0x5bed17744290_0 .net/s "hIn", 16 0, v0x5bed1776f610_52;  1 drivers
+v0x5bed1776fd70_52 .array/port v0x5bed1776fd70, 52;
+v0x5bed17744370_0 .net/s "xIn", 16 0, v0x5bed1776fd70_52;  1 drivers
+L_0x5bed1777ff80 .extend/s 33, v0x5bed1776fd70_52;
+L_0x5bed17780070 .extend/s 33, v0x5bed1776f610_52;
+L_0x5bed17780160 .arith/mult 33, L_0x5bed1777ff80, L_0x5bed17780070;
+L_0x5bed177802a0 .arith/sum 33, L_0x5bed1777fe50, L_0x5bed17780160;
+S_0x5bed177444d0 .scope generate, "unrolledMac[53]" "unrolledMac[53]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177446d0 .param/l "i" 1 3 48, +C4<0110101>;
+S_0x5bed17744790 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177444d0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17743c10 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17743c50 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17744b90_0 .net/s *"_ivl_0", 32 0, L_0x5bed177803d0;  1 drivers
+v0x5bed17744c90_0 .net/s *"_ivl_2", 32 0, L_0x5bed177804c0;  1 drivers
+v0x5bed17744d70_0 .net/s *"_ivl_5", 32 0, L_0x5bed177805b0;  1 drivers
+v0x5bed17744e60_0 .net/s "accumIn", 32 0, L_0x5bed177802a0;  alias, 1 drivers
+v0x5bed17744f50_0 .net/s "accumOut", 32 0, L_0x5bed177806f0;  alias, 1 drivers
+v0x5bed1776f610_53 .array/port v0x5bed1776f610, 53;
+v0x5bed17745060_0 .net/s "hIn", 16 0, v0x5bed1776f610_53;  1 drivers
+v0x5bed1776fd70_53 .array/port v0x5bed1776fd70, 53;
+v0x5bed17745140_0 .net/s "xIn", 16 0, v0x5bed1776fd70_53;  1 drivers
+L_0x5bed177803d0 .extend/s 33, v0x5bed1776fd70_53;
+L_0x5bed177804c0 .extend/s 33, v0x5bed1776f610_53;
+L_0x5bed177805b0 .arith/mult 33, L_0x5bed177803d0, L_0x5bed177804c0;
+L_0x5bed177806f0 .arith/sum 33, L_0x5bed177802a0, L_0x5bed177805b0;
+S_0x5bed177452a0 .scope generate, "unrolledMac[54]" "unrolledMac[54]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177454a0 .param/l "i" 1 3 48, +C4<0110110>;
+S_0x5bed17745560 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177452a0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177449e0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17744a20 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17745960_0 .net/s *"_ivl_0", 32 0, L_0x5bed17780820;  1 drivers
+v0x5bed17745a60_0 .net/s *"_ivl_2", 32 0, L_0x5bed17780910;  1 drivers
+v0x5bed17745b40_0 .net/s *"_ivl_5", 32 0, L_0x5bed17780a00;  1 drivers
+v0x5bed17745c30_0 .net/s "accumIn", 32 0, L_0x5bed177806f0;  alias, 1 drivers
+v0x5bed17745d20_0 .net/s "accumOut", 32 0, L_0x5bed17780b40;  alias, 1 drivers
+v0x5bed1776f610_54 .array/port v0x5bed1776f610, 54;
+v0x5bed17745e30_0 .net/s "hIn", 16 0, v0x5bed1776f610_54;  1 drivers
+v0x5bed1776fd70_54 .array/port v0x5bed1776fd70, 54;
+v0x5bed17745f10_0 .net/s "xIn", 16 0, v0x5bed1776fd70_54;  1 drivers
+L_0x5bed17780820 .extend/s 33, v0x5bed1776fd70_54;
+L_0x5bed17780910 .extend/s 33, v0x5bed1776f610_54;
+L_0x5bed17780a00 .arith/mult 33, L_0x5bed17780820, L_0x5bed17780910;
+L_0x5bed17780b40 .arith/sum 33, L_0x5bed177806f0, L_0x5bed17780a00;
+S_0x5bed17746070 .scope generate, "unrolledMac[55]" "unrolledMac[55]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17746270 .param/l "i" 1 3 48, +C4<0110111>;
+S_0x5bed17746330 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17746070;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177457b0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177457f0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17746730_0 .net/s *"_ivl_0", 32 0, L_0x5bed17780c70;  1 drivers
+v0x5bed17746830_0 .net/s *"_ivl_2", 32 0, L_0x5bed17780d60;  1 drivers
+v0x5bed17746910_0 .net/s *"_ivl_5", 32 0, L_0x5bed17780e50;  1 drivers
+v0x5bed17746a00_0 .net/s "accumIn", 32 0, L_0x5bed17780b40;  alias, 1 drivers
+v0x5bed17746af0_0 .net/s "accumOut", 32 0, L_0x5bed17780f90;  alias, 1 drivers
+v0x5bed1776f610_55 .array/port v0x5bed1776f610, 55;
+v0x5bed17746c00_0 .net/s "hIn", 16 0, v0x5bed1776f610_55;  1 drivers
+v0x5bed1776fd70_55 .array/port v0x5bed1776fd70, 55;
+v0x5bed17746ce0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_55;  1 drivers
+L_0x5bed17780c70 .extend/s 33, v0x5bed1776fd70_55;
+L_0x5bed17780d60 .extend/s 33, v0x5bed1776f610_55;
+L_0x5bed17780e50 .arith/mult 33, L_0x5bed17780c70, L_0x5bed17780d60;
+L_0x5bed17780f90 .arith/sum 33, L_0x5bed17780b40, L_0x5bed17780e50;
+S_0x5bed17746e40 .scope generate, "unrolledMac[56]" "unrolledMac[56]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17747040 .param/l "i" 1 3 48, +C4<0111000>;
+S_0x5bed17747100 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17746e40;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17746580 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177465c0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17747500_0 .net/s *"_ivl_0", 32 0, L_0x5bed177810c0;  1 drivers
+v0x5bed17747600_0 .net/s *"_ivl_2", 32 0, L_0x5bed177811b0;  1 drivers
+v0x5bed177476e0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177812a0;  1 drivers
+v0x5bed177477d0_0 .net/s "accumIn", 32 0, L_0x5bed17780f90;  alias, 1 drivers
+v0x5bed177478c0_0 .net/s "accumOut", 32 0, L_0x5bed177813e0;  alias, 1 drivers
+v0x5bed1776f610_56 .array/port v0x5bed1776f610, 56;
+v0x5bed177479d0_0 .net/s "hIn", 16 0, v0x5bed1776f610_56;  1 drivers
+v0x5bed1776fd70_56 .array/port v0x5bed1776fd70, 56;
+v0x5bed17747ab0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_56;  1 drivers
+L_0x5bed177810c0 .extend/s 33, v0x5bed1776fd70_56;
+L_0x5bed177811b0 .extend/s 33, v0x5bed1776f610_56;
+L_0x5bed177812a0 .arith/mult 33, L_0x5bed177810c0, L_0x5bed177811b0;
+L_0x5bed177813e0 .arith/sum 33, L_0x5bed17780f90, L_0x5bed177812a0;
+S_0x5bed17747c10 .scope generate, "unrolledMac[57]" "unrolledMac[57]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17747e10 .param/l "i" 1 3 48, +C4<0111001>;
+S_0x5bed17747ed0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17747c10;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17747350 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17747390 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177482d0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17781510;  1 drivers
+v0x5bed177483d0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17781600;  1 drivers
+v0x5bed177484b0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177816f0;  1 drivers
+v0x5bed177485a0_0 .net/s "accumIn", 32 0, L_0x5bed177813e0;  alias, 1 drivers
+v0x5bed17748690_0 .net/s "accumOut", 32 0, L_0x5bed17781830;  alias, 1 drivers
+v0x5bed1776f610_57 .array/port v0x5bed1776f610, 57;
+v0x5bed177487a0_0 .net/s "hIn", 16 0, v0x5bed1776f610_57;  1 drivers
+v0x5bed1776fd70_57 .array/port v0x5bed1776fd70, 57;
+v0x5bed17748880_0 .net/s "xIn", 16 0, v0x5bed1776fd70_57;  1 drivers
+L_0x5bed17781510 .extend/s 33, v0x5bed1776fd70_57;
+L_0x5bed17781600 .extend/s 33, v0x5bed1776f610_57;
+L_0x5bed177816f0 .arith/mult 33, L_0x5bed17781510, L_0x5bed17781600;
+L_0x5bed17781830 .arith/sum 33, L_0x5bed177813e0, L_0x5bed177816f0;
+S_0x5bed177489e0 .scope generate, "unrolledMac[58]" "unrolledMac[58]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17748be0 .param/l "i" 1 3 48, +C4<0111010>;
+S_0x5bed17748ca0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177489e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17748120 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17748160 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177490a0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17781960;  1 drivers
+v0x5bed177491a0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17781a50;  1 drivers
+v0x5bed17749280_0 .net/s *"_ivl_5", 32 0, L_0x5bed17781b40;  1 drivers
+v0x5bed17749370_0 .net/s "accumIn", 32 0, L_0x5bed17781830;  alias, 1 drivers
+v0x5bed17749460_0 .net/s "accumOut", 32 0, L_0x5bed17781c80;  alias, 1 drivers
+v0x5bed1776f610_58 .array/port v0x5bed1776f610, 58;
+v0x5bed17749570_0 .net/s "hIn", 16 0, v0x5bed1776f610_58;  1 drivers
+v0x5bed1776fd70_58 .array/port v0x5bed1776fd70, 58;
+v0x5bed17749650_0 .net/s "xIn", 16 0, v0x5bed1776fd70_58;  1 drivers
+L_0x5bed17781960 .extend/s 33, v0x5bed1776fd70_58;
+L_0x5bed17781a50 .extend/s 33, v0x5bed1776f610_58;
+L_0x5bed17781b40 .arith/mult 33, L_0x5bed17781960, L_0x5bed17781a50;
+L_0x5bed17781c80 .arith/sum 33, L_0x5bed17781830, L_0x5bed17781b40;
+S_0x5bed177497b0 .scope generate, "unrolledMac[59]" "unrolledMac[59]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177499b0 .param/l "i" 1 3 48, +C4<0111011>;
+S_0x5bed17749a70 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177497b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17748ef0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17748f30 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17749e70_0 .net/s *"_ivl_0", 32 0, L_0x5bed17781db0;  1 drivers
+v0x5bed17749f70_0 .net/s *"_ivl_2", 32 0, L_0x5bed17781ea0;  1 drivers
+v0x5bed1774a010_0 .net/s *"_ivl_5", 32 0, L_0x5bed17781f90;  1 drivers
+v0x5bed1774a0d0_0 .net/s "accumIn", 32 0, L_0x5bed17781c80;  alias, 1 drivers
+v0x5bed1774a1c0_0 .net/s "accumOut", 32 0, L_0x5bed177820d0;  alias, 1 drivers
+v0x5bed1776f610_59 .array/port v0x5bed1776f610, 59;
+v0x5bed1774a2d0_0 .net/s "hIn", 16 0, v0x5bed1776f610_59;  1 drivers
+v0x5bed1776fd70_59 .array/port v0x5bed1776fd70, 59;
+v0x5bed1774a3b0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_59;  1 drivers
+L_0x5bed17781db0 .extend/s 33, v0x5bed1776fd70_59;
+L_0x5bed17781ea0 .extend/s 33, v0x5bed1776f610_59;
+L_0x5bed17781f90 .arith/mult 33, L_0x5bed17781db0, L_0x5bed17781ea0;
+L_0x5bed177820d0 .arith/sum 33, L_0x5bed17781c80, L_0x5bed17781f90;
+S_0x5bed1774a540 .scope generate, "unrolledMac[60]" "unrolledMac[60]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774a740 .param/l "i" 1 3 48, +C4<0111100>;
+S_0x5bed1774a800 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774a540;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17749cc0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17749d00 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1774ac00_0 .net/s *"_ivl_0", 32 0, L_0x5bed17782200;  1 drivers
+v0x5bed1774ad00_0 .net/s *"_ivl_2", 32 0, L_0x5bed177822f0;  1 drivers
+v0x5bed1774ade0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177823e0;  1 drivers
+v0x5bed1774aed0_0 .net/s "accumIn", 32 0, L_0x5bed177820d0;  alias, 1 drivers
+v0x5bed1774afc0_0 .net/s "accumOut", 32 0, L_0x5bed17782520;  alias, 1 drivers
+v0x5bed1776f610_60 .array/port v0x5bed1776f610, 60;
+v0x5bed1774b0d0_0 .net/s "hIn", 16 0, v0x5bed1776f610_60;  1 drivers
+v0x5bed1776fd70_60 .array/port v0x5bed1776fd70, 60;
+v0x5bed1774b1b0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_60;  1 drivers
+L_0x5bed17782200 .extend/s 33, v0x5bed1776fd70_60;
+L_0x5bed177822f0 .extend/s 33, v0x5bed1776f610_60;
+L_0x5bed177823e0 .arith/mult 33, L_0x5bed17782200, L_0x5bed177822f0;
+L_0x5bed17782520 .arith/sum 33, L_0x5bed177820d0, L_0x5bed177823e0;
+S_0x5bed1774b310 .scope generate, "unrolledMac[61]" "unrolledMac[61]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774b510 .param/l "i" 1 3 48, +C4<0111101>;
+S_0x5bed1774b5d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774b310;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1774aa50 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1774aa90 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1774b9d0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17782650;  1 drivers
+v0x5bed1774bad0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17782740;  1 drivers
+v0x5bed1774bbb0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17782830;  1 drivers
+v0x5bed1774bca0_0 .net/s "accumIn", 32 0, L_0x5bed17782520;  alias, 1 drivers
+v0x5bed1774bd90_0 .net/s "accumOut", 32 0, L_0x5bed17782970;  alias, 1 drivers
+v0x5bed1776f610_61 .array/port v0x5bed1776f610, 61;
+v0x5bed1774bea0_0 .net/s "hIn", 16 0, v0x5bed1776f610_61;  1 drivers
+v0x5bed1776fd70_61 .array/port v0x5bed1776fd70, 61;
+v0x5bed1774bf80_0 .net/s "xIn", 16 0, v0x5bed1776fd70_61;  1 drivers
+L_0x5bed17782650 .extend/s 33, v0x5bed1776fd70_61;
+L_0x5bed17782740 .extend/s 33, v0x5bed1776f610_61;
+L_0x5bed17782830 .arith/mult 33, L_0x5bed17782650, L_0x5bed17782740;
+L_0x5bed17782970 .arith/sum 33, L_0x5bed17782520, L_0x5bed17782830;
+S_0x5bed1774c0e0 .scope generate, "unrolledMac[62]" "unrolledMac[62]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774c2e0 .param/l "i" 1 3 48, +C4<0111110>;
+S_0x5bed1774c3a0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774c0e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1774b820 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1774b860 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1774c7a0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17782aa0;  1 drivers
+v0x5bed1774c8a0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17782b90;  1 drivers
+v0x5bed1774c980_0 .net/s *"_ivl_5", 32 0, L_0x5bed17782c80;  1 drivers
+v0x5bed1774ca70_0 .net/s "accumIn", 32 0, L_0x5bed17782970;  alias, 1 drivers
+v0x5bed1774cb60_0 .net/s "accumOut", 32 0, L_0x5bed17782dc0;  alias, 1 drivers
+v0x5bed1776f610_62 .array/port v0x5bed1776f610, 62;
+v0x5bed1774cc70_0 .net/s "hIn", 16 0, v0x5bed1776f610_62;  1 drivers
+v0x5bed1776fd70_62 .array/port v0x5bed1776fd70, 62;
+v0x5bed1774cd50_0 .net/s "xIn", 16 0, v0x5bed1776fd70_62;  1 drivers
+L_0x5bed17782aa0 .extend/s 33, v0x5bed1776fd70_62;
+L_0x5bed17782b90 .extend/s 33, v0x5bed1776f610_62;
+L_0x5bed17782c80 .arith/mult 33, L_0x5bed17782aa0, L_0x5bed17782b90;
+L_0x5bed17782dc0 .arith/sum 33, L_0x5bed17782970, L_0x5bed17782c80;
+S_0x5bed1774ceb0 .scope generate, "unrolledMac[63]" "unrolledMac[63]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774d0b0 .param/l "i" 1 3 48, +C4<0111111>;
+S_0x5bed1774d170 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774ceb0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1774c5f0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1774c630 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1774d570_0 .net/s *"_ivl_0", 32 0, L_0x5bed17782ef0;  1 drivers
+v0x5bed1774d670_0 .net/s *"_ivl_2", 32 0, L_0x5bed17782fe0;  1 drivers
+v0x5bed1774d750_0 .net/s *"_ivl_5", 32 0, L_0x5bed177830d0;  1 drivers
+v0x5bed1774d840_0 .net/s "accumIn", 32 0, L_0x5bed17782dc0;  alias, 1 drivers
+v0x5bed1774d930_0 .net/s "accumOut", 32 0, L_0x5bed17783210;  alias, 1 drivers
+v0x5bed1776f610_63 .array/port v0x5bed1776f610, 63;
+v0x5bed1774da40_0 .net/s "hIn", 16 0, v0x5bed1776f610_63;  1 drivers
+v0x5bed1776fd70_63 .array/port v0x5bed1776fd70, 63;
+v0x5bed1774db20_0 .net/s "xIn", 16 0, v0x5bed1776fd70_63;  1 drivers
+L_0x5bed17782ef0 .extend/s 33, v0x5bed1776fd70_63;
+L_0x5bed17782fe0 .extend/s 33, v0x5bed1776f610_63;
+L_0x5bed177830d0 .arith/mult 33, L_0x5bed17782ef0, L_0x5bed17782fe0;
+L_0x5bed17783210 .arith/sum 33, L_0x5bed17782dc0, L_0x5bed177830d0;
+S_0x5bed1774dc80 .scope generate, "unrolledMac[64]" "unrolledMac[64]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774e290 .param/l "i" 1 3 48, +C4<01000000>;
+S_0x5bed1774e330 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774dc80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1774d3c0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1774d400 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1774e710_0 .net/s *"_ivl_0", 32 0, L_0x5bed17783340;  1 drivers
+v0x5bed1774e810_0 .net/s *"_ivl_2", 32 0, L_0x5bed17783430;  1 drivers
+v0x5bed1774e8f0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17783520;  1 drivers
+v0x5bed1774e9e0_0 .net/s "accumIn", 32 0, L_0x5bed17783210;  alias, 1 drivers
+v0x5bed1774ead0_0 .net/s "accumOut", 32 0, L_0x5bed17783660;  alias, 1 drivers
+v0x5bed1776f610_64 .array/port v0x5bed1776f610, 64;
+v0x5bed1774ebe0_0 .net/s "hIn", 16 0, v0x5bed1776f610_64;  1 drivers
+v0x5bed1776fd70_64 .array/port v0x5bed1776fd70, 64;
+v0x5bed1774ecc0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_64;  1 drivers
+L_0x5bed17783340 .extend/s 33, v0x5bed1776fd70_64;
+L_0x5bed17783430 .extend/s 33, v0x5bed1776f610_64;
+L_0x5bed17783520 .arith/mult 33, L_0x5bed17783340, L_0x5bed17783430;
+L_0x5bed17783660 .arith/sum 33, L_0x5bed17783210, L_0x5bed17783520;
+S_0x5bed1774ee20 .scope generate, "unrolledMac[65]" "unrolledMac[65]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774f020 .param/l "i" 1 3 48, +C4<01000001>;
+S_0x5bed1774f0e0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774ee20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1774e560 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1774e5a0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1774f4e0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17783790;  1 drivers
+v0x5bed1774f5e0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17783880;  1 drivers
+v0x5bed1774f6c0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17783970;  1 drivers
+v0x5bed1774f7b0_0 .net/s "accumIn", 32 0, L_0x5bed17783660;  alias, 1 drivers
+v0x5bed1774f8a0_0 .net/s "accumOut", 32 0, L_0x5bed17783ab0;  alias, 1 drivers
+v0x5bed1776f610_65 .array/port v0x5bed1776f610, 65;
+v0x5bed1774f9b0_0 .net/s "hIn", 16 0, v0x5bed1776f610_65;  1 drivers
+v0x5bed1776fd70_65 .array/port v0x5bed1776fd70, 65;
+v0x5bed1774fa90_0 .net/s "xIn", 16 0, v0x5bed1776fd70_65;  1 drivers
+L_0x5bed17783790 .extend/s 33, v0x5bed1776fd70_65;
+L_0x5bed17783880 .extend/s 33, v0x5bed1776f610_65;
+L_0x5bed17783970 .arith/mult 33, L_0x5bed17783790, L_0x5bed17783880;
+L_0x5bed17783ab0 .arith/sum 33, L_0x5bed17783660, L_0x5bed17783970;
+S_0x5bed1774fbf0 .scope generate, "unrolledMac[66]" "unrolledMac[66]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1774fdf0 .param/l "i" 1 3 48, +C4<01000010>;
+S_0x5bed1774feb0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1774fbf0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1774f330 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1774f370 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177502b0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17783be0;  1 drivers
+v0x5bed177503b0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17783cd0;  1 drivers
+v0x5bed17750490_0 .net/s *"_ivl_5", 32 0, L_0x5bed17783dc0;  1 drivers
+v0x5bed17750580_0 .net/s "accumIn", 32 0, L_0x5bed17783ab0;  alias, 1 drivers
+v0x5bed17750670_0 .net/s "accumOut", 32 0, L_0x5bed17783f00;  alias, 1 drivers
+v0x5bed1776f610_66 .array/port v0x5bed1776f610, 66;
+v0x5bed17750780_0 .net/s "hIn", 16 0, v0x5bed1776f610_66;  1 drivers
+v0x5bed1776fd70_66 .array/port v0x5bed1776fd70, 66;
+v0x5bed17750860_0 .net/s "xIn", 16 0, v0x5bed1776fd70_66;  1 drivers
+L_0x5bed17783be0 .extend/s 33, v0x5bed1776fd70_66;
+L_0x5bed17783cd0 .extend/s 33, v0x5bed1776f610_66;
+L_0x5bed17783dc0 .arith/mult 33, L_0x5bed17783be0, L_0x5bed17783cd0;
+L_0x5bed17783f00 .arith/sum 33, L_0x5bed17783ab0, L_0x5bed17783dc0;
+S_0x5bed177509c0 .scope generate, "unrolledMac[67]" "unrolledMac[67]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17750bc0 .param/l "i" 1 3 48, +C4<01000011>;
+S_0x5bed17750c80 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177509c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17750100 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17750140 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17751080_0 .net/s *"_ivl_0", 32 0, L_0x5bed17784030;  1 drivers
+v0x5bed17751180_0 .net/s *"_ivl_2", 32 0, L_0x5bed17784120;  1 drivers
+v0x5bed17751260_0 .net/s *"_ivl_5", 32 0, L_0x5bed17784210;  1 drivers
+v0x5bed17751350_0 .net/s "accumIn", 32 0, L_0x5bed17783f00;  alias, 1 drivers
+v0x5bed17751440_0 .net/s "accumOut", 32 0, L_0x5bed17784350;  alias, 1 drivers
+v0x5bed1776f610_67 .array/port v0x5bed1776f610, 67;
+v0x5bed17751550_0 .net/s "hIn", 16 0, v0x5bed1776f610_67;  1 drivers
+v0x5bed1776fd70_67 .array/port v0x5bed1776fd70, 67;
+v0x5bed17751630_0 .net/s "xIn", 16 0, v0x5bed1776fd70_67;  1 drivers
+L_0x5bed17784030 .extend/s 33, v0x5bed1776fd70_67;
+L_0x5bed17784120 .extend/s 33, v0x5bed1776f610_67;
+L_0x5bed17784210 .arith/mult 33, L_0x5bed17784030, L_0x5bed17784120;
+L_0x5bed17784350 .arith/sum 33, L_0x5bed17783f00, L_0x5bed17784210;
+S_0x5bed17751790 .scope generate, "unrolledMac[68]" "unrolledMac[68]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17751990 .param/l "i" 1 3 48, +C4<01000100>;
+S_0x5bed17751a50 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17751790;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17750ed0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17750f10 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17751e50_0 .net/s *"_ivl_0", 32 0, L_0x5bed17784480;  1 drivers
+v0x5bed17751f50_0 .net/s *"_ivl_2", 32 0, L_0x5bed17784570;  1 drivers
+v0x5bed17752030_0 .net/s *"_ivl_5", 32 0, L_0x5bed17784660;  1 drivers
+v0x5bed17752120_0 .net/s "accumIn", 32 0, L_0x5bed17784350;  alias, 1 drivers
+v0x5bed17752210_0 .net/s "accumOut", 32 0, L_0x5bed177847a0;  alias, 1 drivers
+v0x5bed1776f610_68 .array/port v0x5bed1776f610, 68;
+v0x5bed17752320_0 .net/s "hIn", 16 0, v0x5bed1776f610_68;  1 drivers
+v0x5bed1776fd70_68 .array/port v0x5bed1776fd70, 68;
+v0x5bed17752400_0 .net/s "xIn", 16 0, v0x5bed1776fd70_68;  1 drivers
+L_0x5bed17784480 .extend/s 33, v0x5bed1776fd70_68;
+L_0x5bed17784570 .extend/s 33, v0x5bed1776f610_68;
+L_0x5bed17784660 .arith/mult 33, L_0x5bed17784480, L_0x5bed17784570;
+L_0x5bed177847a0 .arith/sum 33, L_0x5bed17784350, L_0x5bed17784660;
+S_0x5bed17752560 .scope generate, "unrolledMac[69]" "unrolledMac[69]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17752760 .param/l "i" 1 3 48, +C4<01000101>;
+S_0x5bed17752820 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17752560;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17751ca0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17751ce0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17752c20_0 .net/s *"_ivl_0", 32 0, L_0x5bed177848d0;  1 drivers
+v0x5bed17752d20_0 .net/s *"_ivl_2", 32 0, L_0x5bed177849c0;  1 drivers
+v0x5bed17752e00_0 .net/s *"_ivl_5", 32 0, L_0x5bed17784ab0;  1 drivers
+v0x5bed17752ef0_0 .net/s "accumIn", 32 0, L_0x5bed177847a0;  alias, 1 drivers
+v0x5bed17752fe0_0 .net/s "accumOut", 32 0, L_0x5bed17784bf0;  alias, 1 drivers
+v0x5bed1776f610_69 .array/port v0x5bed1776f610, 69;
+v0x5bed177530f0_0 .net/s "hIn", 16 0, v0x5bed1776f610_69;  1 drivers
+v0x5bed1776fd70_69 .array/port v0x5bed1776fd70, 69;
+v0x5bed177531d0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_69;  1 drivers
+L_0x5bed177848d0 .extend/s 33, v0x5bed1776fd70_69;
+L_0x5bed177849c0 .extend/s 33, v0x5bed1776f610_69;
+L_0x5bed17784ab0 .arith/mult 33, L_0x5bed177848d0, L_0x5bed177849c0;
+L_0x5bed17784bf0 .arith/sum 33, L_0x5bed177847a0, L_0x5bed17784ab0;
+S_0x5bed17753330 .scope generate, "unrolledMac[70]" "unrolledMac[70]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17753530 .param/l "i" 1 3 48, +C4<01000110>;
+S_0x5bed177535f0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17753330;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17752a70 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17752ab0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177539f0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17784d20;  1 drivers
+v0x5bed17753af0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17784e10;  1 drivers
+v0x5bed17753bd0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17784f00;  1 drivers
+v0x5bed17753cc0_0 .net/s "accumIn", 32 0, L_0x5bed17784bf0;  alias, 1 drivers
+v0x5bed17753db0_0 .net/s "accumOut", 32 0, L_0x5bed17785040;  alias, 1 drivers
+v0x5bed1776f610_70 .array/port v0x5bed1776f610, 70;
+v0x5bed17753ec0_0 .net/s "hIn", 16 0, v0x5bed1776f610_70;  1 drivers
+v0x5bed1776fd70_70 .array/port v0x5bed1776fd70, 70;
+v0x5bed17753fa0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_70;  1 drivers
+L_0x5bed17784d20 .extend/s 33, v0x5bed1776fd70_70;
+L_0x5bed17784e10 .extend/s 33, v0x5bed1776f610_70;
+L_0x5bed17784f00 .arith/mult 33, L_0x5bed17784d20, L_0x5bed17784e10;
+L_0x5bed17785040 .arith/sum 33, L_0x5bed17784bf0, L_0x5bed17784f00;
+S_0x5bed17754100 .scope generate, "unrolledMac[71]" "unrolledMac[71]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17754300 .param/l "i" 1 3 48, +C4<01000111>;
+S_0x5bed177543c0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17754100;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17753840 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17753880 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177547c0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17785170;  1 drivers
+v0x5bed177548c0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17785260;  1 drivers
+v0x5bed177549a0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17785350;  1 drivers
+v0x5bed17754a90_0 .net/s "accumIn", 32 0, L_0x5bed17785040;  alias, 1 drivers
+v0x5bed17754b80_0 .net/s "accumOut", 32 0, L_0x5bed17785490;  alias, 1 drivers
+v0x5bed1776f610_71 .array/port v0x5bed1776f610, 71;
+v0x5bed17754c90_0 .net/s "hIn", 16 0, v0x5bed1776f610_71;  1 drivers
+v0x5bed1776fd70_71 .array/port v0x5bed1776fd70, 71;
+v0x5bed17754d70_0 .net/s "xIn", 16 0, v0x5bed1776fd70_71;  1 drivers
+L_0x5bed17785170 .extend/s 33, v0x5bed1776fd70_71;
+L_0x5bed17785260 .extend/s 33, v0x5bed1776f610_71;
+L_0x5bed17785350 .arith/mult 33, L_0x5bed17785170, L_0x5bed17785260;
+L_0x5bed17785490 .arith/sum 33, L_0x5bed17785040, L_0x5bed17785350;
+S_0x5bed17754ed0 .scope generate, "unrolledMac[72]" "unrolledMac[72]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177550d0 .param/l "i" 1 3 48, +C4<01001000>;
+S_0x5bed17755190 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17754ed0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17754610 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17754650 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17755590_0 .net/s *"_ivl_0", 32 0, L_0x5bed177855c0;  1 drivers
+v0x5bed17755690_0 .net/s *"_ivl_2", 32 0, L_0x5bed177856b0;  1 drivers
+v0x5bed17755770_0 .net/s *"_ivl_5", 32 0, L_0x5bed177857a0;  1 drivers
+v0x5bed17755860_0 .net/s "accumIn", 32 0, L_0x5bed17785490;  alias, 1 drivers
+v0x5bed17755950_0 .net/s "accumOut", 32 0, L_0x5bed177858e0;  alias, 1 drivers
+v0x5bed1776f610_72 .array/port v0x5bed1776f610, 72;
+v0x5bed17755a60_0 .net/s "hIn", 16 0, v0x5bed1776f610_72;  1 drivers
+v0x5bed1776fd70_72 .array/port v0x5bed1776fd70, 72;
+v0x5bed17755b40_0 .net/s "xIn", 16 0, v0x5bed1776fd70_72;  1 drivers
+L_0x5bed177855c0 .extend/s 33, v0x5bed1776fd70_72;
+L_0x5bed177856b0 .extend/s 33, v0x5bed1776f610_72;
+L_0x5bed177857a0 .arith/mult 33, L_0x5bed177855c0, L_0x5bed177856b0;
+L_0x5bed177858e0 .arith/sum 33, L_0x5bed17785490, L_0x5bed177857a0;
+S_0x5bed17755ca0 .scope generate, "unrolledMac[73]" "unrolledMac[73]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17755ea0 .param/l "i" 1 3 48, +C4<01001001>;
+S_0x5bed17755f60 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17755ca0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177553e0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17755420 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17756360_0 .net/s *"_ivl_0", 32 0, L_0x5bed17785a10;  1 drivers
+v0x5bed17756460_0 .net/s *"_ivl_2", 32 0, L_0x5bed17785b00;  1 drivers
+v0x5bed17756540_0 .net/s *"_ivl_5", 32 0, L_0x5bed17785bf0;  1 drivers
+v0x5bed17756630_0 .net/s "accumIn", 32 0, L_0x5bed177858e0;  alias, 1 drivers
+v0x5bed17756720_0 .net/s "accumOut", 32 0, L_0x5bed17785d30;  alias, 1 drivers
+v0x5bed1776f610_73 .array/port v0x5bed1776f610, 73;
+v0x5bed17756830_0 .net/s "hIn", 16 0, v0x5bed1776f610_73;  1 drivers
+v0x5bed1776fd70_73 .array/port v0x5bed1776fd70, 73;
+v0x5bed17756910_0 .net/s "xIn", 16 0, v0x5bed1776fd70_73;  1 drivers
+L_0x5bed17785a10 .extend/s 33, v0x5bed1776fd70_73;
+L_0x5bed17785b00 .extend/s 33, v0x5bed1776f610_73;
+L_0x5bed17785bf0 .arith/mult 33, L_0x5bed17785a10, L_0x5bed17785b00;
+L_0x5bed17785d30 .arith/sum 33, L_0x5bed177858e0, L_0x5bed17785bf0;
+S_0x5bed17756a70 .scope generate, "unrolledMac[74]" "unrolledMac[74]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17756c70 .param/l "i" 1 3 48, +C4<01001010>;
+S_0x5bed17756d30 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17756a70;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177561b0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177561f0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17757130_0 .net/s *"_ivl_0", 32 0, L_0x5bed17785e60;  1 drivers
+v0x5bed17757230_0 .net/s *"_ivl_2", 32 0, L_0x5bed17785f50;  1 drivers
+v0x5bed17757310_0 .net/s *"_ivl_5", 32 0, L_0x5bed17786040;  1 drivers
+v0x5bed17757400_0 .net/s "accumIn", 32 0, L_0x5bed17785d30;  alias, 1 drivers
+v0x5bed177574f0_0 .net/s "accumOut", 32 0, L_0x5bed17786180;  alias, 1 drivers
+v0x5bed1776f610_74 .array/port v0x5bed1776f610, 74;
+v0x5bed17757600_0 .net/s "hIn", 16 0, v0x5bed1776f610_74;  1 drivers
+v0x5bed1776fd70_74 .array/port v0x5bed1776fd70, 74;
+v0x5bed177576e0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_74;  1 drivers
+L_0x5bed17785e60 .extend/s 33, v0x5bed1776fd70_74;
+L_0x5bed17785f50 .extend/s 33, v0x5bed1776f610_74;
+L_0x5bed17786040 .arith/mult 33, L_0x5bed17785e60, L_0x5bed17785f50;
+L_0x5bed17786180 .arith/sum 33, L_0x5bed17785d30, L_0x5bed17786040;
+S_0x5bed17757840 .scope generate, "unrolledMac[75]" "unrolledMac[75]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17757a40 .param/l "i" 1 3 48, +C4<01001011>;
+S_0x5bed17757b00 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17757840;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17756f80 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17756fc0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17757f00_0 .net/s *"_ivl_0", 32 0, L_0x5bed177862b0;  1 drivers
+v0x5bed17758000_0 .net/s *"_ivl_2", 32 0, L_0x5bed177863a0;  1 drivers
+v0x5bed177580e0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17786490;  1 drivers
+v0x5bed177581d0_0 .net/s "accumIn", 32 0, L_0x5bed17786180;  alias, 1 drivers
+v0x5bed177582c0_0 .net/s "accumOut", 32 0, L_0x5bed177865d0;  alias, 1 drivers
+v0x5bed1776f610_75 .array/port v0x5bed1776f610, 75;
+v0x5bed177583d0_0 .net/s "hIn", 16 0, v0x5bed1776f610_75;  1 drivers
+v0x5bed1776fd70_75 .array/port v0x5bed1776fd70, 75;
+v0x5bed177584b0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_75;  1 drivers
+L_0x5bed177862b0 .extend/s 33, v0x5bed1776fd70_75;
+L_0x5bed177863a0 .extend/s 33, v0x5bed1776f610_75;
+L_0x5bed17786490 .arith/mult 33, L_0x5bed177862b0, L_0x5bed177863a0;
+L_0x5bed177865d0 .arith/sum 33, L_0x5bed17786180, L_0x5bed17786490;
+S_0x5bed17758610 .scope generate, "unrolledMac[76]" "unrolledMac[76]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17758810 .param/l "i" 1 3 48, +C4<01001100>;
+S_0x5bed177588d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17758610;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17757d50 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17757d90 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17758cd0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17786700;  1 drivers
+v0x5bed17758dd0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177867f0;  1 drivers
+v0x5bed17758eb0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177868e0;  1 drivers
+v0x5bed17758fa0_0 .net/s "accumIn", 32 0, L_0x5bed177865d0;  alias, 1 drivers
+v0x5bed17759090_0 .net/s "accumOut", 32 0, L_0x5bed17786a20;  alias, 1 drivers
+v0x5bed1776f610_76 .array/port v0x5bed1776f610, 76;
+v0x5bed177591a0_0 .net/s "hIn", 16 0, v0x5bed1776f610_76;  1 drivers
+v0x5bed1776fd70_76 .array/port v0x5bed1776fd70, 76;
+v0x5bed17759280_0 .net/s "xIn", 16 0, v0x5bed1776fd70_76;  1 drivers
+L_0x5bed17786700 .extend/s 33, v0x5bed1776fd70_76;
+L_0x5bed177867f0 .extend/s 33, v0x5bed1776f610_76;
+L_0x5bed177868e0 .arith/mult 33, L_0x5bed17786700, L_0x5bed177867f0;
+L_0x5bed17786a20 .arith/sum 33, L_0x5bed177865d0, L_0x5bed177868e0;
+S_0x5bed177593e0 .scope generate, "unrolledMac[77]" "unrolledMac[77]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177595e0 .param/l "i" 1 3 48, +C4<01001101>;
+S_0x5bed177596a0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177593e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17758b20 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17758b60 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17759aa0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17786b50;  1 drivers
+v0x5bed17759ba0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17786c40;  1 drivers
+v0x5bed17759c80_0 .net/s *"_ivl_5", 32 0, L_0x5bed17786d30;  1 drivers
+v0x5bed17759d70_0 .net/s "accumIn", 32 0, L_0x5bed17786a20;  alias, 1 drivers
+v0x5bed17759e60_0 .net/s "accumOut", 32 0, L_0x5bed17786e70;  alias, 1 drivers
+v0x5bed1776f610_77 .array/port v0x5bed1776f610, 77;
+v0x5bed17759f70_0 .net/s "hIn", 16 0, v0x5bed1776f610_77;  1 drivers
+v0x5bed1776fd70_77 .array/port v0x5bed1776fd70, 77;
+v0x5bed1775a050_0 .net/s "xIn", 16 0, v0x5bed1776fd70_77;  1 drivers
+L_0x5bed17786b50 .extend/s 33, v0x5bed1776fd70_77;
+L_0x5bed17786c40 .extend/s 33, v0x5bed1776f610_77;
+L_0x5bed17786d30 .arith/mult 33, L_0x5bed17786b50, L_0x5bed17786c40;
+L_0x5bed17786e70 .arith/sum 33, L_0x5bed17786a20, L_0x5bed17786d30;
+S_0x5bed1775a1b0 .scope generate, "unrolledMac[78]" "unrolledMac[78]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775a3b0 .param/l "i" 1 3 48, +C4<01001110>;
+S_0x5bed1775a470 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775a1b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177598f0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17759930 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775a870_0 .net/s *"_ivl_0", 32 0, L_0x5bed17786fa0;  1 drivers
+v0x5bed1775a970_0 .net/s *"_ivl_2", 32 0, L_0x5bed17787090;  1 drivers
+v0x5bed1775aa50_0 .net/s *"_ivl_5", 32 0, L_0x5bed17787180;  1 drivers
+v0x5bed1775ab40_0 .net/s "accumIn", 32 0, L_0x5bed17786e70;  alias, 1 drivers
+v0x5bed1775ac30_0 .net/s "accumOut", 32 0, L_0x5bed177872c0;  alias, 1 drivers
+v0x5bed1776f610_78 .array/port v0x5bed1776f610, 78;
+v0x5bed1775ad40_0 .net/s "hIn", 16 0, v0x5bed1776f610_78;  1 drivers
+v0x5bed1776fd70_78 .array/port v0x5bed1776fd70, 78;
+v0x5bed1775ae20_0 .net/s "xIn", 16 0, v0x5bed1776fd70_78;  1 drivers
+L_0x5bed17786fa0 .extend/s 33, v0x5bed1776fd70_78;
+L_0x5bed17787090 .extend/s 33, v0x5bed1776f610_78;
+L_0x5bed17787180 .arith/mult 33, L_0x5bed17786fa0, L_0x5bed17787090;
+L_0x5bed177872c0 .arith/sum 33, L_0x5bed17786e70, L_0x5bed17787180;
+S_0x5bed1775af80 .scope generate, "unrolledMac[79]" "unrolledMac[79]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775b180 .param/l "i" 1 3 48, +C4<01001111>;
+S_0x5bed1775b240 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775af80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775a6c0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775a700 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775b640_0 .net/s *"_ivl_0", 32 0, L_0x5bed177873f0;  1 drivers
+v0x5bed1775b740_0 .net/s *"_ivl_2", 32 0, L_0x5bed177874e0;  1 drivers
+v0x5bed1775b820_0 .net/s *"_ivl_5", 32 0, L_0x5bed177875d0;  1 drivers
+v0x5bed1775b910_0 .net/s "accumIn", 32 0, L_0x5bed177872c0;  alias, 1 drivers
+v0x5bed1775ba00_0 .net/s "accumOut", 32 0, L_0x5bed17787710;  alias, 1 drivers
+v0x5bed1776f610_79 .array/port v0x5bed1776f610, 79;
+v0x5bed1775bb10_0 .net/s "hIn", 16 0, v0x5bed1776f610_79;  1 drivers
+v0x5bed1776fd70_79 .array/port v0x5bed1776fd70, 79;
+v0x5bed1775bbf0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_79;  1 drivers
+L_0x5bed177873f0 .extend/s 33, v0x5bed1776fd70_79;
+L_0x5bed177874e0 .extend/s 33, v0x5bed1776f610_79;
+L_0x5bed177875d0 .arith/mult 33, L_0x5bed177873f0, L_0x5bed177874e0;
+L_0x5bed17787710 .arith/sum 33, L_0x5bed177872c0, L_0x5bed177875d0;
+S_0x5bed1775bd50 .scope generate, "unrolledMac[80]" "unrolledMac[80]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775bf50 .param/l "i" 1 3 48, +C4<01010000>;
+S_0x5bed1775c010 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775bd50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775b490 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775b4d0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775c410_0 .net/s *"_ivl_0", 32 0, L_0x5bed17787840;  1 drivers
+v0x5bed1775c510_0 .net/s *"_ivl_2", 32 0, L_0x5bed17787930;  1 drivers
+v0x5bed1775c5f0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17787a20;  1 drivers
+v0x5bed1775c6e0_0 .net/s "accumIn", 32 0, L_0x5bed17787710;  alias, 1 drivers
+v0x5bed1775c7d0_0 .net/s "accumOut", 32 0, L_0x5bed17787b60;  alias, 1 drivers
+v0x5bed1776f610_80 .array/port v0x5bed1776f610, 80;
+v0x5bed1775c8e0_0 .net/s "hIn", 16 0, v0x5bed1776f610_80;  1 drivers
+v0x5bed1776fd70_80 .array/port v0x5bed1776fd70, 80;
+v0x5bed1775c9c0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_80;  1 drivers
+L_0x5bed17787840 .extend/s 33, v0x5bed1776fd70_80;
+L_0x5bed17787930 .extend/s 33, v0x5bed1776f610_80;
+L_0x5bed17787a20 .arith/mult 33, L_0x5bed17787840, L_0x5bed17787930;
+L_0x5bed17787b60 .arith/sum 33, L_0x5bed17787710, L_0x5bed17787a20;
+S_0x5bed1775cb20 .scope generate, "unrolledMac[81]" "unrolledMac[81]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775cd20 .param/l "i" 1 3 48, +C4<01010001>;
+S_0x5bed1775cde0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775cb20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775c260 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775c2a0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775d1e0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17787c90;  1 drivers
+v0x5bed1775d2e0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17787d80;  1 drivers
+v0x5bed1775d3c0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17787e70;  1 drivers
+v0x5bed1775d4b0_0 .net/s "accumIn", 32 0, L_0x5bed17787b60;  alias, 1 drivers
+v0x5bed1775d5a0_0 .net/s "accumOut", 32 0, L_0x5bed17787fb0;  alias, 1 drivers
+v0x5bed1776f610_81 .array/port v0x5bed1776f610, 81;
+v0x5bed1775d6b0_0 .net/s "hIn", 16 0, v0x5bed1776f610_81;  1 drivers
+v0x5bed1776fd70_81 .array/port v0x5bed1776fd70, 81;
+v0x5bed1775d790_0 .net/s "xIn", 16 0, v0x5bed1776fd70_81;  1 drivers
+L_0x5bed17787c90 .extend/s 33, v0x5bed1776fd70_81;
+L_0x5bed17787d80 .extend/s 33, v0x5bed1776f610_81;
+L_0x5bed17787e70 .arith/mult 33, L_0x5bed17787c90, L_0x5bed17787d80;
+L_0x5bed17787fb0 .arith/sum 33, L_0x5bed17787b60, L_0x5bed17787e70;
+S_0x5bed1775d8f0 .scope generate, "unrolledMac[82]" "unrolledMac[82]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775daf0 .param/l "i" 1 3 48, +C4<01010010>;
+S_0x5bed1775dbb0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775d8f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775d030 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775d070 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775dfb0_0 .net/s *"_ivl_0", 32 0, L_0x5bed177880e0;  1 drivers
+v0x5bed1775e0b0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177881d0;  1 drivers
+v0x5bed1775e190_0 .net/s *"_ivl_5", 32 0, L_0x5bed177882c0;  1 drivers
+v0x5bed1775e280_0 .net/s "accumIn", 32 0, L_0x5bed17787fb0;  alias, 1 drivers
+v0x5bed1775e370_0 .net/s "accumOut", 32 0, L_0x5bed17788400;  alias, 1 drivers
+v0x5bed1776f610_82 .array/port v0x5bed1776f610, 82;
+v0x5bed1775e480_0 .net/s "hIn", 16 0, v0x5bed1776f610_82;  1 drivers
+v0x5bed1776fd70_82 .array/port v0x5bed1776fd70, 82;
+v0x5bed1775e560_0 .net/s "xIn", 16 0, v0x5bed1776fd70_82;  1 drivers
+L_0x5bed177880e0 .extend/s 33, v0x5bed1776fd70_82;
+L_0x5bed177881d0 .extend/s 33, v0x5bed1776f610_82;
+L_0x5bed177882c0 .arith/mult 33, L_0x5bed177880e0, L_0x5bed177881d0;
+L_0x5bed17788400 .arith/sum 33, L_0x5bed17787fb0, L_0x5bed177882c0;
+S_0x5bed1775e6c0 .scope generate, "unrolledMac[83]" "unrolledMac[83]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775e8c0 .param/l "i" 1 3 48, +C4<01010011>;
+S_0x5bed1775e980 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775e6c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775de00 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775de40 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775ed80_0 .net/s *"_ivl_0", 32 0, L_0x5bed17788530;  1 drivers
+v0x5bed1775ee80_0 .net/s *"_ivl_2", 32 0, L_0x5bed17788620;  1 drivers
+v0x5bed1775ef60_0 .net/s *"_ivl_5", 32 0, L_0x5bed17788710;  1 drivers
+v0x5bed1775f050_0 .net/s "accumIn", 32 0, L_0x5bed17788400;  alias, 1 drivers
+v0x5bed1775f140_0 .net/s "accumOut", 32 0, L_0x5bed17788850;  alias, 1 drivers
+v0x5bed1776f610_83 .array/port v0x5bed1776f610, 83;
+v0x5bed1775f250_0 .net/s "hIn", 16 0, v0x5bed1776f610_83;  1 drivers
+v0x5bed1776fd70_83 .array/port v0x5bed1776fd70, 83;
+v0x5bed1775f330_0 .net/s "xIn", 16 0, v0x5bed1776fd70_83;  1 drivers
+L_0x5bed17788530 .extend/s 33, v0x5bed1776fd70_83;
+L_0x5bed17788620 .extend/s 33, v0x5bed1776f610_83;
+L_0x5bed17788710 .arith/mult 33, L_0x5bed17788530, L_0x5bed17788620;
+L_0x5bed17788850 .arith/sum 33, L_0x5bed17788400, L_0x5bed17788710;
+S_0x5bed1775f490 .scope generate, "unrolledMac[84]" "unrolledMac[84]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1775f690 .param/l "i" 1 3 48, +C4<01010100>;
+S_0x5bed1775f750 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1775f490;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775ebd0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775ec10 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1775fb50_0 .net/s *"_ivl_0", 32 0, L_0x5bed17788980;  1 drivers
+v0x5bed1775fc50_0 .net/s *"_ivl_2", 32 0, L_0x5bed17788a70;  1 drivers
+v0x5bed1775fd30_0 .net/s *"_ivl_5", 32 0, L_0x5bed17788b60;  1 drivers
+v0x5bed1775fe20_0 .net/s "accumIn", 32 0, L_0x5bed17788850;  alias, 1 drivers
+v0x5bed1775ff10_0 .net/s "accumOut", 32 0, L_0x5bed17788ca0;  alias, 1 drivers
+v0x5bed1776f610_84 .array/port v0x5bed1776f610, 84;
+v0x5bed17760020_0 .net/s "hIn", 16 0, v0x5bed1776f610_84;  1 drivers
+v0x5bed1776fd70_84 .array/port v0x5bed1776fd70, 84;
+v0x5bed17760100_0 .net/s "xIn", 16 0, v0x5bed1776fd70_84;  1 drivers
+L_0x5bed17788980 .extend/s 33, v0x5bed1776fd70_84;
+L_0x5bed17788a70 .extend/s 33, v0x5bed1776f610_84;
+L_0x5bed17788b60 .arith/mult 33, L_0x5bed17788980, L_0x5bed17788a70;
+L_0x5bed17788ca0 .arith/sum 33, L_0x5bed17788850, L_0x5bed17788b60;
+S_0x5bed17760260 .scope generate, "unrolledMac[85]" "unrolledMac[85]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17760460 .param/l "i" 1 3 48, +C4<01010101>;
+S_0x5bed17760520 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17760260;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1775f9a0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1775f9e0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17760920_0 .net/s *"_ivl_0", 32 0, L_0x5bed17788dd0;  1 drivers
+v0x5bed17760a20_0 .net/s *"_ivl_2", 32 0, L_0x5bed17788ec0;  1 drivers
+v0x5bed17760b00_0 .net/s *"_ivl_5", 32 0, L_0x5bed17788fb0;  1 drivers
+v0x5bed17760bf0_0 .net/s "accumIn", 32 0, L_0x5bed17788ca0;  alias, 1 drivers
+v0x5bed17760ce0_0 .net/s "accumOut", 32 0, L_0x5bed177890f0;  alias, 1 drivers
+v0x5bed1776f610_85 .array/port v0x5bed1776f610, 85;
+v0x5bed17760df0_0 .net/s "hIn", 16 0, v0x5bed1776f610_85;  1 drivers
+v0x5bed1776fd70_85 .array/port v0x5bed1776fd70, 85;
+v0x5bed17760ed0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_85;  1 drivers
+L_0x5bed17788dd0 .extend/s 33, v0x5bed1776fd70_85;
+L_0x5bed17788ec0 .extend/s 33, v0x5bed1776f610_85;
+L_0x5bed17788fb0 .arith/mult 33, L_0x5bed17788dd0, L_0x5bed17788ec0;
+L_0x5bed177890f0 .arith/sum 33, L_0x5bed17788ca0, L_0x5bed17788fb0;
+S_0x5bed17761030 .scope generate, "unrolledMac[86]" "unrolledMac[86]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17761230 .param/l "i" 1 3 48, +C4<01010110>;
+S_0x5bed177612f0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17761030;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17760770 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177607b0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177616f0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17789220;  1 drivers
+v0x5bed177617f0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17789310;  1 drivers
+v0x5bed177618d0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17789400;  1 drivers
+v0x5bed177619c0_0 .net/s "accumIn", 32 0, L_0x5bed177890f0;  alias, 1 drivers
+v0x5bed17761ab0_0 .net/s "accumOut", 32 0, L_0x5bed17789540;  alias, 1 drivers
+v0x5bed1776f610_86 .array/port v0x5bed1776f610, 86;
+v0x5bed17761bc0_0 .net/s "hIn", 16 0, v0x5bed1776f610_86;  1 drivers
+v0x5bed1776fd70_86 .array/port v0x5bed1776fd70, 86;
+v0x5bed17761ca0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_86;  1 drivers
+L_0x5bed17789220 .extend/s 33, v0x5bed1776fd70_86;
+L_0x5bed17789310 .extend/s 33, v0x5bed1776f610_86;
+L_0x5bed17789400 .arith/mult 33, L_0x5bed17789220, L_0x5bed17789310;
+L_0x5bed17789540 .arith/sum 33, L_0x5bed177890f0, L_0x5bed17789400;
+S_0x5bed17761e00 .scope generate, "unrolledMac[87]" "unrolledMac[87]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17762000 .param/l "i" 1 3 48, +C4<01010111>;
+S_0x5bed177620c0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17761e00;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17761540 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17761580 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177624c0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17789670;  1 drivers
+v0x5bed177625c0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17789760;  1 drivers
+v0x5bed177626a0_0 .net/s *"_ivl_5", 32 0, L_0x5bed17789850;  1 drivers
+v0x5bed17762790_0 .net/s "accumIn", 32 0, L_0x5bed17789540;  alias, 1 drivers
+v0x5bed17762880_0 .net/s "accumOut", 32 0, L_0x5bed17789990;  alias, 1 drivers
+v0x5bed1776f610_87 .array/port v0x5bed1776f610, 87;
+v0x5bed17762990_0 .net/s "hIn", 16 0, v0x5bed1776f610_87;  1 drivers
+v0x5bed1776fd70_87 .array/port v0x5bed1776fd70, 87;
+v0x5bed17762a70_0 .net/s "xIn", 16 0, v0x5bed1776fd70_87;  1 drivers
+L_0x5bed17789670 .extend/s 33, v0x5bed1776fd70_87;
+L_0x5bed17789760 .extend/s 33, v0x5bed1776f610_87;
+L_0x5bed17789850 .arith/mult 33, L_0x5bed17789670, L_0x5bed17789760;
+L_0x5bed17789990 .arith/sum 33, L_0x5bed17789540, L_0x5bed17789850;
+S_0x5bed17762bd0 .scope generate, "unrolledMac[88]" "unrolledMac[88]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17762dd0 .param/l "i" 1 3 48, +C4<01011000>;
+S_0x5bed17762e90 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17762bd0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17762310 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17762350 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17763290_0 .net/s *"_ivl_0", 32 0, L_0x5bed17789ac0;  1 drivers
+v0x5bed17763390_0 .net/s *"_ivl_2", 32 0, L_0x5bed17789bb0;  1 drivers
+v0x5bed17763470_0 .net/s *"_ivl_5", 32 0, L_0x5bed17789ca0;  1 drivers
+v0x5bed17763560_0 .net/s "accumIn", 32 0, L_0x5bed17789990;  alias, 1 drivers
+v0x5bed17763650_0 .net/s "accumOut", 32 0, L_0x5bed17789de0;  alias, 1 drivers
+v0x5bed1776f610_88 .array/port v0x5bed1776f610, 88;
+v0x5bed17763760_0 .net/s "hIn", 16 0, v0x5bed1776f610_88;  1 drivers
+v0x5bed1776fd70_88 .array/port v0x5bed1776fd70, 88;
+v0x5bed17763840_0 .net/s "xIn", 16 0, v0x5bed1776fd70_88;  1 drivers
+L_0x5bed17789ac0 .extend/s 33, v0x5bed1776fd70_88;
+L_0x5bed17789bb0 .extend/s 33, v0x5bed1776f610_88;
+L_0x5bed17789ca0 .arith/mult 33, L_0x5bed17789ac0, L_0x5bed17789bb0;
+L_0x5bed17789de0 .arith/sum 33, L_0x5bed17789990, L_0x5bed17789ca0;
+S_0x5bed177639a0 .scope generate, "unrolledMac[89]" "unrolledMac[89]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17763ba0 .param/l "i" 1 3 48, +C4<01011001>;
+S_0x5bed17763c60 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177639a0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177630e0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17763120 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17764060_0 .net/s *"_ivl_0", 32 0, L_0x5bed17789f10;  1 drivers
+v0x5bed17764160_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778a000;  1 drivers
+v0x5bed17764240_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778a0f0;  1 drivers
+v0x5bed17764330_0 .net/s "accumIn", 32 0, L_0x5bed17789de0;  alias, 1 drivers
+v0x5bed17764420_0 .net/s "accumOut", 32 0, L_0x5bed1778a230;  alias, 1 drivers
+v0x5bed1776f610_89 .array/port v0x5bed1776f610, 89;
+v0x5bed17764530_0 .net/s "hIn", 16 0, v0x5bed1776f610_89;  1 drivers
+v0x5bed1776fd70_89 .array/port v0x5bed1776fd70, 89;
+v0x5bed17764610_0 .net/s "xIn", 16 0, v0x5bed1776fd70_89;  1 drivers
+L_0x5bed17789f10 .extend/s 33, v0x5bed1776fd70_89;
+L_0x5bed1778a000 .extend/s 33, v0x5bed1776f610_89;
+L_0x5bed1778a0f0 .arith/mult 33, L_0x5bed17789f10, L_0x5bed1778a000;
+L_0x5bed1778a230 .arith/sum 33, L_0x5bed17789de0, L_0x5bed1778a0f0;
+S_0x5bed17764770 .scope generate, "unrolledMac[90]" "unrolledMac[90]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17764970 .param/l "i" 1 3 48, +C4<01011010>;
+S_0x5bed17764a30 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17764770;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17763eb0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17763ef0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17764e30_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778a360;  1 drivers
+v0x5bed17764f30_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778a450;  1 drivers
+v0x5bed17765010_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778a540;  1 drivers
+v0x5bed17765100_0 .net/s "accumIn", 32 0, L_0x5bed1778a230;  alias, 1 drivers
+v0x5bed177651f0_0 .net/s "accumOut", 32 0, L_0x5bed1778a680;  alias, 1 drivers
+v0x5bed1776f610_90 .array/port v0x5bed1776f610, 90;
+v0x5bed17765300_0 .net/s "hIn", 16 0, v0x5bed1776f610_90;  1 drivers
+v0x5bed1776fd70_90 .array/port v0x5bed1776fd70, 90;
+v0x5bed177653e0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_90;  1 drivers
+L_0x5bed1778a360 .extend/s 33, v0x5bed1776fd70_90;
+L_0x5bed1778a450 .extend/s 33, v0x5bed1776f610_90;
+L_0x5bed1778a540 .arith/mult 33, L_0x5bed1778a360, L_0x5bed1778a450;
+L_0x5bed1778a680 .arith/sum 33, L_0x5bed1778a230, L_0x5bed1778a540;
+S_0x5bed17765540 .scope generate, "unrolledMac[91]" "unrolledMac[91]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17765740 .param/l "i" 1 3 48, +C4<01011011>;
+S_0x5bed17765800 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17765540;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17764c80 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17764cc0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17765c00_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778a7b0;  1 drivers
+v0x5bed17765d00_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778a8a0;  1 drivers
+v0x5bed17765de0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778a990;  1 drivers
+v0x5bed17765ed0_0 .net/s "accumIn", 32 0, L_0x5bed1778a680;  alias, 1 drivers
+v0x5bed17765fc0_0 .net/s "accumOut", 32 0, L_0x5bed1778aad0;  alias, 1 drivers
+v0x5bed1776f610_91 .array/port v0x5bed1776f610, 91;
+v0x5bed177660d0_0 .net/s "hIn", 16 0, v0x5bed1776f610_91;  1 drivers
+v0x5bed1776fd70_91 .array/port v0x5bed1776fd70, 91;
+v0x5bed177661b0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_91;  1 drivers
+L_0x5bed1778a7b0 .extend/s 33, v0x5bed1776fd70_91;
+L_0x5bed1778a8a0 .extend/s 33, v0x5bed1776f610_91;
+L_0x5bed1778a990 .arith/mult 33, L_0x5bed1778a7b0, L_0x5bed1778a8a0;
+L_0x5bed1778aad0 .arith/sum 33, L_0x5bed1778a680, L_0x5bed1778a990;
+S_0x5bed17766310 .scope generate, "unrolledMac[92]" "unrolledMac[92]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17766510 .param/l "i" 1 3 48, +C4<01011100>;
+S_0x5bed177665d0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17766310;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17765a50 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17765a90 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177669d0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778ac00;  1 drivers
+v0x5bed17766ad0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778acf0;  1 drivers
+v0x5bed17766bb0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778ade0;  1 drivers
+v0x5bed17766ca0_0 .net/s "accumIn", 32 0, L_0x5bed1778aad0;  alias, 1 drivers
+v0x5bed17766d90_0 .net/s "accumOut", 32 0, L_0x5bed1778af20;  alias, 1 drivers
+v0x5bed1776f610_92 .array/port v0x5bed1776f610, 92;
+v0x5bed17766ea0_0 .net/s "hIn", 16 0, v0x5bed1776f610_92;  1 drivers
+v0x5bed1776fd70_92 .array/port v0x5bed1776fd70, 92;
+v0x5bed17766f80_0 .net/s "xIn", 16 0, v0x5bed1776fd70_92;  1 drivers
+L_0x5bed1778ac00 .extend/s 33, v0x5bed1776fd70_92;
+L_0x5bed1778acf0 .extend/s 33, v0x5bed1776f610_92;
+L_0x5bed1778ade0 .arith/mult 33, L_0x5bed1778ac00, L_0x5bed1778acf0;
+L_0x5bed1778af20 .arith/sum 33, L_0x5bed1778aad0, L_0x5bed1778ade0;
+S_0x5bed177670e0 .scope generate, "unrolledMac[93]" "unrolledMac[93]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177672e0 .param/l "i" 1 3 48, +C4<01011101>;
+S_0x5bed177673a0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed177670e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17766820 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17766860 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed177677a0_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778b050;  1 drivers
+v0x5bed177678a0_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778b140;  1 drivers
+v0x5bed17767980_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778b230;  1 drivers
+v0x5bed17767a70_0 .net/s "accumIn", 32 0, L_0x5bed1778af20;  alias, 1 drivers
+v0x5bed17767b60_0 .net/s "accumOut", 32 0, L_0x5bed1778b370;  alias, 1 drivers
+v0x5bed1776f610_93 .array/port v0x5bed1776f610, 93;
+v0x5bed17767c70_0 .net/s "hIn", 16 0, v0x5bed1776f610_93;  1 drivers
+v0x5bed1776fd70_93 .array/port v0x5bed1776fd70, 93;
+v0x5bed17767d50_0 .net/s "xIn", 16 0, v0x5bed1776fd70_93;  1 drivers
+L_0x5bed1778b050 .extend/s 33, v0x5bed1776fd70_93;
+L_0x5bed1778b140 .extend/s 33, v0x5bed1776f610_93;
+L_0x5bed1778b230 .arith/mult 33, L_0x5bed1778b050, L_0x5bed1778b140;
+L_0x5bed1778b370 .arith/sum 33, L_0x5bed1778af20, L_0x5bed1778b230;
+S_0x5bed17767eb0 .scope generate, "unrolledMac[94]" "unrolledMac[94]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed177680b0 .param/l "i" 1 3 48, +C4<01011110>;
+S_0x5bed17768170 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17767eb0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177675f0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17767630 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17768570_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778b4a0;  1 drivers
+v0x5bed17768670_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778b590;  1 drivers
+v0x5bed17768750_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778b680;  1 drivers
+v0x5bed17768840_0 .net/s "accumIn", 32 0, L_0x5bed1778b370;  alias, 1 drivers
+v0x5bed17768930_0 .net/s "accumOut", 32 0, L_0x5bed1778b7c0;  alias, 1 drivers
+v0x5bed1776f610_94 .array/port v0x5bed1776f610, 94;
+v0x5bed17768a40_0 .net/s "hIn", 16 0, v0x5bed1776f610_94;  1 drivers
+v0x5bed1776fd70_94 .array/port v0x5bed1776fd70, 94;
+v0x5bed17768b20_0 .net/s "xIn", 16 0, v0x5bed1776fd70_94;  1 drivers
+L_0x5bed1778b4a0 .extend/s 33, v0x5bed1776fd70_94;
+L_0x5bed1778b590 .extend/s 33, v0x5bed1776f610_94;
+L_0x5bed1778b680 .arith/mult 33, L_0x5bed1778b4a0, L_0x5bed1778b590;
+L_0x5bed1778b7c0 .arith/sum 33, L_0x5bed1778b370, L_0x5bed1778b680;
+S_0x5bed17768c80 .scope generate, "unrolledMac[95]" "unrolledMac[95]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17768e80 .param/l "i" 1 3 48, +C4<01011111>;
+S_0x5bed17768f40 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17768c80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed177683c0 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17768400 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed17769340_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778b8f0;  1 drivers
+v0x5bed17769440_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778b9e0;  1 drivers
+v0x5bed17769520_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778bad0;  1 drivers
+v0x5bed17769610_0 .net/s "accumIn", 32 0, L_0x5bed1778b7c0;  alias, 1 drivers
+v0x5bed17769700_0 .net/s "accumOut", 32 0, L_0x5bed1778bc10;  alias, 1 drivers
+v0x5bed1776f610_95 .array/port v0x5bed1776f610, 95;
+v0x5bed17769810_0 .net/s "hIn", 16 0, v0x5bed1776f610_95;  1 drivers
+v0x5bed1776fd70_95 .array/port v0x5bed1776fd70, 95;
+v0x5bed177698f0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_95;  1 drivers
+L_0x5bed1778b8f0 .extend/s 33, v0x5bed1776fd70_95;
+L_0x5bed1778b9e0 .extend/s 33, v0x5bed1776f610_95;
+L_0x5bed1778bad0 .arith/mult 33, L_0x5bed1778b8f0, L_0x5bed1778b9e0;
+L_0x5bed1778bc10 .arith/sum 33, L_0x5bed1778b7c0, L_0x5bed1778bad0;
+S_0x5bed17769a50 .scope generate, "unrolledMac[96]" "unrolledMac[96]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed17769c50 .param/l "i" 1 3 48, +C4<01100000>;
+S_0x5bed17769d10 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed17769a50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17769190 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed177691d0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1776a110_0 .net/s *"_ivl_0", 32 0, L_0x5bed1778bd40;  1 drivers
+v0x5bed1776a210_0 .net/s *"_ivl_2", 32 0, L_0x5bed1778be30;  1 drivers
+v0x5bed1776a2f0_0 .net/s *"_ivl_5", 32 0, L_0x5bed1778bf20;  1 drivers
+v0x5bed1776a3e0_0 .net/s "accumIn", 32 0, L_0x5bed1778bc10;  alias, 1 drivers
+v0x5bed1776a4d0_0 .net/s "accumOut", 32 0, L_0x5bed177701c0;  alias, 1 drivers
+v0x5bed1776f610_96 .array/port v0x5bed1776f610, 96;
+v0x5bed1776a5e0_0 .net/s "hIn", 16 0, v0x5bed1776f610_96;  1 drivers
+v0x5bed1776fd70_96 .array/port v0x5bed1776fd70, 96;
+v0x5bed1776a6c0_0 .net/s "xIn", 16 0, v0x5bed1776fd70_96;  1 drivers
+L_0x5bed1778bd40 .extend/s 33, v0x5bed1776fd70_96;
+L_0x5bed1778be30 .extend/s 33, v0x5bed1776f610_96;
+L_0x5bed1778bf20 .arith/mult 33, L_0x5bed1778bd40, L_0x5bed1778be30;
+L_0x5bed177701c0 .arith/sum 33, L_0x5bed1778bc10, L_0x5bed1778bf20;
+S_0x5bed1776a820 .scope generate, "unrolledMac[97]" "unrolledMac[97]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1776aa20 .param/l "i" 1 3 48, +C4<01100001>;
+S_0x5bed1776aae0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1776a820;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed17769f60 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed17769fa0 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1776aee0_0 .net/s *"_ivl_0", 32 0, L_0x5bed177702f0;  1 drivers
+v0x5bed1776afe0_0 .net/s *"_ivl_2", 32 0, L_0x5bed177703e0;  1 drivers
+v0x5bed1776b0c0_0 .net/s *"_ivl_5", 32 0, L_0x5bed177704d0;  1 drivers
+v0x5bed1776b1b0_0 .net/s "accumIn", 32 0, L_0x5bed177701c0;  alias, 1 drivers
+v0x5bed1776b2a0_0 .net/s "accumOut", 32 0, L_0x5bed17770610;  alias, 1 drivers
+v0x5bed1776f610_97 .array/port v0x5bed1776f610, 97;
+v0x5bed1776b3b0_0 .net/s "hIn", 16 0, v0x5bed1776f610_97;  1 drivers
+v0x5bed1776fd70_97 .array/port v0x5bed1776fd70, 97;
+v0x5bed1776b490_0 .net/s "xIn", 16 0, v0x5bed1776fd70_97;  1 drivers
+L_0x5bed177702f0 .extend/s 33, v0x5bed1776fd70_97;
+L_0x5bed177703e0 .extend/s 33, v0x5bed1776f610_97;
+L_0x5bed177704d0 .arith/mult 33, L_0x5bed177702f0, L_0x5bed177703e0;
+L_0x5bed17770610 .arith/sum 33, L_0x5bed177701c0, L_0x5bed177704d0;
+S_0x5bed1776b5f0 .scope generate, "unrolledMac[98]" "unrolledMac[98]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1776b7f0 .param/l "i" 1 3 48, +C4<01100010>;
+S_0x5bed1776b8b0 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1776b5f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1776ad30 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1776ad70 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1776bcb0_0 .net/s *"_ivl_0", 32 0, L_0x5bed17770740;  1 drivers
+v0x5bed1776bdb0_0 .net/s *"_ivl_2", 32 0, L_0x5bed17770830;  1 drivers
+v0x5bed1776be90_0 .net/s *"_ivl_5", 32 0, L_0x5bed17770920;  1 drivers
+v0x5bed1776bf80_0 .net/s "accumIn", 32 0, L_0x5bed17770610;  alias, 1 drivers
+v0x5bed1776c070_0 .net/s "accumOut", 32 0, L_0x5bed17770a60;  alias, 1 drivers
+v0x5bed1776f610_98 .array/port v0x5bed1776f610, 98;
+v0x5bed1776c180_0 .net/s "hIn", 16 0, v0x5bed1776f610_98;  1 drivers
+v0x5bed1776fd70_98 .array/port v0x5bed1776fd70, 98;
+v0x5bed1776c260_0 .net/s "xIn", 16 0, v0x5bed1776fd70_98;  1 drivers
+L_0x5bed17770740 .extend/s 33, v0x5bed1776fd70_98;
+L_0x5bed17770830 .extend/s 33, v0x5bed1776f610_98;
+L_0x5bed17770920 .arith/mult 33, L_0x5bed17770740, L_0x5bed17770830;
+L_0x5bed17770a60 .arith/sum 33, L_0x5bed17770610, L_0x5bed17770920;
+S_0x5bed1776c3c0 .scope generate, "unrolledMac[99]" "unrolledMac[99]" 3 48, 3 48 0, S_0x5bed177242d0;
+ .timescale 0 0;
+P_0x5bed1776c5c0 .param/l "i" 1 3 48, +C4<01100011>;
+S_0x5bed1776c680 .scope module, "tap" "MacStage" 3 52, 3 83 0, S_0x5bed1776c3c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 17 "xIn";
+    .port_info 1 /INPUT 17 "hIn";
+    .port_info 2 /INPUT 33 "accumIn";
+    .port_info 3 /OUTPUT 33 "accumOut";
+P_0x5bed1776bb00 .param/l "ACCUM_BITS" 0 3 85, +C4<00000000000000000000000000100000>;
+P_0x5bed1776bb40 .param/l "TOTAL_BITS" 0 3 84, +C4<00000000000000000000000000010000>;
+v0x5bed1776ca80_0 .net/s *"_ivl_0", 32 0, L_0x5bed17770b90;  1 drivers
+v0x5bed1776cb80_0 .net/s *"_ivl_2", 32 0, L_0x5bed17770c80;  1 drivers
+v0x5bed1776cc60_0 .net/s *"_ivl_5", 32 0, L_0x5bed17770d70;  1 drivers
+v0x5bed1776cd50_0 .net/s "accumIn", 32 0, L_0x5bed17770a60;  alias, 1 drivers
+v0x5bed1776ce40_0 .net/s "accumOut", 32 0, L_0x5bed17770eb0;  alias, 1 drivers
+v0x5bed1776f610_99 .array/port v0x5bed1776f610, 99;
+v0x5bed1776cf50_0 .net/s "hIn", 16 0, v0x5bed1776f610_99;  1 drivers
+v0x5bed1776fd70_99 .array/port v0x5bed1776fd70, 99;
+v0x5bed1776d030_0 .net/s "xIn", 16 0, v0x5bed1776fd70_99;  1 drivers
+L_0x5bed17770b90 .extend/s 33, v0x5bed1776fd70_99;
+L_0x5bed17770c80 .extend/s 33, v0x5bed1776f610_99;
+L_0x5bed17770d70 .arith/mult 33, L_0x5bed17770b90, L_0x5bed17770c80;
+L_0x5bed17770eb0 .arith/sum 33, L_0x5bed17770a60, L_0x5bed17770d70;
+S_0x5bed177714a0 .scope task, "process_signal" "process_signal" 2 40, 2 40 0, S_0x5bed17726db0;
+ .timescale -9 -12;
+v0x5bed17771630_0 .var "inFile", 1024 1;
+v0x5bed177716d0_0 .var "outFile", 1024 1;
+E_0x5bed1771d110 .event negedge, v0x5bed1776f570_0;
+TD_TbFilter3.process_signal ;
+    %vpi_func 2 44 "$fopen" 32, v0x5bed17771630_0, "r" {0 0 0};
+    %store/vec4 v0x5bed17771810_0, 0, 32;
+    %load/vec4 v0x5bed17771810_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_0.0, 4;
+    %vpi_call 2 46 "$display", "FATAL ERROR: Failed to open input file: %0s", v0x5bed17771630_0 {0 0 0};
+    %vpi_call 2 47 "$finish" {0 0 0};
+T_0.0 ;
+    %vpi_func 2 50 "$fopen" 32, v0x5bed177716d0_0, "w" {0 0 0};
+    %store/vec4 v0x5bed177718b0_0, 0, 32;
+    %load/vec4 v0x5bed177718b0_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_0.2, 4;
+    %vpi_call 2 52 "$display", "FATAL ERROR: Failed to open output file: %0s", v0x5bed177716d0_0 {0 0 0};
+    %vpi_call 2 53 "$finish" {0 0 0};
+T_0.2 ;
+    %pushi/vec4 0, 0, 17;
+    %store/vec4 v0x5bed17771a20_0, 0, 17;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5bed17771be0_0, 0, 1;
+    %wait E_0x5bed1771d110;
+    %wait E_0x5bed1771d110;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5bed17771be0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5bed17771d50_0, 0, 1;
+    %vpi_func 2 65 "$feof" 32, v0x5bed17771810_0 {0 0 0};
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.4, 8;
+    %vpi_func 2 66 "$fscanf" 32, v0x5bed17771810_0, "%h\012", v0x5bed17771a20_0 {0 0 0};
+    %store/vec4 v0x5bed17771cb0_0, 0, 32;
+T_0.4 ;
+T_0.6 ;
+    %vpi_func 2 70 "$feof" 32, v0x5bed17771810_0 {0 0 0};
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz T_0.7, 8;
+    %wait E_0x5bed1771d110;
+    %vpi_func 2 72 "$fscanf" 32, v0x5bed17771810_0, "%h\012", v0x5bed17771a20_0 {0 0 0};
+    %store/vec4 v0x5bed17771cb0_0, 0, 32;
+    %jmp T_0.6;
+T_0.7 ;
+    %wait E_0x5bed1771d110;
+    %pushi/vec4 0, 0, 17;
+    %store/vec4 v0x5bed17771a20_0, 0, 17;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5bed17771980_0, 0, 32;
+T_0.8 ;
+    %load/vec4 v0x5bed17771980_0;
+    %cmpi/s 100, 0, 32;
+    %jmp/0xz T_0.9, 5;
+    %wait E_0x5bed1771d110;
+    %load/vec4 v0x5bed17771980_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5bed17771980_0, 0, 32;
+    %jmp T_0.8;
+T_0.9 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5bed17771d50_0, 0, 1;
+    %vpi_call 2 85 "$fclose", v0x5bed17771810_0 {0 0 0};
+    %vpi_call 2 86 "$fclose", v0x5bed177718b0_0 {0 0 0};
+    %end;
+    .scope S_0x5bed177242d0;
+T_1 ;
+    %vpi_call 3 22 "$readmemh", "FilterCoeffs.mem", v0x5bed1776f610 {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_0x5bed177242d0;
+T_2 ;
+    %wait E_0x5bed175e3ad0;
+    %load/vec4 v0x5bed1776fcd0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.0, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5bed1776fb90_0, 0, 32;
+T_2.2 ;
+    %load/vec4 v0x5bed1776fb90_0;
+    %cmpi/s 100, 0, 32;
+    %jmp/0xz T_2.3, 5;
+    %pushi/vec4 0, 0, 17;
+    %ix/getv/s 3, v0x5bed1776fb90_0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x5bed1776fd70, 0, 4;
+    %load/vec4 v0x5bed1776fb90_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5bed1776fb90_0, 0, 32;
+    %jmp T_2.2;
+T_2.3 ;
+    %jmp T_2.1;
+T_2.0 ;
+    %load/vec4 v0x5bed1776faa0_0;
+    %ix/load 3, 0, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x5bed1776fd70, 0, 4;
+    %pushi/vec4 1, 0, 32;
+    %store/vec4 v0x5bed1776fb90_0, 0, 32;
+T_2.4 ;
+    %load/vec4 v0x5bed1776fb90_0;
+    %cmpi/s 100, 0, 32;
+    %jmp/0xz T_2.5, 5;
+    %load/vec4 v0x5bed1776fb90_0;
+    %subi 1, 0, 32;
+    %ix/vec4/s 4;
+    %load/vec4a v0x5bed1776fd70, 4;
+    %ix/getv/s 3, v0x5bed1776fb90_0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x5bed1776fd70, 0, 4;
+    %load/vec4 v0x5bed1776fb90_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5bed1776fb90_0, 0, 32;
+    %jmp T_2.4;
+T_2.5 ;
+T_2.1 ;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_0x5bed177242d0;
+T_3 ;
+    %wait E_0x5bed175e3ad0;
+    %load/vec4 v0x5bed1776fcd0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_3.0, 8;
+    %pushi/vec4 0, 0, 17;
+    %assign/vec4 v0x5bed1776fc30_0, 0;
+    %jmp T_3.1;
+T_3.0 ;
+    %load/vec4 v0x5bed177713d0_0;
+    %cmpi/s 65535, 0, 33;
+    %flag_or 5, 4; GT is !LE
+    %flag_inv 5;
+    %jmp/0xz  T_3.2, 5;
+    %pushi/vec4 65535, 0, 17;
+    %assign/vec4 v0x5bed1776fc30_0, 0;
+    %jmp T_3.3;
+T_3.2 ;
+    %load/vec4 v0x5bed177713d0_0;
+    %pushi/vec4 4294934528, 0, 32;
+    %concati/vec4 0, 0, 1;
+    %cmp/s;
+    %jmp/0xz  T_3.4, 5;
+    %pushi/vec4 65536, 0, 17;
+    %assign/vec4 v0x5bed1776fc30_0, 0;
+    %jmp T_3.5;
+T_3.4 ;
+    %load/vec4 v0x5bed177713d0_0;
+    %parti/s 17, 0, 2;
+    %assign/vec4 v0x5bed1776fc30_0, 0;
+T_3.5 ;
+T_3.3 ;
+T_3.1 ;
+    %jmp T_3;
+    .thread T_3;
+    .scope S_0x5bed17726db0;
+T_4 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5bed17771770_0, 0, 1;
+T_4.0 ;
+    %delay 50000000, 0;
+    %load/vec4 v0x5bed17771770_0;
+    %inv;
+    %store/vec4 v0x5bed17771770_0, 0, 1;
+    %jmp T_4.0;
+    %end;
+    .thread T_4;
+    .scope S_0x5bed17726db0;
+T_5 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5bed17771d50_0, 0, 1;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7563623, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1597584688, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 778330484, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5bed17771630_0, 0, 1024;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 24944, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886547809, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1667784499, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 796092775, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1597584688, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601140084, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 778330484, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5bed177716d0_0, 0, 1024;
+    %fork TD_TbFilter3.process_signal, S_0x5bed177714a0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936287583, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 825307184, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 778330484, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5bed17771630_0, 0, 1024;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6385776, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1919902051, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1751069487, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936287583, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 825307184, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601140084, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 778330484, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5bed177716d0_0, 0, 1024;
+    %fork TD_TbFilter3.process_signal, S_0x5bed177714a0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936287583, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 842018864, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 778330484, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5bed17771630_0, 0, 1024;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6385776, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1919902051, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1751069487, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936287583, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 842018864, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601140084, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 778330484, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x5bed177716d0_0, 0, 1024;
+    %fork TD_TbFilter3.process_signal, S_0x5bed177714a0;
+    %join;
+    %vpi_call 2 98 "$display", "Simulation Complete." {0 0 0};
+    %vpi_call 2 99 "$finish" {0 0 0};
+    %end;
+    .thread T_5;
+    .scope S_0x5bed17726db0;
+T_6 ;
+    %wait E_0x5bed1771d110;
+    %load/vec4 v0x5bed17771be0_0;
+    %nor/r;
+    %flag_set/vec4 10;
+    %flag_get/vec4 10;
+    %jmp/0 T_6.3, 10;
+    %load/vec4 v0x5bed17771d50_0;
+    %and;
+T_6.3;
+    %flag_set/vec4 9;
+    %flag_get/vec4 9;
+    %jmp/0 T_6.2, 9;
+    %load/vec4 v0x5bed177718b0_0;
+    %pushi/vec4 0, 0, 32;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %and;
+T_6.2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_6.0, 8;
+    %vpi_call 2 105 "$fdisplay", v0x5bed177718b0_0, "%05x", v0x5bed17771b10_0 {0 0 0};
+T_6.0 ;
+    %jmp T_6;
+    .thread T_6;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "approach_3/testbench3.v";
+    "approach_3/LowpassFilter3.v";

@@ -1,0 +1,492 @@
+Analysis & Synthesis report for Analyzer
+Mon Apr  6 16:15:40 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. Registers Removed During Synthesis
+ 10. Removed Registers Triggering Further Register Optimizations
+ 11. General Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Parameter Settings for User Entity Instance: Top-level Entity: |PipelinedLowpass1
+ 14. Parameter Settings for User Entity Instance: Counter:counter_inst
+ 15. Post-Synthesis Netlist Statistics for Top Partition
+ 16. Elapsed Time Per Partition
+ 17. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Mon Apr  6 16:15:40 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; Analyzer                                        ;
+; Top-level Entity Name           ; PipelinedLowpass1                               ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 1788                                            ;
+; Total pins                      ; 37                                              ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 1                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CGXFC7C7F23C8     ;                    ;
+; Top-level entity name                                                           ; PipelinedLowpass1  ; Analyzer           ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processor 9            ;   0.0%      ;
+;     Processor 10           ;   0.0%      ;
+;     Processor 11           ;   0.0%      ;
+;     Processor 12           ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                   ;
++-----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path  ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                              ; Library ;
++-----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------------------+---------+
+; ../approach_1/PipelinedLowpass1.v ; yes             ; User Verilog HDL File        ; /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v ;         ;
+; FilterCoeffs.mem                  ; yes             ; Auto-Found Unspecified File  ; /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem      ;         ;
++-----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 1192      ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 644       ;
+;     -- 7 input functions                    ; 0         ;
+;     -- 6 input functions                    ; 584       ;
+;     -- 5 input functions                    ; 5         ;
+;     -- 4 input functions                    ; 2         ;
+;     -- <=3 input functions                  ; 53        ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 1788      ;
+;                                             ;           ;
+; I/O pins                                    ; 37        ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 1         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 1788      ;
+; Total fan-out                               ; 10851     ;
+; Average fan-out                             ; 4.33      ;
++---------------------------------------------+-----------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                              ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------+-------------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                     ; Entity Name       ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------+-------------------+--------------+
+; |PipelinedLowpass1         ; 644 (635)           ; 1788 (1781)               ; 0                 ; 1          ; 37   ; 0            ; |PipelinedLowpass1                      ; PipelinedLowpass1 ; work         ;
+;    |Counter:counter_inst|  ; 9 (9)               ; 7 (7)                     ; 0                 ; 0          ; 0    ; 0            ; |PipelinedLowpass1|Counter:counter_inst ; Counter           ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------+-------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary ;
++-------------------------------+--------------+
+; Statistic                     ; Number Used  ;
++-------------------------------+--------------+
+; Two Independent 18x18         ; 1            ;
+; Total number of DSP blocks    ; 1            ;
+;                               ;              ;
+; Fixed Point Signed Multiplier ; 1            ;
++-------------------------------+--------------+
+
+
++-------------------------------------------------------------+
+; Registers Removed During Synthesis                          ;
++----------------------------------------+--------------------+
+; Register name                          ; Reason for Removal ;
++----------------------------------------+--------------------+
+; internalAccumulator[31..40]            ; Lost fanout        ;
+; productReg[31..33]                     ; Lost fanout        ;
+; Total Number of Removed Registers = 13 ;                    ;
++----------------------------------------+--------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                               ;
++-------------------------+--------------------+----------------------------------------------------------------------------+
+; Register name           ; Reason for Removal ; Registers Removed due to This Register                                     ;
++-------------------------+--------------------+----------------------------------------------------------------------------+
+; internalAccumulator[40] ; Lost Fanouts       ; internalAccumulator[39], internalAccumulator[38], internalAccumulator[37], ;
+;                         ;                    ; internalAccumulator[36], internalAccumulator[35], internalAccumulator[34], ;
+;                         ;                    ; internalAccumulator[33], internalAccumulator[32], internalAccumulator[31], ;
+;                         ;                    ; productReg[33], productReg[32], productReg[31]                             ;
++-------------------------+--------------------+----------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 1788  ;
+; Number of registers using Synchronous Clear  ; 1788  ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1717  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; 3:1                ; 17 bits   ; 34 LEs        ; 0 LEs                ; 34 LEs                 ; Yes        ; |PipelinedLowpass1|outputSignalValue[1]~reg0            ;
+; 3:1                ; 41 bits   ; 82 LEs        ; 0 LEs                ; 82 LEs                 ; Yes        ; |PipelinedLowpass1|internalAccumulator[9]               ;
+; 3:1                ; 1700 bits ; 3400 LEs      ; 0 LEs                ; 3400 LEs               ; Yes        ; |PipelinedLowpass1|storedSignalValues[25][11]           ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; Yes        ; |PipelinedLowpass1|Counter:counter_inst|currentState[5] ;
+; 100:1              ; 17 bits   ; 1122 LEs      ; 1122 LEs             ; 0 LEs                  ; No         ; |PipelinedLowpass1|Mux16                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |PipelinedLowpass1 ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; INTEGER_BITS   ; 2     ; Signed Integer                                           ;
+; FRACTION_BITS  ; 14    ; Signed Integer                                           ;
+; NUM_TAPS       ; 100   ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Counter:counter_inst ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; COUNTER_BITS   ; 7     ; Signed Integer                           ;
+; MAX_COUNT      ; 99    ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 1788                        ;
+;     ENA SCLR          ; 1717                        ;
+;     SCLR              ; 71                          ;
+; arriav_lcell_comb     ; 644                         ;
+;     arith             ; 38                          ;
+;         1 data inputs ; 7                           ;
+;         2 data inputs ; 31                          ;
+;     normal            ; 606                         ;
+;         2 data inputs ; 2                           ;
+;         3 data inputs ; 13                          ;
+;         4 data inputs ; 2                           ;
+;         5 data inputs ; 5                           ;
+;         6 data inputs ; 584                         ;
+; arriav_mac            ; 1                           ;
+; boundary_port         ; 37                          ;
+;                       ;                             ;
+; Max LUT depth         ; 4.00                        ;
+; Average LUT depth     ; 3.43                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:02     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Apr  6 16:15:30 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Analyzer -c Analyzer
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 2 design units, including 2 entities, in source file /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v
+    Info (12023): Found entity 1: PipelinedLowpass1 File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 1
+    Info (12023): Found entity 2: Counter File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 95
+Info (12127): Elaborating entity "PipelinedLowpass1" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(1): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 1
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(2): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 2
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(3): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 3
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(4): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 4
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(5): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 5
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(6): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 6
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(7): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 7
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(8): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 8
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(9): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 9
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(10): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 10
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(11): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 11
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(12): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 12
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(13): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 13
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(14): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 14
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(15): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 15
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(16): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 16
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(17): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 17
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(18): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 18
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(19): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 19
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(20): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 20
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(21): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 21
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(22): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 22
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(23): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 23
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(24): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 24
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(25): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 25
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(26): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 26
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(27): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 27
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(28): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 28
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(29): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 29
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(30): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 30
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(31): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 31
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(32): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 32
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(33): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 33
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(34): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 34
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(35): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 35
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(36): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 36
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(37): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 37
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(38): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 38
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(39): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 39
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(40): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 40
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(41): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 41
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(42): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 42
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(43): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 43
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(44): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 44
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(45): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 45
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(46): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 46
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(47): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 47
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(48): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 48
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(49): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 49
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(50): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 50
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(51): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 51
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(52): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 52
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(53): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 53
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(54): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 54
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(55): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 55
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(56): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 56
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(57): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 57
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(58): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 58
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(59): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 59
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(60): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 60
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(61): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 61
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(62): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 62
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(63): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 63
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(64): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 64
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(65): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 65
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(66): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 66
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(67): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 67
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(68): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 68
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(69): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 69
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(70): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 70
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(71): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 71
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(72): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 72
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(73): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 73
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(74): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 74
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(75): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 75
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(76): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 76
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(77): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 77
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(78): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 78
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(79): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 79
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(80): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 80
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(81): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 81
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(82): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 82
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(83): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 83
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(84): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 84
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(85): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 85
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(86): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 86
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(87): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 87
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(88): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 88
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(89): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 89
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(90): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 90
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(91): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 91
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(92): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 92
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(93): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 93
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(94): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 94
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(95): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 95
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(96): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 96
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(97): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 97
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(98): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 98
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(99): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 99
+Warning (10230): Verilog HDL assignment warning at FilterCoeffs.mem(100): truncated value with size 20 to match size of target (17) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/FilterCoeffs.mem Line: 100
+Warning (10030): Net "hValues.data_a" at PipelinedLowpass1.v(20) has no driver or initial value, using a default initial value '0' File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 20
+Warning (10030): Net "hValues.waddr_a" at PipelinedLowpass1.v(20) has no driver or initial value, using a default initial value '0' File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 20
+Warning (10030): Net "hValues.we_a" at PipelinedLowpass1.v(20) has no driver or initial value, using a default initial value '0' File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 20
+Info (12128): Elaborating entity "Counter" for hierarchy "Counter:counter_inst" File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 39
+Warning (10230): Verilog HDL assignment warning at PipelinedLowpass1.v(114): truncated value with size 32 to match size of target (7) File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 114
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276004): RAM logic "hValues" is uninferred due to inappropriate RAM size File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_1/PipelinedLowpass1.v Line: 20
+Critical Warning (127005): Memory depth (128) in the design file differs from memory depth (100) in the Memory Initialization File "/home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/Analysis/db/Analyzer.ram0_PipelinedLowpass1_3b04f24.hdl.mif" -- setting initial value for remaining addresses to 0
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 13 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 2448 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 19 input pins
+    Info (21059): Implemented 18 output pins
+    Info (21061): Implemented 2410 logic cells
+    Info (21062): Implemented 1 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 106 warnings
+    Info: Peak virtual memory: 537 megabytes
+    Info: Processing ended: Mon Apr  6 16:15:40 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:19
+
+

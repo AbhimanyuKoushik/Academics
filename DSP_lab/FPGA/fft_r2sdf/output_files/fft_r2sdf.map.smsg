@@ -1,0 +1,1 @@
+Info (10281): Verilog HDL Declaration information at r2sdf.v(18): object "COUNTER_BITS" differs only in case from object "counter_bits" in the same scope File: /home/abhimanyukoushik/Documents/Labs/DSP_lab/FPGA/fft_r2sdf/src/rtl/r2sdf.v Line: 18

@@ -1,0 +1,65 @@
+|PipelinedLowpass1
+clk => clk.IN1
+reset => reset.IN1
+inputSignalValue[0] => storedSignalValues.DATAB
+inputSignalValue[1] => storedSignalValues.DATAB
+inputSignalValue[2] => storedSignalValues.DATAB
+inputSignalValue[3] => storedSignalValues.DATAB
+inputSignalValue[4] => storedSignalValues.DATAB
+inputSignalValue[5] => storedSignalValues.DATAB
+inputSignalValue[6] => storedSignalValues.DATAB
+inputSignalValue[7] => storedSignalValues.DATAB
+inputSignalValue[8] => storedSignalValues.DATAB
+inputSignalValue[9] => storedSignalValues.DATAB
+inputSignalValue[10] => storedSignalValues.DATAB
+inputSignalValue[11] => storedSignalValues.DATAB
+inputSignalValue[12] => storedSignalValues.DATAB
+inputSignalValue[13] => storedSignalValues.DATAB
+inputSignalValue[14] => storedSignalValues.DATAB
+inputSignalValue[15] => storedSignalValues.DATAB
+inputSignalValue[16] => storedSignalValues.DATAB
+outputSignalValue[0] <= outputSignalValue[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[1] <= outputSignalValue[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[2] <= outputSignalValue[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[3] <= outputSignalValue[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[4] <= outputSignalValue[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[5] <= outputSignalValue[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[6] <= outputSignalValue[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[7] <= outputSignalValue[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[8] <= outputSignalValue[8]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[9] <= outputSignalValue[9]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[10] <= outputSignalValue[10]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[11] <= outputSignalValue[11]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[12] <= outputSignalValue[12]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[13] <= outputSignalValue[13]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[14] <= outputSignalValue[14]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[15] <= outputSignalValue[15]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputSignalValue[16] <= outputSignalValue[16]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+outputReady <= outputReady~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|PipelinedLowpass1|Counter:counter_inst
+clk => currentState[0].CLK
+clk => currentState[1].CLK
+clk => currentState[2].CLK
+clk => currentState[3].CLK
+clk => currentState[4].CLK
+clk => currentState[5].CLK
+clk => currentState[6].CLK
+reset => currentState.OUTPUTSELECT
+reset => currentState.OUTPUTSELECT
+reset => currentState.OUTPUTSELECT
+reset => currentState.OUTPUTSELECT
+reset => currentState.OUTPUTSELECT
+reset => currentState.OUTPUTSELECT
+reset => currentState.OUTPUTSELECT
+counterState[0] <= currentState[0].DB_MAX_OUTPUT_PORT_TYPE
+counterState[1] <= currentState[1].DB_MAX_OUTPUT_PORT_TYPE
+counterState[2] <= currentState[2].DB_MAX_OUTPUT_PORT_TYPE
+counterState[3] <= currentState[3].DB_MAX_OUTPUT_PORT_TYPE
+counterState[4] <= currentState[4].DB_MAX_OUTPUT_PORT_TYPE
+counterState[5] <= currentState[5].DB_MAX_OUTPUT_PORT_TYPE
+counterState[6] <= currentState[6].DB_MAX_OUTPUT_PORT_TYPE
+isMax <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+
+

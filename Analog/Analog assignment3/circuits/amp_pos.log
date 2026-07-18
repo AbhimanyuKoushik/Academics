@@ -1,0 +1,21 @@
+Circuit: * C:\users\abhimanyukoushik\Documents\Tutorials\Analog assignment3\circuits\amp_pos.asc
+
+Direct Newton iteration for .op point succeeded.
+
+Date: Thu Mar 19 18:16:08 2026
+Total elapsed time: 0.377 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 2112
+traniter = 2080
+tranpoints = 1041
+accept = 1035
+rejected = 6
+matrix size = 12
+fillins = 4
+solver = Normal
+Matrix Compiler1: 652 bytes object code size  0.2/0.2/[0.1]
+Matrix Compiler2: off  [0.2]/0.2/0.2
+

@@ -1,0 +1,693 @@
+m255
+K4
+z2
+!s12c _opt1
+Z0 !s99 mlopt
+!s12c _opt
+R0
+!s11e MIXED_VERSIONS
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 d/home/abhimanyukoushik/Documents/Labs/DSP_lab/Experiment 5/approach_4/fir_ip_core_sim
+T_opt
+!i145 1
+!i144 0
+!s110 1775472008
+VYbX0e]G_zCo?ko5J]SHzl1
+04 14 3 work fir_ip_core_tb rtl 1
+=1-e00af6848bcb-69d38d87-c3a65-53b39
+R0
+Z2 !s12f OEM100
+Z3 !s12b OEM100
+Z4 !s124 OEM10U16 
+Z5 !s135 nogc
+o-quiet -auto_acc_if_foreign -work work -L cyclonev -L altera_mf -L lpm -L sgate -L altera -L altera_lnsim -L work
+Z6 tCvgOpt 0
+n@_opt
+Z7 OL;O;2025.2;82
+R1
+T_opt1
+!i145 1
+!i144 0
+Z8 !s110 1775472009
+VjmZBge9lV:H<o:KodF08>2
+04 10 4 work testbench4 fast 0
+=1-e00af6848bcb-69d38d89-396f1-53bb5
+R0
+R2
+R3
+R4
+R5
+o-quiet -auto_acc_if_foreign -work work -L cyclonev -L altera_mf -L lpm -L sgate -L altera -L altera_lnsim
+R6
+n@_opt1
+R7
+valtera_avalon_sc_fifo
+2altera_avalon_sc_fifo.v
+Z9 !s110 1775472006
+!i10b 1
+!s100 5BK1b[bhL0>Ei=h=H:bmS0
+I<;NYT?El<[^k27hc87RgC2
+R1
+Z10 w1775371452
+8altera_avalon_sc_fifo.v
+Faltera_avalon_sc_fifo.v
+!i122 0
+L0 21 895
+Z11 VDg1SIo80bB@j0V0VzS_@n1
+Z12 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z13 !s108 1775472006.000000
+!s107 altera_avalon_sc_fifo.v|
+!s90 -work|work|altera_avalon_sc_fifo.v|
+!i113 0
+o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R6
+Eauk_dspip_avalon_streaming_controller_hpfir
+R10
+Z14 DPx4 ieee 15 std_logic_arith 0 22 [G314=:2zXJ`VORJe1J@Z1
+Z15 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z16 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 6
+R1
+Z17 8auk_dspip_avalon_streaming_controller_hpfir.vhd
+Z18 Fauk_dspip_avalon_streaming_controller_hpfir.vhd
+l0
+L41 1
+VP^@UQ=3AC;J<Hd=aKGg7Q3
+!s100 ORMaER9G]`b[YkFGoXo<C3
+Z19 OL;C;2025.2;82
+32
+Z20 !s110 1775472007
+!i10b 1
+Z21 !s108 1775472007.000000
+Z22 !s90 -work|work|auk_dspip_avalon_streaming_controller_hpfir.vhd|
+Z23 !s107 auk_dspip_avalon_streaming_controller_hpfir.vhd|
+!i113 0
+Z24 o-work work
+Z25 tExplicit 1 CvgOpt 0
+Astruct
+R14
+R15
+R16
+DEx4 work 43 auk_dspip_avalon_streaming_controller_hpfir 0 22 P^@UQ=3AC;J<Hd=aKGg7Q3
+!i122 6
+l72
+L64 25
+V6DMeo7Q]X1z6C=LR4MYbm0
+!s100 MWO51>Fz`WN=CIY16D1gH2
+R19
+32
+R20
+!i10b 1
+R21
+R22
+R23
+!i113 0
+R24
+R25
+Eauk_dspip_avalon_streaming_sink_hpfir
+R10
+Z26 DPx9 altera_mf 20 altera_mf_components 0 22 nzTjVm?d6XSS:1EYznIP`3
+Z27 DPx4 work 24 auk_dspip_math_pkg_hpfir 0 22 RBdIgTaP^M;6YOS]jSPBC1
+Z28 DPx4 work 23 auk_dspip_lib_pkg_hpfir 0 22 FJEldW:B3Q72Real]dRa30
+Z29 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+R15
+R16
+!i122 7
+R1
+Z30 8auk_dspip_avalon_streaming_sink_hpfir.vhd
+Z31 Fauk_dspip_avalon_streaming_sink_hpfir.vhd
+l0
+L56 1
+VoA:H0U2@O9T=4OCf_NLY30
+!s100 0WO5KznO2MM4IEKTLL4ea1
+R19
+32
+R20
+!i10b 1
+R21
+Z32 !s90 -work|work|auk_dspip_avalon_streaming_sink_hpfir.vhd|
+Z33 !s107 auk_dspip_avalon_streaming_sink_hpfir.vhd|
+!i113 0
+R24
+R25
+Artl
+R26
+R27
+R28
+R29
+R15
+R16
+DEx4 work 37 auk_dspip_avalon_streaming_sink_hpfir 0 22 oA:H0U2@O9T=4OCf_NLY30
+!i122 7
+l164
+L106 440
+VU2V9bZ21e:`Ch5`3nDf_o0
+!s100 aKlIFR2DezO>78LXQeZZW1
+R19
+32
+R20
+!i10b 1
+R21
+R32
+R33
+!i113 0
+R24
+R25
+Eauk_dspip_avalon_streaming_source_hpfir
+R10
+R27
+R26
+R29
+R15
+R16
+!i122 8
+R1
+Z34 8auk_dspip_avalon_streaming_source_hpfir.vhd
+Z35 Fauk_dspip_avalon_streaming_source_hpfir.vhd
+l0
+L70 1
+VUUR?>A=XbdX:T910dREQV3
+!s100 z_E>RhDjTK@iSkAe6<CzM1
+R19
+32
+R20
+!i10b 1
+R21
+Z36 !s90 -work|work|auk_dspip_avalon_streaming_source_hpfir.vhd|
+Z37 !s107 auk_dspip_avalon_streaming_source_hpfir.vhd|
+!i113 0
+R24
+R25
+Artl
+R27
+R26
+R29
+R15
+R16
+DEx4 work 39 auk_dspip_avalon_streaming_source_hpfir 0 22 UUR?>A=XbdX:T910dREQV3
+!i122 8
+l190
+L109 358
+VCU3mUfSXHo>5lf5@[H?FZ3
+!s100 9_^:d_>A;JGb2ekO`XAiL1
+R19
+32
+R20
+!i10b 1
+R21
+R36
+R37
+!i113 0
+R24
+R25
+Pauk_dspip_lib_pkg_hpfir
+R27
+R29
+R15
+R16
+!i122 5
+R10
+R1
+8auk_dspip_lib_pkg_hpfir.vhd
+Fauk_dspip_lib_pkg_hpfir.vhd
+l0
+L22 562
+VFJEldW:B3Q72Real]dRa30
+!s100 f?>LI6^Y:?0:4C>aOS6?X2
+R19
+32
+R20
+!i10b 1
+R21
+!s90 -work|work|auk_dspip_lib_pkg_hpfir.vhd|
+!s107 auk_dspip_lib_pkg_hpfir.vhd|
+!i113 0
+R24
+R25
+Pauk_dspip_math_pkg_hpfir
+R29
+R15
+R16
+!i122 4
+R10
+R1
+Z38 8auk_dspip_math_pkg_hpfir.vhd
+Z39 Fauk_dspip_math_pkg_hpfir.vhd
+l0
+L54 76
+VRBdIgTaP^M;6YOS]jSPBC1
+!s100 @O6TWU38[<`Y=f_oja2am1
+R19
+32
+b1
+R20
+!i10b 1
+R13
+Z40 !s90 -work|work|auk_dspip_math_pkg_hpfir.vhd|
+Z41 !s107 auk_dspip_math_pkg_hpfir.vhd|
+!i113 0
+R24
+R25
+Bbody
+R27
+R29
+R15
+R16
+!i122 4
+l0
+L131 240
+Vd7?>VR:I@OBVXMh7;2kaS0
+!s100 EDZNSThdcYV1lkL7HbnIz0
+R19
+32
+R20
+!i10b 1
+R13
+R40
+R41
+!i113 0
+R24
+R25
+Eauk_dspip_roundsat_hpfir
+R10
+R29
+R15
+R16
+!i122 3
+R1
+Z42 8auk_dspip_roundsat_hpfir.vhd
+Z43 Fauk_dspip_roundsat_hpfir.vhd
+l0
+L39 1
+VlC[Ykkf9ol<lRb5a7VOC=1
+!s100 S`Ha]KjQXV0CDDgljgCX;0
+R19
+32
+R9
+!i10b 1
+R13
+Z44 !s90 -work|work|auk_dspip_roundsat_hpfir.vhd|
+Z45 !s107 auk_dspip_roundsat_hpfir.vhd|
+!i113 0
+R24
+R25
+Abeh
+R29
+R15
+R16
+DEx4 work 24 auk_dspip_roundsat_hpfir 0 22 lC[Ykkf9ol<lRb5a7VOC=1
+!i122 3
+l66
+L57 131
+V8a;Q@@cUkY<Il5]zCIVFL0
+!s100 SAz6VWg0=:KiPPFk<lih43
+R19
+32
+R9
+!i10b 1
+R13
+R44
+R45
+!i113 0
+R24
+R25
+Edspba_delay
+R10
+Z46 DPx4 work 21 dspba_library_package 0 22 A;WRmmFf[;CL]EI:6FmQ`1
+R15
+R16
+!i122 2
+R1
+Z47 8dspba_library.vhd
+Z48 Fdspba_library.vhd
+l0
+L18 1
+VOQdXC`[A=X6M@E<Aj8G1E0
+!s100 >TY9@l4a>2O5Wd_6jF4:g0
+R19
+32
+R9
+!i10b 1
+R13
+Z49 !s90 -work|work|dspba_library.vhd|
+Z50 !s107 dspba_library.vhd|
+!i113 0
+R24
+R25
+Adelay
+R46
+R15
+R16
+DEx4 work 11 dspba_delay 0 22 OQdXC`[A=X6M@E<Aj8G1E0
+!i122 2
+l37
+L34 51
+V>?UklRPO;M^TM6b4RKF6f3
+!s100 DAfPXKZhR<Ac>Wg8zYj1H3
+R19
+32
+R9
+!i10b 1
+R13
+R49
+R50
+!i113 0
+R24
+R25
+Pdspba_library_package
+R15
+R16
+!i122 1
+R10
+R1
+8dspba_library_package.vhd
+Fdspba_library_package.vhd
+l0
+L17 56
+VA;WRmmFf[;CL]EI:6FmQ`1
+!s100 @e;XE0e^oAdIdzY=Rc];H3
+R19
+32
+R9
+!i10b 1
+R13
+!s90 -work|work|dspba_library_package.vhd|
+!s107 dspba_library_package.vhd|
+!i113 0
+R24
+R25
+Edspba_pipe
+R10
+R29
+R15
+R16
+!i122 2
+R1
+R47
+R48
+l0
+L343 1
+VKjH@N2m^5QU95dRBfBNWD0
+!s100 ko3XcgZgdPgSD;SDR?Wmi2
+R19
+32
+R9
+!i10b 1
+R13
+R49
+R50
+!i113 0
+R24
+R25
+Artl
+R29
+R15
+R16
+DEx4 work 10 dspba_pipe 0 22 KjH@N2m^5QU95dRBfBNWD0
+!i122 2
+l362
+L356 21
+VeLz6IoG01aB1zIU8LTg:m3
+!s100 =]hA3YBJaaU9dNBMla?I?2
+R19
+32
+R9
+!i10b 1
+R13
+R49
+R50
+!i113 0
+R24
+R25
+Edspba_sync_reg
+R10
+R46
+R29
+R15
+R16
+!i122 2
+R1
+R47
+R48
+l0
+L93 1
+VCCM[7GDMb1nLe_hb?k:iK2
+!s100 G`[2Ci2RQWoL`zK>2h>oj2
+R19
+32
+R9
+!i10b 1
+R13
+R49
+R50
+!i113 0
+R24
+R25
+Async_reg
+R46
+R29
+R15
+R16
+DEx4 work 14 dspba_sync_reg 0 22 CCM[7GDMb1nLe_hb?k:iK2
+!i122 2
+l136
+L117 219
+V5nTWiT8QWb^QCX9n]QVGe0
+!s100 3CF6gEiK7^`H_<3Ne[inV2
+R19
+32
+R9
+!i10b 1
+R13
+R49
+R50
+!i113 0
+R24
+R25
+Efir_ip_core
+R10
+R27
+R29
+R28
+R15
+R16
+!i122 11
+R1
+Z51 8fir_ip_core.vhd
+Z52 Ffir_ip_core.vhd
+l0
+L19 1
+VJPQ>Z4TR1hQ^<N@4mD;zP3
+!s100 ?F@CdFNRMgnDoT:;2@Q582
+R19
+32
+R20
+!i10b 1
+R21
+Z53 !s90 -work|work|fir_ip_core.vhd|
+Z54 !s107 fir_ip_core.vhd|
+!i113 0
+R24
+R25
+Asyn
+R27
+R29
+R28
+R15
+R16
+Z55 DEx4 work 11 fir_ip_core 0 22 JPQ>Z4TR1hQ^<N@4mD;zP3
+!i122 11
+l56
+L33 48
+VAk@;d:O2P:zBL4>FhnTT73
+!s100 N5d1:X@b9hgB00Oo]j:=02
+R19
+32
+R20
+!i10b 1
+R21
+R53
+R54
+!i113 0
+R24
+R25
+Efir_ip_core_ast
+R10
+R27
+R28
+R29
+R15
+R16
+!i122 10
+R1
+Z56 8fir_ip_core_ast.vhd
+Z57 Ffir_ip_core_ast.vhd
+l0
+L9 1
+VjmENg1DVnn8_W5@2F8SJ90
+!s100 ^=ZB<h2=8]UVBJYJ]onAR2
+R19
+32
+R20
+!i10b 1
+R21
+Z58 !s90 -work|work|fir_ip_core_ast.vhd|
+Z59 !s107 fir_ip_core_ast.vhd|
+!i113 0
+R24
+R25
+Astruct
+R27
+R28
+R29
+R15
+R16
+DEx4 work 15 fir_ip_core_ast 0 22 jmENg1DVnn8_W5@2F8SJ90
+!i122 10
+l88
+L55 215
+V82F1<>[B9N`]ImVSZE4z>0
+!s100 ESm3@;9EOI00a?LA482Wi2
+R19
+32
+R20
+!i10b 1
+R21
+R58
+R59
+!i113 0
+R24
+R25
+Efir_ip_core_rtl_core
+R10
+Z60 DPx3 lpm 14 lpm_components 0 22 K7LUFm9zEnkTeHZThCVC52
+Z61 DPx12 altera_lnsim 23 altera_lnsim_components 0 22 zocg;l_ddo]5SJ9m=bMz]2
+R26
+R46
+Z62 DPx4 ieee 9 math_real 0 22 gNk<PdFJ<XNPcfef`f?Z81
+R29
+R15
+R16
+!i122 9
+R1
+Z63 8fir_ip_core_rtl_core.vhd
+Z64 Ffir_ip_core_rtl_core.vhd
+l0
+L36 1
+VCLoGzm4`Hd1A@9CYVdO2_2
+!s100 :X6JoL7ZhFJ6cR4gFKQmA0
+R19
+32
+R20
+!i10b 1
+R21
+Z65 !s90 -work|work|fir_ip_core_rtl_core.vhd|
+Z66 !s107 fir_ip_core_rtl_core.vhd|
+!i113 0
+R24
+R25
+Anormal
+R60
+R61
+R26
+R46
+R62
+R29
+R15
+R16
+DEx4 work 20 fir_ip_core_rtl_core 0 22 CLoGzm4`Hd1A@9CYVdO2_2
+!i122 9
+l475
+L49 1963
+VCDCTVSP>>e2z7X>5CL3io0
+!s100 >1490Y3?gz_3kDE^mKMFP1
+R19
+32
+R20
+!i10b 1
+R21
+R65
+R66
+!i113 0
+R24
+R25
+Efir_ip_core_tb
+R10
+R29
+R15
+R16
+!i122 12
+R1
+Z67 8fir_ip_core_tb.vhd
+Z68 Ffir_ip_core_tb.vhd
+l0
+L20 1
+VA1Rl7@cAX1kV`9Ii=O[zb0
+!s100 czE[1L@]RlS`G23?:LSZ52
+R19
+31
+R20
+!i10b 1
+R21
+Z69 !s90 -93|-work|work|fir_ip_core_tb.vhd|
+Z70 !s107 fir_ip_core_tb.vhd|
+!i113 0
+Z71 o-93 -work work
+R25
+Artl
+R27
+R28
+R55
+R29
+R15
+R16
+DEx4 work 14 fir_ip_core_tb 0 22 A1Rl7@cAX1kV`9Ii=O[zb0
+!i122 12
+l140
+L54 417
+VhW``bf>S9=TRHA>5>GbBW0
+!s100 R385gICMF8f8Kb93TV5OA2
+R19
+31
+R20
+!i10b 1
+R21
+R69
+R70
+!i113 0
+R71
+R25
+vtestbench4
+2testbench4.v
+DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+R8
+!i10b 1
+!s100 :Wo762Kff[6aeD;5eUL>62
+I^W1eT@ZLNV[NZ:L7M?Dg11
+S1
+R1
+w1774859995
+8testbench4.v
+Ftestbench4.v
+!i122 13
+L0 3 91
+R11
+R12
+r1
+!s85 0
+31
+!s108 1775472009.000000
+!s107 testbench4.v|
+!s90 -sv|testbench4.v|
+!i113 0
+o-sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R6

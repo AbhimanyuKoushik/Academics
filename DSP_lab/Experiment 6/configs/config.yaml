@@ -1,0 +1,4 @@
+# FFT Configuration Parameters
+fft_size: 8           # Maximum N-point DFT
+integer_bits: 3        # Number of integer bits
+fraction_bits: 4       # Number of fractional bits
