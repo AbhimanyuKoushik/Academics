@@ -1,0 +1,237 @@
+%iffalse
+\let\negmedspace\undefined
+\let\negthickspace\undefined
+\documentclass[journal,12pt,onecolumn]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{txfonts}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{gensymb}
+\usepackage{comment}
+\usepackage[breaklinks=true]{hyperref}
+\usepackage{tkz-euclide} 
+\usepackage{listings}
+\usepackage{gvv}                                        
+%\def\inputGnumericTable{}                                 
+\usepackage[latin1]{inputenc}     
+\usepackage{xparse}
+\usepackage{color}                                            
+\usepackage{array}                                            
+\usepackage{longtable}                                       
+\usepackage{calc}                                             
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{hhline}                                           
+\usepackage{ifthen}                                           
+\usepackage{lscape}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{problem}{Problem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}{Example}[section]
+\newtheorem{definition}[problem]{Definition}
+\newcommand{\BEQA}{\begin{eqnarray}}
+\newcommand{\EEQA}{\end{eqnarray}}
+\newcommand{\define}{\stackrel{\triangle}{=}}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+% Marks the beginning of the document
+\begin{document}
+\title{Assignment 1}
+\author{EE24Btech11024 - G. Abhimanyu Koushik}
+\maketitle
+\renewcommand{\thefigure}{\theenumi}
+\renewcommand{\thetable}{\theenumi}
+\begin{enumerate}
+
+\item If $\int \frac{\cos x}{\sin^{3}x\brak{1+\sin^{6}x}^{\frac{2}{3}}}dx = f\brak{x}\brak{1+\sin^{6}x}^{\frac{1}{\lambda}}+c$, where $c$ is a constant of integration, then $\lambda f\brak{\frac{\pi}{3}}$ is equal to:
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $-\frac{9}{8}$
+\item $\frac{9}{8}$
+\item $2$
+\item $-2$
+\end{multicols}
+\end{enumerate}
+
+\item Let $y=f\brak{x}$ be a solution to the differential equation $\sqrt{1-x^2}\frac{dy}{dx}+\sqrt{1-y^2} = 0 \text{, } \abs{x}<1$ If $y\brak{\frac{1}{2}} = \frac{\sqrt{3}}{2}$, then $y\brak{-\frac{1}{\sqrt{2}}}$ is equal to
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $-\frac{1}{\sqrt{2}}$
+\item $-\frac{\sqrt{3}}{2}$
+\item $\frac{1}{\sqrt{2}}$
+\item $\frac{\sqrt{3}}{2}$
+\end{multicols}
+\end{enumerate}
+
+\item $\lim_{x\to 0}\brak{\frac{3x^2+2}{7x^2+2}}^{\frac{1}{x^2}}$ is equal to
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $e$
+\item $\frac{1}{e^2}$
+\item $\frac{1}{e}$
+\item $e^2$
+\end{multicols}
+\end{enumerate}
+
+\item In a bag there are $5$ red balls, $3$ white balls, $4$ black balls. Four balls are drawn from the bag. Find the number of ways in which at most $3$ red balls are selected
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $450$
+\item $360$
+\item $490$
+\item $510$
+\end{multicols}
+\end{enumerate}
+
+\item Let $f\brak{x}=\brak{\sin\brak{{\tan^{-1}x}}+\sin\brak{{\cot^{-1}x}}}^2-1$ where $\abs{x}>1$. If $\frac{dy}{dx}=\frac{1}{2}\frac{d}{dx}\brak{\sin^{-1}f\brak{x}}$ and $y\brak{\sqrt{3}}=\frac{\pi}{6}$, then $y\brak{-\sqrt{3}}$ is equal to:
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $\frac{\pi}{3}$
+\item $\frac{2\pi}{3}$
+\item $-\frac{\pi}{6}$
+\item $\frac{5\pi}{6}$
+\end{multicols}
+\end{enumerate}
+
+\item Let $f:\mathbb{R}\rightarrow\mathbb{R}$ be such that for all $x\in\mathbb{R}$, \brak{2^{1+x}+2^{1-x}}, $f\brak{x}$ and \brak{3^x+3^{-x}} are in A.P, then the minimum value of $f\brak{x}$ is:
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $0$
+\item $4$
+\item $3$
+\item $2$
+\end{multicols}
+\end{enumerate}
+
+\item Which of the following is a tautology?
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $\brak{P\wedge\brak{P\rightarrow Q}}\rightarrow Q$
+\item $P\wedge \brak{P\vee Q}$
+\item $\brak{Q\rightarrow\brak{\wedge\brak{P\rightarrow Q}}}$
+\item $P\vee \brak{P\wedge Q}$
+\end{multicols}
+\end{enumerate}
+
+\item $A$ is $3\times 3$ matrix whose elements are from the set $\cbrak{-1,0,1}$. Find the number of matrices $A$ such that $tr\brak{AA^\top}=3$. Where $tr\brak{A}$ is sum of diagonal elements of matrix $A$.
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $572$
+\item $612$
+\item $672$
+\item $682$
+\end{multicols}
+\end{enumerate}
+
+\item The mean and standard deviation of $10$ observations are $20$ and $2$ respectively. Each of these $10$ observations is multiplied by $p$ and then reduced by $q$, where $p\neq 0$ and $q\neq 0$. If the new mean and standard deviation become half of their original values, then $q$ is equal to:
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $-20$
+\item $-5$
+\item $10$
+\item $-10$
+\end{multicols}
+\end{enumerate}
+
+\item If $a$, $b$ and $c$ are the greatest values of $\comb{19}{p}$, $\comb{20}{q}$, $\comb{21}{r}$ respectively, then:
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $\brak{\frac{a}{11}} = \brak{\frac{b}{22}} = \brak{\frac{c}{42}}$
+\item $\brak{\frac{a}{10}} = \brak{\frac{b}{11}} = \brak{\frac{c}{42}}$
+\item $\brak{\frac{a}{11}} = \brak{\frac{b}{22}} = \brak{\frac{c}{21}}$
+\item $\brak{\frac{a}{10}} = \brak{\frac{b}{11}} = \brak{\frac{c}{21}}$
+\end{multicols}
+\end{enumerate}
+
+\item Let $A$ and $B$ be two independent events such that $P\brak{A}=\frac{1}{3}$ and $P\brak{B}=\frac{1}{6}$. Then which of the following is \textbf{TRUE}?
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $P\brak{\frac{A}{A\cup B}}=\frac{1}{4}$
+\item $P\brak{\frac{A}{B'}}=\frac{1}{3}$
+\item $P\brak{\frac{A}{B}}=\frac{2}{3}$
+\item $P\brak{\frac{A'}{B'}}=\frac{1}{3}$
+\end{multicols}
+\end{enumerate}
+
+\item The inverse of the function $f\brak{x}=\frac{8^{2x}-8^{-2x}}{8^{2x}+8^{-2x}}$ is
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $\frac{1}{4}\brak{\log_8{e}}\log_e{\brak{\frac{1+x}{1-x}}}$
+\item $\frac{1}{4}\brak{\log_8{e}}\log_e{\brak{\frac{1-x}{1+x}}}$
+\item $\frac{1}{4}\log_e{\brak{\frac{1+x}{1-x}}}$
+\item $\frac{1}{4}\log_e{\brak{\frac{1-x}{1+x}}}$
+\end{multicols}
+\end{enumerate}
+
+\item If the equation, $x^2+bx+45=0 \brak{b\in\mathbb{R}}$ has conjugate complex roots and they satisfy $\abs{z+1}=2\sqrt{10}$, then:
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $b^2+b=12$
+\item $b^2-b=42$
+\item $b^2-b=30$
+\item $b^2+b=72$
+\end{multicols}
+\end{enumerate}
+
+\item For $f\brak{x}=\ln\brak{\frac{x^2+\alpha}{7x}}$ Rolle's theorem is applicable on \sbrak{3,4}, the value of ${f^\prime}^\prime\brak{c}$ is equal to
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\begin{multicols}{4}
+\item $\frac{1}{12}$
+\item $-\frac{1}{12}$
+\item $\frac{1}{6}$
+\item $-\frac{1}{6}$
+\end{multicols}
+\end{enumerate}
+
+\item Let $f\brak{x} = x\cos^{-1}\brak{\sin\brak{-\abs{x}}}$, $x \in \brak{\frac{-\pi}{2},\frac{\pi}{2}}$. Then
+
+\hfill{\brak{\text{Jan 2020}}}
+\begin{enumerate}
+\item $f^\prime\brak{0}=-\frac{\pi}{2}$
+\item $f^\prime\brak{x}$ is not defined at $x=0$
+\item $f^\prime\brak{x}$ is increasing in \brak{\frac{-\pi}{2},0} and $f^\prime\brak{x}$ is decreasing in \brak{0,\frac{\pi}{2}}
+\item $f^\prime\brak{x}$ is decreasing in \brak{\frac{-\pi}{2},0} and $f^\prime\brak{x}$ is increasing in \brak{0,\frac{\pi}{2}}
+\end{enumerate}
+
+\end{enumerate}
+\end{document}
+

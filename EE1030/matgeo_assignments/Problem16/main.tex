@@ -1,0 +1,120 @@
+\let\negmedspace\undefined
+\let\negthickspace\undefined
+\documentclass[journal]{IEEEtran}
+\usepackage[a5paper, margin=10mm, onecolumn]{geometry}
+\usepackage{lmodern} % Ensure lmodern is loaded for pdflatex
+\usepackage{tfrupee} % Include tfrupee package
+
+\setlength{\headheight}{1cm} % Set the height of the header box
+\setlength{\headsep}{0mm}     % Set the distance between the header box and the top of the text
+
+\usepackage{gvv-book}
+\usepackage{gvv}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{txfonts}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{gensymb}
+\usepackage{comment}
+\usepackage[breaklinks=true]{hyperref}
+\usepackage{tkz-euclide} 
+\usepackage{listings}
+\usepackage{gvv}                                        
+\def\inputGnumericTable{}                                 
+\usepackage[latin1]{inputenc}                                
+\usepackage{color}                                            
+\usepackage{array}                                            
+\usepackage{longtable}                                       
+\usepackage{calc}                                             
+\usepackage{multirow}                                         
+\usepackage{hhline}                                           
+\usepackage{ifthen}                                           
+\usepackage{lscape}
+\begin{document}
+
+\bibliographystyle{IEEEtran}
+\vspace{3cm}
+
+\title{9.9.2.28}
+\author{EE24BTECH11024 - Abhimanyu Koushik}
+% \maketitle
+% \newpage
+% \bigskip
+{\let\newpage\relax\maketitle}
+\textbf{Question:}\\
+Find the area of the region \cbrak{\brak{x,y}:x^2\leq y \leq x}, using integration.\\
+\textbf{Solution:}
+\begin{table}[h!]    
+  \centering
+  \input{tables/table.tex}
+  \caption{Variables Used}
+  \label{tab1-1.9-6}
+\end{table}\\
+The equation of a parabola in Matrix form is
+\begin{align}
+\vec{x}^\top\vec{V}\vec{x} + 2\vec{u}^\top\vec{x} + f = 0
+\end{align}
+The equation of a line in vector form is
+\begin{align}
+\vec{x}&=\vec{h}+\kappa\vec{m}
+\end{align}
+For the given parabola $y=x^2$, The values of $\vec{V}$,$\vec{u}$,$f$ are
+\begin{align}
+\vec{V}&=\myvec{1 & 0\\0 & 0}\\
+\vec{u}&=\myvec{0\\\frac{-1}{2}}\\
+f&=0
+\end{align}
+For the given line $x=y$, The values of $\vec{h}$, $\vec{m}$ are
+\begin{align}
+\vec{h}&=\myvec{0\\0}\\
+\vec{m}&=\myvec{1\\1}
+\end{align}
+Substituing the line equation in parabola equation gives the values of $\kappa$
+\begin{align}
+\brak{\vec{h}+\kappa\vec{m}}^\top\vec{V}\brak{\vec{h}+\kappa\vec{m}} + 2\vec{u}^\top\brak{\vec{h}+\kappa\vec{m}} + f &= 0\\
+\brak{\myvec{0\\0}+\kappa\myvec{1\\1}}^\top\myvec{1 & 0\\0 & 0}\brak{\myvec{0\\0}+\kappa\myvec{1\\1}} + 2\myvec{0\\\frac{-1}{2}}^\top\brak{\myvec{0\\0}+\kappa\myvec{1\\1}} + 0 &= 0\\
+\myvec{\kappa&\kappa}\myvec{1&0\\0&0}\myvec{\kappa\\\kappa}+2\myvec{0&\frac{-1}{2}}\myvec{\kappa\\\kappa} &= 0\\
+\myvec{\kappa&\kappa}\myvec{\kappa\\0}-\brak{\kappa} &= 0\\
+\kappa^2-\kappa &= 0\\
+\kappa_1&=0\\
+\kappa_2&=1
+\end{align}
+The intersection points are
+\begin{align}
+\vec{x_1} &= \vec{h}+\kappa_1\vec{m}\\
+\vec{x_1} &= \myvec{0\\0}\\
+\vec{x_2} &= \vec{h}+\kappa_2\vec{m}\\
+\vec{x_2} &= \myvec{1\\1}
+\end{align}
+The Area under the curve $y=x^2$ is given by
+\begin{align}
+A_1 &= \int_{0}^{1}\brak{x^2}dx\\
+A_1 &= \brak{\frac{1^3 - \brak{0^3}}{3}}\\
+A_1 &= \frac{1}{3}
+\end{align}
+The Area under the line $y=x$ is given by
+\begin{align}
+A_2 &= \int_{0}^{1}\brak{x}dx\\
+A_2 &= \brak{\frac{1^2 - \brak{0^2}}{2}}\\
+A_2 &= \frac{1}{2}
+\end{align}
+The area of region bounded by the line $x=y$ and the parabola $y=x^2$ is given by
+\begin{align}
+A &= A_2-A_1\\
+A &= \frac{1}{2}-\frac{1}{3}\\
+A &= \frac{1}{6}
+\end{align}
+The area of region bounded by the line $x=y$ and the parabola $y=x^2$ is $\frac{1}{6}$.
+\begin{figure}[h!]
+   \centering
+   \includegraphics[width = 1\linewidth]{figs/fig.png}
+   \caption{The parabola along with the line}
+   \label{stemplot}
+\end{figure}
+\end{document}
