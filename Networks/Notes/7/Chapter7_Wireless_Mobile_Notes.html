@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless &amp; Mobile Networks</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --fg:#1d1f24; --muted:#5d6370; --border:#e2dfd7;
+  --accent:#1f5fbf; --accent-soft:#e7effb;
+  --c1:#1f5fbf; --c2:#c2412d; --c3:#2f8a4c; --c4:#c7801a; --c5:#7a4bb3;
+  --note-bg:#fff7e3; --note-border:#e9c46a;
+  --board-bg:#eef6f0; --board-border:#7fb08f;
+  --code-bg:#f2f0ea;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --surface:#1d2026; --fg:#e7e8ea; --muted:#a2a8b3; --border:#33373f;
+    --accent:#7fb0ff; --accent-soft:#1f2a3b;
+    --c1:#7fb0ff; --c2:#ff8a73; --c3:#6fd08f; --c4:#f2b45a; --c5:#c39bff;
+    --note-bg:#2a2617; --note-border:#7d6a2d;
+    --board-bg:#17251c; --board-border:#3e6b4c;
+    --code-bg:#262a31;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#15171b; --surface:#1d2026; --fg:#e7e8ea; --muted:#a2a8b3; --border:#33373f;
+    --accent:#7fb0ff; --accent-soft:#1f2a3b;
+    --c1:#7fb0ff; --c2:#ff8a73; --c3:#6fd08f; --c4:#f2b45a; --c5:#c39bff;
+    --note-bg:#2a2617; --note-border:#7d6a2d;
+    --board-bg:#17251c; --board-border:#3e6b4c;
+    --code-bg:#262a31;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 24px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0 40px;font-size:13.5px}
+nav.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.toc a:hover{background:var(--accent-soft)}
+nav.toc .grp{margin:14px 0 4px 8px;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+main{padding:28px 0 80px;min-width:0}
+header.hero{border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:10px}
+header.hero h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+header.hero p{color:var(--muted);margin:4px 0}
+h2.part{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:56px 0 0}
+section{scroll-margin-top:16px}
+section h2{font-size:25px;line-height:1.3;margin:40px 0 6px}
+section h3{font-size:19px;margin:28px 0 6px}
+section h4{font-size:16px;margin:20px 0 4px}
+.slides{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+p,li{max-width:78ch}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+strong{font-weight:650}
+code,kbd{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+a{color:var(--accent)}
+.box{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:14px 18px;margin:16px 0}
+.note{border-left:4px solid var(--note-border);background:var(--note-bg);border-radius:6px;padding:10px 16px;margin:16px 0}
+.note b:first-child{display:block;margin-bottom:2px}
+.board{border:1px solid var(--board-border);background:var(--board-bg);border-radius:10px;padding:12px 18px;margin:16px 0}
+.board > b:first-child{display:block;margin-bottom:4px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:10px 16px;margin:16px 0}
+table{border-collapse:collapse;margin:14px 0;font-size:14.5px;width:100%;max-width:100%}
+.tscroll{overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+figure{margin:18px 0;padding:0}
+figure svg{width:100%;height:auto;max-width:640px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px;max-width:78ch}
+svg text{font-family:inherit;fill:var(--fg)}
+svg .muted{fill:var(--muted)}
+.frame{display:flex;flex-wrap:wrap;gap:0;margin:12px 0;font-size:12.5px;max-width:720px}
+.frame div{border:1px solid var(--border);background:var(--accent-soft);padding:6px 4px;text-align:center;flex:1 1 0;min-width:52px}
+.frame div small{display:block;color:var(--muted);font-size:11px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.photo{max-width:100%;border-radius:10px;border:1px solid var(--border)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;vertical-align:middle;margin-left:6px}
+.mobbar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));margin:8px 0 4px;max-width:720px}
+.mobrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px;font-size:13.5px}
+.mobrow div{border-top:2px solid var(--accent);padding-top:6px}
+.mobrow .hi{background:var(--accent-soft);border-radius:0 0 6px 6px;padding:6px}
+.themebtn{position:fixed;right:14px;bottom:14px;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 16px}
+  nav.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding:18px 0}
+  header.hero h1{font-size:27px}
+  .mobrow{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<button class="themebtn" onclick="(function(){var r=document.documentElement;var d=r.getAttribute('data-theme');var dark=d? d==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;r.setAttribute('data-theme',dark?'light':'dark');})()">◐ Theme</button>
+<div class="wrap">
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#scope">Scope of these notes</a></li>
+    <li class="grp">Introduction</li>
+    <li><a href="#context">Context: why wireless &amp; mobility</a></li>
+    <li><a href="#elements">Elements of a wireless network</a></li>
+    <li><a href="#linkchart">Selected wireless links</a></li>
+    <li><a href="#modes">Infrastructure vs ad hoc</a></li>
+    <li><a href="#taxonomy">Wireless network taxonomy</a></li>
+    <li><a href="#satellite">A satellite link</a></li>
+    <li class="grp">Wireless link characteristics</li>
+    <li><a href="#fading">Fading / path loss</a></li>
+    <li><a href="#multipath">Multipath &amp; coherence time</a></li>
+    <li><a href="#noise">Noise, SNR, BER</a></li>
+    <li><a href="#modulation">Digital modulation</a></li>
+    <li><a href="#ofdm">OFDM</a></li>
+    <li><a href="#ofdma">OFDM vs OFDMA</a></li>
+    <li><a href="#hidden">Hidden terminals</a></li>
+    <li class="grp">WiFi: 802.11</li>
+    <li><a href="#standards">802.11 standards</a></li>
+    <li><a href="#arch">Architecture (BSS, AP)</a></li>
+    <li><a href="#channels">Channels</a></li>
+    <li><a href="#assoc">Association &amp; scanning</a></li>
+    <li><a href="#mac">Multiple access: why CA, not CD</a></li>
+    <li><a href="#csmaca">CSMA/CA protocol</a></li>
+    <li><a href="#rtscts">RTS/CTS</a></li>
+    <li><a href="#frame">802.11 frame &amp; addressing</a></li>
+    <li><a href="#samesubnet">Mobility within a subnet</a></li>
+    <li><a href="#advanced">Rate adaptation &amp; power mgmt</a></li>
+    <li class="grp">Bluetooth</li>
+    <li><a href="#bluetooth">Bluetooth piconets</a></li>
+    <li><a href="#pandemic">Pandemic + Bluetooth</a></li>
+    <li class="grp">Cellular: 4G &amp; 5G (intro)</li>
+    <li><a href="#cellular">4G/5G cellular networks</a></li>
+    <li><a href="#lteglance">LTE at a glance</a></li>
+    <li><a href="#spectrum">Spectrum</a></li>
+    <li><a href="#5gmotiv">5G: motivation</a></li>
+    <li><a href="#5gradio">5G: radio</a></li>
+    <li><a href="#5garch">5G: SDN-like architecture</a></li>
+    <li><a href="#5gplanes">Edge/core, control &amp; user planes</a></li>
+    <li><a href="#beyond5g">Beyond 5G</a></li>
+    <li class="grp">Mobility</li>
+    <li><a href="#whatmob">What is mobility?</a></li>
+    <li><a href="#approaches">Mobility approaches</a></li>
+    <li><a href="#home">The idea of a “home”</a></li>
+    <li><a href="#registration">Registration</a></li>
+    <li><a href="#indirect">Indirect routing</a></li>
+    <li><a href="#direct">Direct routing</a></li>
+    <li><a href="#mobileip">Mobile IP</a></li>
+    <li><a href="#higher">Impact on higher layers</a></li>
+    <li><a href="#summary">Chapter summary</a></li>
+    <li class="grp">Blackboard photo</li>
+    <li><a href="#blackboard">Blackboard notes explained</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Chapter 7: Wireless and Mobile Networks</h1>
+  <p>Detailed study notes for the slides <em>Chapter_7_v8.2.pdf</em> (Kurose &amp; Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed.) and the blackboard photo <em>some_slide.jpg</em>.</p>
+</header>
+
+<section id="scope">
+  <h2>Scope of these notes</h2>
+  <div class="note"><b>What’s covered and what’s left out</b>
+  <ul>
+    <li><strong>Covered in full:</strong> introduction, wireless link characteristics (including modulation and OFDM/OFDMA), WiFi 802.11, Bluetooth, the introductory cellular slides, all the 5G slides, mobility principles, Mobile IP, impact on higher layers, and the blackboard photo.</li>
+    <li><strong>Skipped as requested:</strong> CDMA (slides 24–27, which the lecture also marked <em>SKIP</em>), and the technical LTE slides: the detailed architecture-element slides, OFDMA resource blocks and scheduling, the LTE data/control-plane protocol stacks, GTP tunnelling, association with a base station, sleep modes, and the 4G mobility and handover procedure (slides 91–95). There is a short <a href="#lteglance">“LTE at a glance”</a> glossary so the later 5G and mobility slides, which use these LTE names, still make sense.</li>
+    <li>Slide numbers are given under each heading, like this: <span class="slides" style="margin:0">Slides 7-14</span>. Where I add context that isn’t on a slide, I label it <span class="tag">extra</span>.</li>
+  </ul></div>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 1 · Introduction</h2>
+
+<section id="context">
+  <h2>Context: why wireless and mobility matter</h2>
+  <p class="slides">Slides 7-2, 7-3</p>
+  <ul>
+    <li>There are <strong>more wireless (mobile) phone subscribers than fixed (wired) phone subscribers</strong>. The ratio was <strong>10 to 1 in 2019</strong>.</li>
+    <li>There are <strong>more mobile-broadband-connected devices than fixed-broadband-connected devices</strong>. The ratio was <strong>5 to 1 in 2019</strong>.
+      <ul><li>4G/5G cellular networks now use the <strong>Internet protocol stack</strong>, including <strong>SDN</strong> (software-defined networking). A phone network is now essentially an IP network.</li></ul></li>
+    <li>The chapter deals with <strong>two important but different challenges</strong>:
+      <ol>
+        <li><strong>Wireless:</strong> communicating over a wireless <em>link</em>. This is a link-layer and physical-layer problem: fading, interference, noise, sharing the medium, and so on.</li>
+        <li><strong>Mobility:</strong> handling a mobile user who <em>changes their point of attachment</em> to the network. This is a network-layer problem: how packets find a user who keeps moving.</li>
+      </ol></li>
+  </ul>
+  <div class="key">A device can be wireless without being mobile, for example a desktop on WiFi. A device can also be mobile without its communication being disrupted, for example a laptop that is shut down, moved, and reconnected. These are separate problems, and the chapter is split along exactly this line.</div>
+  <h3>Chapter outline</h3>
+  <div class="grid2">
+    <div class="box"><b>Wireless</b><ul><li>Wireless links and network characteristics</li><li>WiFi: 802.11 wireless LANs</li><li>Cellular networks: 4G and 5G</li></ul></div>
+    <div class="box"><b>Mobility</b><ul><li>Mobility management: principles</li><li>Mobility management: practice (4G/5G networks, Mobile IP)</li><li>Mobility: impact on higher-layer protocols</li></ul></div>
+  </div>
+  <p>In the lecture version, a CDMA section and a Bluetooth section were also part of the “Wireless” outline. CDMA was marked <em>SKIP</em>.</p>
+</section>
+
+<section id="elements">
+  <h2>Elements of a wireless network</h2>
+  <p class="slides">Slides 7-4 to 7-7</p>
+  <p>The picture on these slides shows a cloud labelled <strong>wired network infrastructure</strong>, with several cells (blue circles) attached to it. Each cell has a tower or access point and some laptops and phones. Each slide highlights one element:</p>
+
+  <h3>1. Wireless hosts</h3>
+  <ul>
+    <li>Examples: laptop, smartphone, IoT device.</li>
+    <li>They <strong>run applications</strong>. They are the end systems, just like a wired host.</li>
+    <li>They may be <strong>stationary (non-mobile) or mobile</strong>.
+      <ul><li><strong>Wireless does not always mean mobility!</strong></li></ul></li>
+  </ul>
+
+  <h3>2. Base station</h3>
+  <ul>
+    <li>Typically <strong>connected to the wired network</strong>.</li>
+    <li>Acts as a <strong>relay</strong>: it is responsible for sending packets between the wired network and the wireless host(s) in its “area”.</li>
+    <li>Examples: <strong>cell towers</strong> (cellular) and <strong>802.11 access points</strong> (WiFi).</li>
+  </ul>
+
+  <h3>3. Wireless link</h3>
+  <ul>
+    <li>Typically used to <strong>connect mobile(s) to the base station</strong>. It is also used as a <strong>backbone link</strong>, for example point-to-point microwave between towers.</li>
+    <li>A <strong>multiple access protocol coordinates link access</strong>. The wireless medium is a broadcast medium, so everyone in range shares it, and someone has to decide who talks when.</li>
+    <li>Links come in <strong>various transmission rates and distances, and use different frequency bands</strong>. See the next chart.</li>
+  </ul>
+</section>
+
+<section id="linkchart">
+  <h2>Characteristics of selected wireless links</h2>
+  <p class="slides">Slide 7-8</p>
+  <p>The slide plots <em>data rate</em> (vertical axis) against <em>range</em> (horizontal axis). The general pattern is that <strong>short-range technologies reach higher rates, while long-range technologies trade rate for coverage</strong>.</p>
+  <div class="tscroll"><table>
+    <tr><th>Technology</th><th>Approx. rate (from chart)</th><th>Range class</th></tr>
+    <tr><td>Bluetooth</td><td>2 Mbps</td><td>Indoor, 10–30 m</td></tr>
+    <tr><td>802.11b</td><td>11 Mbps</td><td>Indoor, 10–30 m</td></tr>
+    <tr><td>802.11g</td><td>54 Mbps</td><td>Indoor, 10–30 m</td></tr>
+    <tr><td>802.11n</td><td>600 Mbps</td><td>Indoor</td></tr>
+    <tr><td>802.11ac</td><td>3.5 Gbps</td><td>Indoor</td></tr>
+    <tr><td>802.11ax</td><td>14 Gbps</td><td>Indoor</td></tr>
+    <tr><td>802.11 af, ah</td><td>tens to hundreds of Mbps</td><td>Outdoor / mid-range, up to ~1 km</td></tr>
+    <tr><td>4G LTE</td><td>up to ~100s of Mbps</td><td>Mid-range to long-range outdoor, 200 m–15 km</td></tr>
+    <tr><td>5G</td><td>~10 Gbps</td><td>Mid-range outdoor</td></tr>
+  </table></div>
+  <p>The range classes on the x-axis are: <strong>Indoor</strong> 10–30 m, <strong>Outdoor</strong> 50–200 m, <strong>Mid-range outdoor</strong> 200 m–4 km, <strong>Long-range outdoor</strong> 4 km–15 km.</p>
+</section>
+
+<section id="modes">
+  <h2>Infrastructure mode vs ad hoc mode</h2>
+  <p class="slides">Slides 7-9, 7-10</p>
+  <div class="grid2">
+    <div class="box"><b>Infrastructure mode</b>
+      <ul>
+        <li>A <strong>base station connects mobiles into the wired network</strong>.</li>
+        <li><strong>Handoff</strong> (also called handover): the mobile <em>changes which base station</em> provides its connection into the wired network. In the slide’s figure, a laptop moves from one tower’s cell into a neighbouring tower’s cell.</li>
+        <li>All the traditional network services (routing, address assignment, and so on) come from the infrastructure.</li>
+      </ul></div>
+    <div class="box"><b>Ad hoc mode</b>
+      <ul>
+        <li><strong>No base stations.</strong></li>
+        <li>Nodes can only transmit to <strong>other nodes within link coverage</strong>. The figure shows overlapping circles of coverage.</li>
+        <li>Nodes <strong>organize themselves into a network and route among themselves</strong>. Routing, addressing and so on must be done by the nodes.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="taxonomy">
+  <h2>Wireless network taxonomy</h2>
+  <p class="slides">Slide 7-11</p>
+  <p>Wireless networks can be classified along two axes: (1) whether there is <strong>infrastructure</strong> (base stations), and (2) whether packets cross a <strong>single wireless hop</strong> or <strong>multiple wireless hops</strong>.</p>
+  <div class="tscroll"><table>
+    <tr><th></th><th>Single hop</th><th>Multiple hops</th></tr>
+    <tr><th>Infrastructure (e.g., APs)</th>
+      <td>The host connects to a base station (WiFi, cellular), which connects to the larger Internet.</td>
+      <td>The host may have to <strong>relay through several wireless nodes</strong> to connect to the larger Internet: a <strong><em>mesh net</em></strong>.</td></tr>
+    <tr><th><em>No infrastructure</em></th>
+      <td>No base station and no connection to the larger Internet. Examples: <strong>Bluetooth, ad hoc nets</strong>.</td>
+      <td>No base station and no connection to the larger Internet. A node may have to relay to reach another given wireless node. Examples: <strong>MANET</strong> (Mobile Ad hoc NETwork) and <strong>VANET</strong> (Vehicular Ad hoc NETwork).</td></tr>
+  </table></div>
+</section>
+
+<section id="satellite">
+  <h2>A satellite link?</h2>
+  <p class="slides">Slide 7-12</p>
+  <ul>
+    <li>Satellite links commonly use the <strong>C band (4–8 GHz)</strong> and the <strong>Ku band (12–18 GHz)</strong>.</li>
+    <li>The slide shows photos of satellite dishes labelled <strong>“WIDE”</strong>, a laptop and spectrum-analyzer setup, and two spectrum-analyzer screenshots. One screenshot shows a narrow carrier with side peaks. The other shows two wide, flat-topped humps, which are the occupied bandwidths of transmitted carriers.</li>
+  </ul>
+  <div class="note"><b>Extra context <span class="tag">extra</span></b>
+  WIDE is a Japanese Internet research project that has run satellite Internet experiments. A spectrum analyzer is how you actually <em>see</em> a wireless link: power plotted against frequency. Communication satellites are typically geostationary at about 36,000 km altitude, so the one-way ground-to-ground delay is roughly 250 ms. The higher Ku band gives smaller dishes and more bandwidth, but it suffers more “rain fade” than C band, which is consistent with the path-loss discussion that follows.</div>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 2 · Wireless link characteristics</h2>
+
+<section id="fading">
+  <h2>Fading (attenuation): free-space path loss</h2>
+  <p class="slides">Slides 7-13, 7-14</p>
+  <p>A <strong>wireless radio signal attenuates (loses power) as it propagates</strong>. This is called free-space <strong>“path loss”</strong>. The slide states:</p>
+  $$\text{Free space path loss} \;\sim\; (f d)^2 \qquad f:\text{ frequency},\; d:\text{ distance}$$
+  <p><strong>Higher frequency or longer distance → larger free-space path loss.</strong></p>
+  <p>The slide figure shows energy leaving a point source and spreading over an expanding area. At distance \(r\), \(2r\) and \(3r\), the same energy covers areas in the ratio 1 : 4 : 9. That is the inverse-square law.</p>
+  <div class="box"><b>The exact formula <span class="tag">extra</span></b>
+  <p>Friis’ free-space path loss between isotropic antennas is</p>
+  $$\text{FSPL} = \left(\frac{4\pi d f}{c}\right)^2,\qquad \text{FSPL}_{\text{dB}} = 20\log_{10} d + 20\log_{10} f + 20\log_{10}\!\frac{4\pi}{c}.$$
+  <ul>
+    <li><strong>Doubling the distance</strong> costs \(20\log_{10}2 \approx 6\text{ dB}\), so the received power falls to ¼.</li>
+    <li><strong>Doubling the frequency</strong> also costs about 6 dB. This is why 5 GHz WiFi has a shorter range than 2.4 GHz, and why 5G millimetre-wave cells are tiny (see <a href="#5gradio">5G radio</a>).</li>
+  </ul>
+  <p>The \(f^2\) term really comes from the receiving antenna’s effective aperture shrinking as the wavelength gets shorter. The power density itself falls as \(1/d^2\) at every frequency.</p></div>
+</section>
+
+<section id="multipath">
+  <h2>Multipath propagation and coherence time</h2>
+  <p class="slides">Slides 7-15, 7-16</p>
+  <p><strong>Multipath propagation:</strong> the radio signal <strong>reflects off objects, the ground and the built environment</strong>, and so copies of it <strong>arrive at the destination at slightly different times</strong>.</p>
+  <p>In the slide’s figure, a tower transmits to a car. One copy travels the direct <strong>line-of-sight (LOS) path</strong>. Other copies take <strong>reflected paths</strong> off a tall building and off a factory. The reflected paths are longer, so those copies arrive later and weaker.</p>
+
+  <figure>
+  <svg viewBox="0 0 600 230" role="img" aria-label="Transmitted pulses and received LOS plus delayed multipath pulses">
+    <text x="10" y="40" font-size="12">transmitted</text><text x="10" y="54" font-size="12">pulses</text>
+    <line x1="90" y1="70" x2="580" y2="70" stroke="var(--muted)"/><text x="548" y="86" font-size="11" class="muted">time</text>
+    <rect x="130" y="30" width="14" height="40" rx="7" fill="var(--c1)"/>
+    <rect x="330" y="30" width="14" height="40" rx="7" fill="var(--c1)"/>
+    <path d="M130 70 L200 170 L260 170 L144 70Z" fill="var(--muted)" opacity=".12"/>
+    <path d="M330 70 L400 170 L460 170 L344 70Z" fill="var(--muted)" opacity=".12"/>
+    <text x="10" y="150" font-size="12">received</text><text x="10" y="164" font-size="12">pulses</text>
+    <line x1="90" y1="180" x2="580" y2="180" stroke="var(--muted)"/><text x="548" y="196" font-size="11" class="muted">time</text>
+    <rect x="200" y="145" width="12" height="35" rx="6" fill="var(--c3)"/>
+    <rect x="222" y="160" width="12" height="20" rx="6" fill="var(--c2)"/>
+    <rect x="244" y="155" width="12" height="25" rx="6" fill="var(--c5)"/>
+    <rect x="400" y="145" width="12" height="35" rx="6" fill="var(--c3)"/>
+    <rect x="422" y="160" width="12" height="20" rx="6" fill="var(--c2)"/>
+    <rect x="444" y="155" width="12" height="25" rx="6" fill="var(--c5)"/>
+    <text x="178" y="132" font-size="11">LOS</text><text x="226" y="132" font-size="11">multipath</text>
+    <line x1="200" y1="205" x2="400" y2="205" stroke="var(--fg)" marker-start="url(#a1)" marker-end="url(#a1)"/>
+    <text x="250" y="222" font-size="12">T<tspan font-size="9" dy="3">c</tspan><tspan dy="-3">: coherence time (as defined on the slide)</tspan></text>
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs>
+  </svg>
+  <figcaption>Each transmitted pulse arrives as a green LOS pulse followed by weaker, delayed reflections (red, purple). The next bit must not be sent until the previous bit’s smeared copies have died away.</figcaption>
+  </figure>
+
+  <h3>Coherence time (as defined on the slide)</h3>
+  <ul>
+    <li>It is the <strong>amount of time a bit is present in the channel to be received</strong>. One transmitted bit occupies the channel for longer than its own duration because the echoes keep arriving.</li>
+    <li>It <strong>influences the maximum possible transmission rate</strong>, because <strong>coherence times cannot overlap</strong>. If you send the next bit before the previous bit’s echoes have died out, the bits interfere with each other. This is <em>inter-symbol interference</em>.</li>
+    <li>It is <strong>inversely proportional to</strong>
+      <ul><li><strong>frequency</strong></li><li><strong>receiver velocity</strong></li></ul></li>
+  </ul>
+  <div class="note"><b>Terminology note for comm-systems readers <span class="tag">extra</span></b>
+  In communication theory these are two separate quantities:
+  <ul>
+    <li><strong>Delay spread</strong> \(T_d\) is the time over which the multipath copies of one pulse keep arriving. It is what limits the symbol rate (roughly \(T_{\text{sym}} \gg T_d\)), and it is what the picture above shows.</li>
+    <li><strong>Coherence time</strong> is the time over which the channel stays roughly constant. It is set by the Doppler spread: \(T_c \approx 1/f_D\) with \(f_D = v f / c\). That is why it is <em>inversely proportional to frequency and receiver velocity</em>, which is exactly the slide’s last bullet.</li>
+  </ul>
+  The slide combines both ideas under the single name “coherence time”. For the exam, use the slide’s definition, but it helps to know where the two halves come from. OFDM (below) is the standard fix for delay spread. It uses many slow subcarriers, so each symbol is much longer than \(T_d\).</div>
+</section>
+
+<section id="noise">
+  <h2>Noise, SNR and BER</h2>
+  <p class="slides">Slide 7-17</p>
+  <ul>
+    <li><strong>Interference from other sources</strong> on wireless network frequencies, such as <strong>motors and appliances</strong>. A microwave oven radiates at 2.4 GHz, the same band as WiFi and Bluetooth.</li>
+    <li><strong>SNR: signal-to-noise ratio</strong>
+      <ul><li><strong>Larger SNR</strong> makes it easier to extract the signal from the noise (a “good thing”).</li></ul></li>
+    <li><strong>SNR versus BER tradeoff</strong> (BER = bit error rate)
+      <ul>
+        <li><em>For a given physical layer:</em> <strong>increase power → increase SNR → decrease BER</strong>.</li>
+        <li><strong>SNR may change with mobility</strong>, so the physical layer is <strong>dynamically adapted</strong> by changing the modulation technique and the rate. See <a href="#advanced">rate adaptation</a>.</li>
+      </ul></li>
+  </ul>
+  $$\text{SNR}_{\text{dB}} = 10\log_{10}\frac{P_{\text{signal}}}{P_{\text{noise}}}$$
+
+  <figure>
+  <svg viewBox="0 0 560 330" role="img" aria-label="BER versus SNR curves for BPSK, QAM16, QAM256">
+    <g stroke="var(--border)">
+      <line x1="60" y1="20" x2="460" y2="20"/><line x1="60" y1="60" x2="460" y2="60"/><line x1="60" y1="100" x2="460" y2="100"/>
+      <line x1="60" y1="140" x2="460" y2="140"/><line x1="60" y1="180" x2="460" y2="180"/><line x1="60" y1="220" x2="460" y2="220"/>
+      <line x1="60" y1="260" x2="460" y2="260"/>
+      <line x1="160" y1="20" x2="160" y2="260"/><line x1="260" y1="20" x2="260" y2="260"/><line x1="360" y1="20" x2="360" y2="260"/><line x1="460" y1="20" x2="460" y2="260"/>
+    </g>
+    <line x1="60" y1="20" x2="60" y2="260" stroke="var(--fg)"/><line x1="60" y1="260" x2="460" y2="260" stroke="var(--fg)"/>
+    <g font-size="11" text-anchor="end">
+      <text x="54" y="24">10⁻¹</text><text x="54" y="64">10⁻²</text><text x="54" y="104">10⁻³</text><text x="54" y="144">10⁻⁴</text>
+      <text x="54" y="184">10⁻⁵</text><text x="54" y="224">10⁻⁶</text><text x="54" y="264">10⁻⁷</text>
+    </g>
+    <g font-size="11" text-anchor="middle"><text x="160" y="276">10</text><text x="260" y="276">20</text><text x="360" y="276">30</text><text x="460" y="276">40</text><text x="260" y="294">SNR (dB)</text></g>
+    <text x="14" y="140" font-size="11" transform="rotate(-90 14 140)" text-anchor="middle">BER</text>
+    <polyline points="60,60 80,84 100,116 120,164 140,220 150,260" fill="none" stroke="var(--c1)" stroke-width="2.5" stroke-linejoin="round"/>
+    <polyline points="160,20 190,60 210,100 225,140 235,180 243,220 250,260" fill="none" stroke="var(--c2)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linejoin="round"/>
+    <polyline points="280,20 310,60 335,100 350,140 360,180 366,220 370,260" fill="none" stroke="var(--c3)" stroke-width="2.5" stroke-dasharray="2 3" stroke-linejoin="round"/>
+    <line x1="60" y1="180" x2="460" y2="180" stroke="var(--c4)" stroke-dasharray="3 3"/>
+    <text x="456" y="174" font-size="10.5" text-anchor="end" fill="var(--c4)" style="fill:var(--c4)">example target BER</text>
+    <g font-size="12">
+      <line x1="320" y1="300" x2="345" y2="300" stroke="var(--c3)" stroke-width="2.5" stroke-dasharray="2 3"/><text x="350" y="304">QAM256 (8 Mbps)</text>
+      <line x1="320" y1="316" x2="345" y2="316" stroke="var(--c2)" stroke-width="2.5" stroke-dasharray="7 4"/><text x="350" y="320">QAM16 (4 Mbps)</text>
+      <line x1="80" y1="316" x2="105" y2="316" stroke="var(--c1)" stroke-width="2.5"/><text x="110" y="320">BPSK (1 Mbps)</text>
+    </g>
+  </svg>
+  <figcaption>Recreation of the slide’s plot (shapes approximate). For any modulation, BER falls steeply as SNR rises. Higher-order modulations carry more bits per symbol (8 Mbps vs 4 vs 1), but they need much higher SNR to reach the same BER: about 30 dB for QAM256 vs about 9 dB for BPSK at 10⁻⁷.</figcaption>
+  </figure>
+  <div class="key"><strong>How to read the plot:</strong> pick a horizontal line, which is the BER your application tolerates. Where each curve crosses it is the minimum SNR that modulation needs. At your current SNR, the best choice is the fastest modulation whose curve is already below your BER line. This is exactly the rate-adaptation rule on slide 7-42.</div>
+</section>
+
+<section id="modulation">
+  <h2>PSK? QAM? Digital modulation</h2>
+  <p class="slides">Slide 6-18 (in this deck, after 7-17)</p>
+  <p><strong>Digital modulation</strong> means mapping a sequence of 0s and 1s onto a signal that can propagate over the medium. In practice, you vary some property of a sinusoidal <strong>carrier</strong>. The slide (image from Meiji University) shows five schemes, each with its waveform and its constellation diagram in the I/Q plane:</p>
+  <div class="tscroll"><table>
+    <tr><th>Scheme</th><th>What is varied</th><th>Bits/symbol</th><th>Constellation</th></tr>
+    <tr><td><strong>(a) On-Off Keying (OOK)</strong></td><td>Carrier on = 1, carrier off = 0 (simplest ASK)</td><td>1</td><td>Two points: origin (0) and one point on the I axis (1)</td></tr>
+    <tr><td><strong>(b) Amplitude Shift Keying (4-ASK)</strong></td><td>Amplitude takes 4 levels: 00, 01, 11, 10</td><td>2</td><td>4 points along the I axis</td></tr>
+    <tr><td><strong>(c) Phase Shift Keying (PSK / BPSK)</strong></td><td>Phase is 0° or 180°, amplitude constant</td><td>1</td><td>2 points on a circle, opposite each other</td></tr>
+    <tr><td><strong>(d) QPSK</strong></td><td>Phase takes 4 values (90° apart): 00, 01, 11, 10</td><td>2</td><td>4 points on a circle</td></tr>
+    <tr><td><strong>(e) 16-QAM</strong> (Quadrature Amplitude Modulation)</td><td>Both amplitude <em>and</em> phase, i.e. independent I and Q amplitudes</td><td>4</td><td>4×4 grid of 16 points (e.g. 0000, 1111, 1100, …)</td></tr>
+  </table></div>
+
+  <figure>
+  <svg viewBox="0 0 600 190" role="img" aria-label="Constellations for BPSK, QPSK and 16-QAM">
+    <g transform="translate(100,95)">
+      <line x1="-75" y1="0" x2="75" y2="0" stroke="var(--muted)"/><line x1="0" y1="-75" x2="0" y2="75" stroke="var(--muted)"/>
+      <circle r="50" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/>
+      <circle cx="-50" cy="0" r="6" fill="var(--c1)"/><circle cx="50" cy="0" r="6" fill="var(--c1)"/>
+      <text x="-56" y="-12" font-size="11">0</text><text x="46" y="-12" font-size="11">1</text>
+      <text x="0" y="92" font-size="13" text-anchor="middle">BPSK: 1 bit</text>
+    </g>
+    <g transform="translate(300,95)">
+      <line x1="-75" y1="0" x2="75" y2="0" stroke="var(--muted)"/><line x1="0" y1="-75" x2="0" y2="75" stroke="var(--muted)"/>
+      <circle r="50" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/>
+      <circle cx="35" cy="-35" r="6" fill="var(--c2)"/><circle cx="-35" cy="-35" r="6" fill="var(--c2)"/>
+      <circle cx="-35" cy="35" r="6" fill="var(--c2)"/><circle cx="35" cy="35" r="6" fill="var(--c2)"/>
+      <text x="42" y="-42" font-size="11">00</text><text x="-62" y="-42" font-size="11">01</text><text x="-62" y="52" font-size="11">11</text><text x="42" y="52" font-size="11">10</text>
+      <text x="0" y="92" font-size="13" text-anchor="middle">QPSK: 2 bits</text>
+    </g>
+    <g transform="translate(500,95)">
+      <line x1="-75" y1="0" x2="75" y2="0" stroke="var(--muted)"/><line x1="0" y1="-75" x2="0" y2="75" stroke="var(--muted)"/>
+      <g fill="var(--c3)">
+        <circle cx="-54" cy="-54" r="5"/><circle cx="-18" cy="-54" r="5"/><circle cx="18" cy="-54" r="5"/><circle cx="54" cy="-54" r="5"/>
+        <circle cx="-54" cy="-18" r="5"/><circle cx="-18" cy="-18" r="5"/><circle cx="18" cy="-18" r="5"/><circle cx="54" cy="-18" r="5"/>
+        <circle cx="-54" cy="18" r="5"/><circle cx="-18" cy="18" r="5"/><circle cx="18" cy="18" r="5"/><circle cx="54" cy="18" r="5"/>
+        <circle cx="-54" cy="54" r="5"/><circle cx="-18" cy="54" r="5"/><circle cx="18" cy="54" r="5"/><circle cx="54" cy="54" r="5"/>
+      </g>
+      <text x="0" y="92" font-size="13" text-anchor="middle">16-QAM: 4 bits</text>
+    </g>
+  </svg>
+  <figcaption>More points means more bits per symbol, but at the same transmit power the points sit closer together, so less noise is needed to push a received symbol into the wrong decision region. That is the reason behind the BER-vs-SNR ordering on the previous slide. The 1 : 4 : 8 Mbps ratio there matches BPSK (1 bit), 16-QAM (4 bits) and 256-QAM (8 bits) per symbol at the same symbol rate.</figcaption>
+  </figure>
+</section>
+
+<section id="ofdm">
+  <h2>OFDM: Orthogonal Frequency-Division Multiplexing</h2>
+  <p class="slides">OFDM slides 1/3, 2/3, 3/3 (source: Stallings, <em>Data and Computer Communications</em>, Ch. 14, pp. 642–644)</p>
+  <h3>(1/3) The core idea</h3>
+  <ul>
+    <li>OFDM is presented as the <strong>multiple access method for Wi-Fi</strong>. Strictly, OFDM is the modulation/multiplexing technique that 802.11a/g/n/ac use.</li>
+    <li><strong>At each peak of a subcarrier, the power of the other subcarriers is zero.</strong> This is what “orthogonal” means here.</li>
+  </ul>
+  <p>The slide shows three sinusoids in the time domain on one period. The circles mark points where one subcarrier peaks while the others cross zero.</p>
+
+  <h3>(2/3) Time domain and frequency domain</h3>
+  <p><strong>(a) Three subcarriers in the time domain.</strong> The subcarriers have frequencies \(f_b, 2f_b, 3f_b\) (periods \(1/f_b, 1/(2f_b), 1/(3f_b)\)). Over one symbol period \(T = 1/f_b\), each completes a <em>whole number</em> of cycles. That makes them orthogonal:</p>
+  $$\int_0^{T} \sin(2\pi m f_b t)\,\sin(2\pi n f_b t)\,dt = 0 \quad (m\ne n).$$
+  <figure>
+  <svg viewBox="0 0 560 180" role="img" aria-label="Three orthogonal subcarriers over one symbol period">
+    <line x1="30" y1="90" x2="535" y2="90" stroke="var(--muted)"/>
+    <path d="M30.0,90.0 L34.2,86.9 L38.3,83.7 L42.5,80.6 L46.7,77.5 L50.8,74.5 L55.0,71.5 L59.2,68.5 L63.3,65.6 L67.5,62.8 L71.7,60.0 L75.8,57.3 L80.0,54.7 L84.2,52.2 L88.3,49.9 L92.5,47.6 L96.7,45.4 L100.8,43.4 L105.0,41.5 L109.2,39.7 L113.3,38.0 L117.5,36.5 L121.7,35.2 L125.8,34.0 L130.0,32.9 L134.2,32.0 L138.3,31.3 L142.5,30.7 L146.7,30.3 L150.8,30.1 L155.0,30.0 L159.2,30.1 L163.3,30.3 L167.5,30.7 L171.7,31.3 L175.8,32.0 L180.0,32.9 L184.2,34.0 L188.3,35.2 L192.5,36.5 L196.7,38.0 L200.8,39.7 L205.0,41.5 L209.2,43.4 L213.3,45.4 L217.5,47.6 L221.7,49.9 L225.8,52.2 L230.0,54.7 L234.2,57.3 L238.3,60.0 L242.5,62.8 L246.7,65.6 L250.8,68.5 L255.0,71.5 L259.2,74.5 L263.3,77.5 L267.5,80.6 L271.7,83.7 L275.8,86.9 L280.0,90.0 L284.2,93.1 L288.3,96.3 L292.5,99.4 L296.7,102.5 L300.8,105.5 L305.0,108.5 L309.2,111.5 L313.3,114.4 L317.5,117.2 L321.7,120.0 L325.8,122.7 L330.0,125.3 L334.2,127.8 L338.3,130.1 L342.5,132.4 L346.7,134.6 L350.8,136.6 L355.0,138.5 L359.2,140.3 L363.3,142.0 L367.5,143.5 L371.7,144.8 L375.8,146.0 L380.0,147.1 L384.2,148.0 L388.3,148.7 L392.5,149.3 L396.7,149.7 L400.8,149.9 L405.0,150.0 L409.2,149.9 L413.3,149.7 L417.5,149.3 L421.7,148.7 L425.8,148.0 L430.0,147.1 L434.2,146.0 L438.3,144.8 L442.5,143.5 L446.7,142.0 L450.8,140.3 L455.0,138.5 L459.2,136.6 L463.3,134.6 L467.5,132.4 L471.7,130.1 L475.8,127.8 L480.0,125.3 L484.2,122.7 L488.3,120.0 L492.5,117.2 L496.7,114.4 L500.8,111.5 L505.0,108.5 L509.2,105.5 L513.3,102.5 L517.5,99.4 L521.7,96.3 L525.8,93.1 L530.0,90.0" fill="none" stroke="var(--c1)" stroke-width="2"/>
+    <path d="M30.0,90.0 L34.2,83.7 L38.3,77.5 L42.5,71.5 L46.7,65.6 L50.8,60.0 L55.0,54.7 L59.2,49.9 L63.3,45.4 L67.5,41.5 L71.7,38.0 L75.8,35.2 L80.0,32.9 L84.2,31.3 L88.3,30.3 L92.5,30.0 L96.7,30.3 L100.8,31.3 L105.0,32.9 L109.2,35.2 L113.3,38.0 L117.5,41.5 L121.7,45.4 L125.8,49.9 L130.0,54.7 L134.2,60.0 L138.3,65.6 L142.5,71.5 L146.7,77.5 L150.8,83.7 L155.0,90.0 L159.2,96.3 L163.3,102.5 L167.5,108.5 L171.7,114.4 L175.8,120.0 L180.0,125.3 L184.2,130.1 L188.3,134.6 L192.5,138.5 L196.7,142.0 L200.8,144.8 L205.0,147.1 L209.2,148.7 L213.3,149.7 L217.5,150.0 L221.7,149.7 L225.8,148.7 L230.0,147.1 L234.2,144.8 L238.3,142.0 L242.5,138.5 L246.7,134.6 L250.8,130.1 L255.0,125.3 L259.2,120.0 L263.3,114.4 L267.5,108.5 L271.7,102.5 L275.8,96.3 L280.0,90.0 L284.2,83.7 L288.3,77.5 L292.5,71.5 L296.7,65.6 L300.8,60.0 L305.0,54.7 L309.2,49.9 L313.3,45.4 L317.5,41.5 L321.7,38.0 L325.8,35.2 L330.0,32.9 L334.2,31.3 L338.3,30.3 L342.5,30.0 L346.7,30.3 L350.8,31.3 L355.0,32.9 L359.2,35.2 L363.3,38.0 L367.5,41.5 L371.7,45.4 L375.8,49.9 L380.0,54.7 L384.2,60.0 L388.3,65.6 L392.5,71.5 L396.7,77.5 L400.8,83.7 L405.0,90.0 L409.2,96.3 L413.3,102.5 L417.5,108.5 L421.7,114.4 L425.8,120.0 L430.0,125.3 L434.2,130.1 L438.3,134.6 L442.5,138.5 L446.7,142.0 L450.8,144.8 L455.0,147.1 L459.2,148.7 L463.3,149.7 L467.5,150.0 L471.7,149.7 L475.8,148.7 L480.0,147.1 L484.2,144.8 L488.3,142.0 L492.5,138.5 L496.7,134.6 L500.8,130.1 L505.0,125.3 L509.2,120.0 L513.3,114.4 L517.5,108.5 L521.7,102.5 L525.8,96.3 L530.0,90.0" fill="none" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M30.0,90.0 L34.2,80.6 L38.3,71.5 L42.5,62.8 L46.7,54.7 L50.8,47.6 L55.0,41.5 L59.2,36.5 L63.3,32.9 L67.5,30.7 L71.7,30.0 L75.8,30.7 L80.0,32.9 L84.2,36.5 L88.3,41.5 L92.5,47.6 L96.7,54.7 L100.8,62.8 L105.0,71.5 L109.2,80.6 L113.3,90.0 L117.5,99.4 L121.7,108.5 L125.8,117.2 L130.0,125.3 L134.2,132.4 L138.3,138.5 L142.5,143.5 L146.7,147.1 L150.8,149.3 L155.0,150.0 L159.2,149.3 L163.3,147.1 L167.5,143.5 L171.7,138.5 L175.8,132.4 L180.0,125.3 L184.2,117.2 L188.3,108.5 L192.5,99.4 L196.7,90.0 L200.8,80.6 L205.0,71.5 L209.2,62.8 L213.3,54.7 L217.5,47.6 L221.7,41.5 L225.8,36.5 L230.0,32.9 L234.2,30.7 L238.3,30.0 L242.5,30.7 L246.7,32.9 L250.8,36.5 L255.0,41.5 L259.2,47.6 L263.3,54.7 L267.5,62.8 L271.7,71.5 L275.8,80.6 L280.0,90.0 L284.2,99.4 L288.3,108.5 L292.5,117.2 L296.7,125.3 L300.8,132.4 L305.0,138.5 L309.2,143.5 L313.3,147.1 L317.5,149.3 L321.7,150.0 L325.8,149.3 L330.0,147.1 L334.2,143.5 L338.3,138.5 L342.5,132.4 L346.7,125.3 L350.8,117.2 L355.0,108.5 L359.2,99.4 L363.3,90.0 L367.5,80.6 L371.7,71.5 L375.8,62.8 L380.0,54.7 L384.2,47.6 L388.3,41.5 L392.5,36.5 L396.7,32.9 L400.8,30.7 L405.0,30.0 L409.2,30.7 L413.3,32.9 L417.5,36.5 L421.7,41.5 L425.8,47.6 L430.0,54.7 L434.2,62.8 L438.3,71.5 L442.5,80.6 L446.7,90.0 L450.8,99.4 L455.0,108.5 L459.2,117.2 L463.3,125.3 L467.5,132.4 L471.7,138.5 L475.8,143.5 L480.0,147.1 L484.2,149.3 L488.3,150.0 L492.5,149.3 L496.7,147.1 L500.8,143.5 L505.0,138.5 L509.2,132.4 L513.3,125.3 L517.5,117.2 L521.7,108.5 L525.8,99.4 L530.0,90.0" fill="none" stroke="var(--c3)" stroke-width="2"/>
+    <line x1="30" y1="165" x2="530" y2="165" stroke="var(--fg)" marker-start="url(#a1)" marker-end="url(#a1)"/>
+    <text x="280" y="160" font-size="12" text-anchor="middle">period T = 1/f<tspan font-size="9" dy="3">b</tspan></text>
+    <text x="540" y="40" font-size="11" fill="var(--c1)" style="fill:var(--c1)">f<tspan font-size="9" dy="3">b</tspan></text>
+    <text x="540" y="60" font-size="11" fill="var(--c2)" style="fill:var(--c2)">2f<tspan font-size="9" dy="3">b</tspan></text>
+    <text x="540" y="80" font-size="11" fill="var(--c3)" style="fill:var(--c3)">3f<tspan font-size="9" dy="3">b</tspan></text>
+  </svg>
+  <figcaption>Each subcarrier fits an integer number of cycles in T. Multiply any two and integrate over T, and the result is 0, so the receiver can separate them perfectly even though their spectra overlap.</figcaption>
+  </figure>
+  <p><strong>(b) Frequency domain \(S(f)\).</strong> A sinusoid switched on for a duration \(T\) has a <em>sinc</em>-shaped spectrum with nulls every \(1/T = f_b\). Spacing the subcarriers exactly \(f_b\) apart puts each subcarrier’s peak on everyone else’s nulls:</p>
+  <figure>
+  <svg viewBox="0 0 560 225" role="img" aria-label="Overlapping sinc spectra of OFDM subcarriers">
+    <line x1="30" y1="160" x2="545" y2="160" stroke="var(--muted)"/>
+    <text x="548" y="176" font-size="12" text-anchor="end">f</text>
+    <path d="M30.0,160.0 L33.2,163.1 L36.4,166.2 L39.6,169.4 L42.8,172.5 L45.9,175.4 L49.1,178.2 L52.3,180.6 L55.5,182.7 L58.7,184.3 L61.9,185.5 L65.1,186.0 L68.2,185.9 L71.4,185.2 L74.6,183.8 L77.8,181.6 L81.0,178.7 L84.2,175.1 L87.4,170.7 L90.6,165.7 L93.8,160.0 L96.9,153.7 L100.1,146.9 L103.3,139.6 L106.5,131.9 L109.7,124.0 L112.9,115.9 L116.1,107.6 L119.2,99.5 L122.4,91.4 L125.6,83.6 L128.8,76.2 L132.0,69.2 L135.2,62.8 L138.4,57.0 L141.6,52.0 L144.8,47.7 L147.9,44.4 L151.1,42.0 L154.3,40.5 L157.5,40.0 L160.7,40.5 L163.9,42.0 L167.1,44.4 L170.2,47.7 L173.4,52.0 L176.6,57.0 L179.8,62.8 L183.0,69.2 L186.2,76.2 L189.4,83.6 L192.6,91.4 L195.8,99.5 L198.9,107.6 L202.1,115.9 L205.3,124.0 L208.5,131.9 L211.7,139.6 L214.9,146.9 L218.1,153.7 L221.2,160.0 L224.4,165.7 L227.6,170.7 L230.8,175.1 L234.0,178.7 L237.2,181.6 L240.4,183.8 L243.6,185.2 L246.8,185.9 L249.9,186.0 L253.1,185.5 L256.3,184.3 L259.5,182.7 L262.7,180.6 L265.9,178.2 L269.1,175.4 L272.2,172.5 L275.4,169.4 L278.6,166.2 L281.8,163.1 L285.0,160.0 L288.2,157.1 L291.4,154.4 L294.6,151.9 L297.8,149.8 L300.9,148.0 L304.1,146.6 L307.3,145.5 L310.5,144.9 L313.7,144.6 L316.9,144.7 L320.1,145.2 L323.2,146.0 L326.4,147.2 L329.6,148.6 L332.8,150.2 L336.0,152.0 L339.2,153.9 L342.4,155.9 L345.6,158.0 L348.8,160.0 L351.9,162.0 L355.1,163.8 L358.3,165.5 L361.5,167.0 L364.7,168.3 L367.9,169.4 L371.1,170.2 L374.2,170.7 L377.4,170.9 L380.6,170.9 L383.8,170.6 L387.0,170.1 L390.2,169.3 L393.4,168.4 L396.6,167.2 L399.8,165.9 L402.9,164.5 L406.1,163.0 L409.3,161.5 L412.5,160.0 L415.7,158.5 L418.9,157.1 L422.1,155.8 L425.2,154.7 L428.4,153.6 L431.6,152.8 L434.8,152.2 L438.0,151.7 L441.2,151.5 L444.4,151.5 L447.6,151.7 L450.8,152.1 L453.9,152.7 L457.1,153.4 L460.3,154.3 L463.5,155.3 L466.7,156.4 L469.9,157.6 L473.1,158.8 L476.2,160.0 L479.4,161.2 L482.6,162.3 L485.8,163.4 L489.0,164.3 L492.2,165.1 L495.4,165.8 L498.6,166.4 L501.8,166.7 L504.9,166.9 L508.1,166.9 L511.3,166.8 L514.5,166.5 L517.7,166.0 L520.9,165.4 L524.1,164.7 L527.2,163.9 L530.4,163.0 L533.6,162.0 L536.8,161.0 L540.0,160.0" fill="none" stroke="var(--c1)" stroke-width="1.8"/>
+    <path d="M30.0,160.0 L33.2,158.0 L36.4,155.9 L39.6,153.9 L42.8,152.0 L45.9,150.2 L49.1,148.6 L52.3,147.2 L55.5,146.0 L58.7,145.2 L61.9,144.7 L65.1,144.6 L68.2,144.9 L71.4,145.5 L74.6,146.6 L77.8,148.0 L81.0,149.8 L84.2,151.9 L87.4,154.4 L90.6,157.1 L93.8,160.0 L96.9,163.1 L100.1,166.2 L103.3,169.4 L106.5,172.5 L109.7,175.4 L112.9,178.2 L116.1,180.6 L119.2,182.7 L122.4,184.3 L125.6,185.5 L128.8,186.0 L132.0,185.9 L135.2,185.2 L138.4,183.8 L141.6,181.6 L144.8,178.7 L147.9,175.1 L151.1,170.7 L154.3,165.7 L157.5,160.0 L160.7,153.7 L163.9,146.9 L167.1,139.6 L170.2,131.9 L173.4,124.0 L176.6,115.9 L179.8,107.6 L183.0,99.5 L186.2,91.4 L189.4,83.6 L192.6,76.2 L195.8,69.2 L198.9,62.8 L202.1,57.0 L205.3,52.0 L208.5,47.7 L211.7,44.4 L214.9,42.0 L218.1,40.5 L221.2,40.0 L224.4,40.5 L227.6,42.0 L230.8,44.4 L234.0,47.7 L237.2,52.0 L240.4,57.0 L243.6,62.8 L246.8,69.2 L249.9,76.2 L253.1,83.6 L256.3,91.4 L259.5,99.5 L262.7,107.6 L265.9,115.9 L269.1,124.0 L272.2,131.9 L275.4,139.6 L278.6,146.9 L281.8,153.7 L285.0,160.0 L288.2,165.7 L291.4,170.7 L294.6,175.1 L297.8,178.7 L300.9,181.6 L304.1,183.8 L307.3,185.2 L310.5,185.9 L313.7,186.0 L316.9,185.5 L320.1,184.3 L323.2,182.7 L326.4,180.6 L329.6,178.2 L332.8,175.4 L336.0,172.5 L339.2,169.4 L342.4,166.2 L345.6,163.1 L348.8,160.0 L351.9,157.1 L355.1,154.4 L358.3,151.9 L361.5,149.8 L364.7,148.0 L367.9,146.6 L371.1,145.5 L374.2,144.9 L377.4,144.6 L380.6,144.7 L383.8,145.2 L387.0,146.0 L390.2,147.2 L393.4,148.6 L396.6,150.2 L399.8,152.0 L402.9,153.9 L406.1,155.9 L409.3,158.0 L412.5,160.0 L415.7,162.0 L418.9,163.8 L422.1,165.5 L425.2,167.0 L428.4,168.3 L431.6,169.4 L434.8,170.2 L438.0,170.7 L441.2,170.9 L444.4,170.9 L447.6,170.6 L450.8,170.1 L453.9,169.3 L457.1,168.4 L460.3,167.2 L463.5,165.9 L466.7,164.5 L469.9,163.0 L473.1,161.5 L476.2,160.0 L479.4,158.5 L482.6,157.1 L485.8,155.8 L489.0,154.7 L492.2,153.6 L495.4,152.8 L498.6,152.2 L501.8,151.7 L504.9,151.5 L508.1,151.5 L511.3,151.7 L514.5,152.1 L517.7,152.7 L520.9,153.4 L524.1,154.3 L527.2,155.3 L530.4,156.4 L533.6,157.6 L536.8,158.8 L540.0,160.0" fill="none" stroke="var(--c2)" stroke-width="1.8"/>
+    <path d="M30.0,160.0 L33.2,161.5 L36.4,163.0 L39.6,164.5 L42.8,165.9 L45.9,167.2 L49.1,168.4 L52.3,169.3 L55.5,170.1 L58.7,170.6 L61.9,170.9 L65.1,170.9 L68.2,170.7 L71.4,170.2 L74.6,169.4 L77.8,168.3 L81.0,167.0 L84.2,165.5 L87.4,163.8 L90.6,162.0 L93.8,160.0 L96.9,158.0 L100.1,155.9 L103.3,153.9 L106.5,152.0 L109.7,150.2 L112.9,148.6 L116.1,147.2 L119.2,146.0 L122.4,145.2 L125.6,144.7 L128.8,144.6 L132.0,144.9 L135.2,145.5 L138.4,146.6 L141.6,148.0 L144.8,149.8 L147.9,151.9 L151.1,154.4 L154.3,157.1 L157.5,160.0 L160.7,163.1 L163.9,166.2 L167.1,169.4 L170.2,172.5 L173.4,175.4 L176.6,178.2 L179.8,180.6 L183.0,182.7 L186.2,184.3 L189.4,185.5 L192.6,186.0 L195.8,185.9 L198.9,185.2 L202.1,183.8 L205.3,181.6 L208.5,178.7 L211.7,175.1 L214.9,170.7 L218.1,165.7 L221.2,160.0 L224.4,153.7 L227.6,146.9 L230.8,139.6 L234.0,131.9 L237.2,124.0 L240.4,115.9 L243.6,107.6 L246.8,99.5 L249.9,91.4 L253.1,83.6 L256.3,76.2 L259.5,69.2 L262.7,62.8 L265.9,57.0 L269.1,52.0 L272.2,47.7 L275.4,44.4 L278.6,42.0 L281.8,40.5 L285.0,40.0 L288.2,40.5 L291.4,42.0 L294.6,44.4 L297.8,47.7 L300.9,52.0 L304.1,57.0 L307.3,62.8 L310.5,69.2 L313.7,76.2 L316.9,83.6 L320.1,91.4 L323.2,99.5 L326.4,107.6 L329.6,115.9 L332.8,124.0 L336.0,131.9 L339.2,139.6 L342.4,146.9 L345.6,153.7 L348.8,160.0 L351.9,165.7 L355.1,170.7 L358.3,175.1 L361.5,178.7 L364.7,181.6 L367.9,183.8 L371.1,185.2 L374.2,185.9 L377.4,186.0 L380.6,185.5 L383.8,184.3 L387.0,182.7 L390.2,180.6 L393.4,178.2 L396.6,175.4 L399.8,172.5 L402.9,169.4 L406.1,166.2 L409.3,163.1 L412.5,160.0 L415.7,157.1 L418.9,154.4 L422.1,151.9 L425.2,149.8 L428.4,148.0 L431.6,146.6 L434.8,145.5 L438.0,144.9 L441.2,144.6 L444.4,144.7 L447.6,145.2 L450.8,146.0 L453.9,147.2 L457.1,148.6 L460.3,150.2 L463.5,152.0 L466.7,153.9 L469.9,155.9 L473.1,158.0 L476.2,160.0 L479.4,162.0 L482.6,163.8 L485.8,165.5 L489.0,167.0 L492.2,168.3 L495.4,169.4 L498.6,170.2 L501.8,170.7 L504.9,170.9 L508.1,170.9 L511.3,170.6 L514.5,170.1 L517.7,169.3 L520.9,168.4 L524.1,167.2 L527.2,165.9 L530.4,164.5 L533.6,163.0 L536.8,161.5 L540.0,160.0" fill="none" stroke="var(--c3)" stroke-width="1.8"/>
+    <path d="M30.0,160.0 L33.2,158.8 L36.4,157.6 L39.6,156.4 L42.8,155.3 L45.9,154.3 L49.1,153.4 L52.3,152.7 L55.5,152.1 L58.7,151.7 L61.9,151.5 L65.1,151.5 L68.2,151.7 L71.4,152.2 L74.6,152.8 L77.8,153.6 L81.0,154.7 L84.2,155.8 L87.4,157.1 L90.6,158.5 L93.8,160.0 L96.9,161.5 L100.1,163.0 L103.3,164.5 L106.5,165.9 L109.7,167.2 L112.9,168.4 L116.1,169.3 L119.2,170.1 L122.4,170.6 L125.6,170.9 L128.8,170.9 L132.0,170.7 L135.2,170.2 L138.4,169.4 L141.6,168.3 L144.8,167.0 L147.9,165.5 L151.1,163.8 L154.3,162.0 L157.5,160.0 L160.7,158.0 L163.9,155.9 L167.1,153.9 L170.2,152.0 L173.4,150.2 L176.6,148.6 L179.8,147.2 L183.0,146.0 L186.2,145.2 L189.4,144.7 L192.6,144.6 L195.8,144.9 L198.9,145.5 L202.1,146.6 L205.3,148.0 L208.5,149.8 L211.7,151.9 L214.9,154.4 L218.1,157.1 L221.2,160.0 L224.4,163.1 L227.6,166.2 L230.8,169.4 L234.0,172.5 L237.2,175.4 L240.4,178.2 L243.6,180.6 L246.8,182.7 L249.9,184.3 L253.1,185.5 L256.3,186.0 L259.5,185.9 L262.7,185.2 L265.9,183.8 L269.1,181.6 L272.2,178.7 L275.4,175.1 L278.6,170.7 L281.8,165.7 L285.0,160.0 L288.2,153.7 L291.4,146.9 L294.6,139.6 L297.8,131.9 L300.9,124.0 L304.1,115.9 L307.3,107.6 L310.5,99.5 L313.7,91.4 L316.9,83.6 L320.1,76.2 L323.2,69.2 L326.4,62.8 L329.6,57.0 L332.8,52.0 L336.0,47.7 L339.2,44.4 L342.4,42.0 L345.6,40.5 L348.8,40.0 L351.9,40.5 L355.1,42.0 L358.3,44.4 L361.5,47.7 L364.7,52.0 L367.9,57.0 L371.1,62.8 L374.2,69.2 L377.4,76.2 L380.6,83.6 L383.8,91.4 L387.0,99.5 L390.2,107.6 L393.4,115.9 L396.6,124.0 L399.8,131.9 L402.9,139.6 L406.1,146.9 L409.3,153.7 L412.5,160.0 L415.7,165.7 L418.9,170.7 L422.1,175.1 L425.2,178.7 L428.4,181.6 L431.6,183.8 L434.8,185.2 L438.0,185.9 L441.2,186.0 L444.4,185.5 L447.6,184.3 L450.8,182.7 L453.9,180.6 L457.1,178.2 L460.3,175.4 L463.5,172.5 L466.7,169.4 L469.9,166.2 L473.1,163.1 L476.2,160.0 L479.4,157.1 L482.6,154.4 L485.8,151.9 L489.0,149.8 L492.2,148.0 L495.4,146.6 L498.6,145.5 L501.8,144.9 L504.9,144.6 L508.1,144.7 L511.3,145.2 L514.5,146.0 L517.7,147.2 L520.9,148.6 L524.1,150.2 L527.2,152.0 L530.4,153.9 L533.6,155.9 L536.8,158.0 L540.0,160.0" fill="none" stroke="var(--c4)" stroke-width="1.8"/>
+    <path d="M30.0,160.0 L33.2,161.0 L36.4,162.0 L39.6,163.0 L42.8,163.9 L45.9,164.7 L49.1,165.4 L52.3,166.0 L55.5,166.5 L58.7,166.8 L61.9,166.9 L65.1,166.9 L68.2,166.7 L71.4,166.4 L74.6,165.8 L77.8,165.1 L81.0,164.3 L84.2,163.4 L87.4,162.3 L90.6,161.2 L93.8,160.0 L96.9,158.8 L100.1,157.6 L103.3,156.4 L106.5,155.3 L109.7,154.3 L112.9,153.4 L116.1,152.7 L119.2,152.1 L122.4,151.7 L125.6,151.5 L128.8,151.5 L132.0,151.7 L135.2,152.2 L138.4,152.8 L141.6,153.6 L144.8,154.7 L147.9,155.8 L151.1,157.1 L154.3,158.5 L157.5,160.0 L160.7,161.5 L163.9,163.0 L167.1,164.5 L170.2,165.9 L173.4,167.2 L176.6,168.4 L179.8,169.3 L183.0,170.1 L186.2,170.6 L189.4,170.9 L192.6,170.9 L195.8,170.7 L198.9,170.2 L202.1,169.4 L205.3,168.3 L208.5,167.0 L211.7,165.5 L214.9,163.8 L218.1,162.0 L221.2,160.0 L224.4,158.0 L227.6,155.9 L230.8,153.9 L234.0,152.0 L237.2,150.2 L240.4,148.6 L243.6,147.2 L246.8,146.0 L249.9,145.2 L253.1,144.7 L256.3,144.6 L259.5,144.9 L262.7,145.5 L265.9,146.6 L269.1,148.0 L272.2,149.8 L275.4,151.9 L278.6,154.4 L281.8,157.1 L285.0,160.0 L288.2,163.1 L291.4,166.2 L294.6,169.4 L297.8,172.5 L300.9,175.4 L304.1,178.2 L307.3,180.6 L310.5,182.7 L313.7,184.3 L316.9,185.5 L320.1,186.0 L323.2,185.9 L326.4,185.2 L329.6,183.8 L332.8,181.6 L336.0,178.7 L339.2,175.1 L342.4,170.7 L345.6,165.7 L348.8,160.0 L351.9,153.7 L355.1,146.9 L358.3,139.6 L361.5,131.9 L364.7,124.0 L367.9,115.9 L371.1,107.6 L374.2,99.5 L377.4,91.4 L380.6,83.6 L383.8,76.2 L387.0,69.2 L390.2,62.8 L393.4,57.0 L396.6,52.0 L399.8,47.7 L402.9,44.4 L406.1,42.0 L409.3,40.5 L412.5,40.0 L415.7,40.5 L418.9,42.0 L422.1,44.4 L425.2,47.7 L428.4,52.0 L431.6,57.0 L434.8,62.8 L438.0,69.2 L441.2,76.2 L444.4,83.6 L447.6,91.4 L450.8,99.5 L453.9,107.6 L457.1,115.9 L460.3,124.0 L463.5,131.9 L466.7,139.6 L469.9,146.9 L473.1,153.7 L476.2,160.0 L479.4,165.7 L482.6,170.7 L485.8,175.1 L489.0,178.7 L492.2,181.6 L495.4,183.8 L498.6,185.2 L501.8,185.9 L504.9,186.0 L508.1,185.5 L511.3,184.3 L514.5,182.7 L517.7,180.6 L520.9,178.2 L524.1,175.4 L527.2,172.5 L530.4,169.4 L533.6,166.2 L536.8,163.1 L540.0,160.0" fill="none" stroke="var(--c5)" stroke-width="1.8"/>
+    <g stroke="var(--muted)" stroke-dasharray="3 3"><line x1="157.5" y1="40" x2="157.5" y2="160"/><line x1="221.2" y1="40" x2="221.2" y2="160"/><line x1="285" y1="40" x2="285" y2="160"/><line x1="348.8" y1="40" x2="348.8" y2="160"/><line x1="412.5" y1="40" x2="412.5" y2="160"/></g>
+    <text x="285" y="215" font-size="12" text-anchor="middle">subcarrier spacing Δf = 1/T</text>
+  </svg>
+  <figcaption>Spectra overlap heavily, so no guard bands are wasted, unlike classic FDM. Yet at each dashed line (one subcarrier’s peak) every other subcarrier is exactly zero. This is the slide’s bullet “at each peak of subcarriers, their power of other subcarriers is zero”. The blackboard sketch of overlapping humps is this same picture.</figcaption>
+  </figure>
+
+  <h3>(3/3) Where OFDM is used</h3>
+  <ul>
+    <li><strong>Wi-Fi and more:</strong>
+      <ul>
+        <li><strong>DVB-T, DVB-H, DVB-C</strong> (Digital Video Broadcasting: Terrestrial, Handheld, Cable; the slide writes “DVT-T”), <strong>PAN</strong> (personal area networks), <strong>UWB</strong> (ultra-wideband).</li>
+        <li><strong>WiMAX, LTE (OFDMA)</strong>.</li>
+      </ul></li>
+    <li>The textbook excerpt on the slide says: always-on services (presence, instant messaging, other real-time services) drove the development of a <strong>fourth generation (4G)</strong> of mobile wireless technology, designed to maximize bandwidth and throughput while maximizing spectral efficiency. <strong>Two candidates emerged for 4G standardization</strong>. One is <strong>Long Term Evolution (LTE)</strong>, developed by the <strong>Third Generation Partnership Project (3GPP)</strong>, a consortium of Asian, European and North American telecommunications standards organizations. The other came from IEEE 802.16 (<strong>WiMAX</strong>). Both use OFDMA. LTE won the market.</li>
+  </ul>
+  <div class="note"><b>Why OFDM fits wireless so well <span class="tag">extra</span></b>
+  A single carrier at rate R has symbol time 1/R. At high R, this becomes shorter than the multipath delay spread, which causes inter-symbol interference. OFDM splits R across N subcarriers, so each carries R/N and has a symbol N times longer, which is much longer than the delay spread. A short <em>cyclic prefix</em> absorbs the rest. Implementation is just an IFFT at the transmitter and an FFT at the receiver.</div>
+</section>
+
+<section id="ofdma">
+  <h2>OFDM vs OFDMA</h2>
+  <p class="slides">Slide 7-22 (figure from Aruba Networks: “What’s the difference between OFDMA and MU-MIMO in 11ax”)</p>
+  <ul>
+    <li><strong>OFDMA: Orthogonal Frequency-Division <span style="color:var(--c2)">Multiple Access</span></strong>
+      <ul>
+        <li>Allows <strong>more devices to talk at a time</strong>.</li>
+        <li>Used for <strong>LTE</strong> as well as <strong>Wi-Fi 6 (802.11ax)</strong>.</li>
+      </ul></li>
+  </ul>
+  <figure>
+  <svg viewBox="0 0 600 240" role="img" aria-label="OFDM gives whole channel to one user per time slot; OFDMA splits subcarriers among users">
+    <text x="140" y="18" font-size="13" text-anchor="middle" font-weight="600">OFDM</text>
+    <text x="440" y="18" font-size="13" text-anchor="middle" font-weight="600">OFDMA</text>
+    <g transform="translate(30,30)">
+      <rect x="0" y="0" width="22" height="150" fill="var(--c1)" opacity=".85"/>
+      <rect x="26" y="0" width="22" height="150" fill="var(--c4)" opacity=".85"/>
+      <rect x="52" y="0" width="22" height="150" fill="var(--c3)" opacity=".85"/>
+      <rect x="78" y="0" width="22" height="150" fill="var(--c2)" opacity=".85"/>
+      <rect x="104" y="0" width="22" height="150" fill="var(--c1)" opacity=".85"/>
+      <rect x="130" y="0" width="22" height="150" fill="var(--c5)" opacity=".85"/>
+      <rect x="156" y="0" width="22" height="150" fill="var(--c3)" opacity=".85"/>
+      <rect x="182" y="0" width="22" height="150" fill="var(--c2)" opacity=".85"/>
+      <line x1="0" y1="160" x2="215" y2="160" stroke="var(--fg)"/><text x="215" y="176" font-size="11" text-anchor="end">time</text>
+      <text x="-8" y="75" font-size="11" text-anchor="middle" transform="rotate(-90 -8 75)">frequency (channel width)</text>
+    </g>
+    <g transform="translate(330,30)">
+      <rect x="0.0" y="0.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="0.0" y="15.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="0.0" y="30.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="0.0" y="45.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="0.0" y="60.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="0.0" y="75.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="0.0" y="90.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="0.0" y="105.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="0.0" y="120.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="0.0" y="135.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="26.9" y="0.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="26.9" y="15.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="26.9" y="30.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="26.9" y="45.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="26.9" y="60.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="26.9" y="75.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="26.9" y="90.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="26.9" y="105.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="26.9" y="120.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="26.9" y="135.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="53.8" y="0.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="53.8" y="15.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="53.8" y="30.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="53.8" y="45.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="53.8" y="60.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="53.8" y="75.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="53.8" y="90.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="53.8" y="105.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="53.8" y="120.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="53.8" y="135.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="80.6" y="0.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="80.6" y="15.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="80.6" y="30.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="80.6" y="45.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="80.6" y="60.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="80.6" y="75.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="80.6" y="90.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="80.6" y="105.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="80.6" y="120.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="80.6" y="135.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="107.5" y="0.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="107.5" y="15.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="107.5" y="30.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="107.5" y="45.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="107.5" y="60.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="107.5" y="75.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="107.5" y="90.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="107.5" y="105.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="107.5" y="120.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="107.5" y="135.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="134.4" y="0.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="134.4" y="15.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="134.4" y="30.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="134.4" y="45.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="134.4" y="60.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="134.4" y="75.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="134.4" y="90.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="134.4" y="105.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="134.4" y="120.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="134.4" y="135.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="161.2" y="0.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="161.2" y="15.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="161.2" y="30.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="161.2" y="45.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="161.2" y="60.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="161.2" y="75.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="161.2" y="90.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="161.2" y="105.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="161.2" y="120.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="161.2" y="135.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="188.1" y="0.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="188.1" y="15.0" width="25.9" height="14.0" fill="var(--c3)" opacity=".85"/>
+<rect x="188.1" y="30.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="188.1" y="45.0" width="25.9" height="14.0" fill="var(--c5)" opacity=".85"/>
+<rect x="188.1" y="60.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="188.1" y="75.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="188.1" y="90.0" width="25.9" height="14.0" fill="var(--c1)" opacity=".85"/>
+<rect x="188.1" y="105.0" width="25.9" height="14.0" fill="var(--c4)" opacity=".85"/>
+<rect x="188.1" y="120.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+<rect x="188.1" y="135.0" width="25.9" height="14.0" fill="var(--c2)" opacity=".85"/>
+      <line x1="0" y1="160" x2="215" y2="160" stroke="var(--fg)"/><text x="215" y="176" font-size="11" text-anchor="end">time</text>
+      <text x="-8" y="75" font-size="11" text-anchor="middle" transform="rotate(-90 -8 75)">frequency</text>
+    </g>
+    <g font-size="11" transform="translate(150,232)">
+      <rect x="0" y="-9" width="10" height="10" fill="var(--c1)"/><text x="14" y="0">User1</text>
+      <rect x="60" y="-9" width="10" height="10" fill="var(--c4)"/><text x="74" y="0">User2</text>
+      <rect x="120" y="-9" width="10" height="10" fill="var(--c3)"/><text x="134" y="0">User3</text>
+      <rect x="180" y="-9" width="10" height="10" fill="var(--c2)"/><text x="194" y="0">User4</text>
+      <rect x="240" y="-9" width="10" height="10" fill="var(--c5)"/><text x="254" y="0">User5</text>
+    </g>
+  </svg>
+  <figcaption><strong>OFDM (left):</strong> in each time slot, <em>all</em> subcarriers across the full channel width go to <em>one</em> user. A user with a tiny packet still occupies the whole channel. <strong>OFDMA (right):</strong> the channel is cut into <strong>Resource Units (RUs)</strong>, groups of subcarriers (each subcarrier is 78.125 kHz wide in 802.11ax), and different users get different RUs <em>at the same time</em>. The slide labels “RU of user1”, “RU of user3”, “RU of user2”, “RU of user4”.</figcaption>
+  </figure>
+  <p>Analogy <span class="tag">extra</span>: OFDM is a delivery truck that carries one customer’s parcel per trip, however small. OFDMA packs several customers’ parcels into the same trip. This cuts latency and overhead when there are many small packets, such as IoT traffic or crowded venues.</p>
+</section>
+
+<section id="hidden">
+  <h2>Hidden terminals</h2>
+  <p class="slides">Slide 7-23 (repeated on 7-34)</p>
+  <figure>
+  <svg viewBox="0 0 600 300" role="img" aria-label="Hidden terminal: A and C both reach B but not each other">
+    <circle cx="170" cy="150" r="140" fill="var(--c1)" opacity=".08" stroke="var(--c1)"/>
+    <circle cx="430" cy="150" r="140" fill="var(--c2)" opacity=".08" stroke="var(--c2)"/>
+    <circle cx="170" cy="150" r="16" fill="var(--c1)"/><text x="170" y="155" font-size="14" text-anchor="middle" style="fill:#fff">A</text>
+    <circle cx="300" cy="150" r="16" fill="var(--fg)"/><text x="300" y="155" font-size="14" text-anchor="middle" style="fill:var(--bg)">B</text>
+    <circle cx="430" cy="150" r="16" fill="var(--c2)"/><text x="430" y="155" font-size="14" text-anchor="middle" style="fill:#fff">C</text>
+    <text x="70" y="60" font-size="12" style="fill:var(--c1)">A’s range</text>
+    <text x="470" y="60" font-size="12" style="fill:var(--c2)">C’s range</text>
+    <text x="300" y="200" font-size="12" text-anchor="middle">B is in both ranges:</text>
+    <text x="300" y="216" font-size="12" text-anchor="middle">collisions happen here</text>
+  </svg>
+  <figcaption>A and C are each within range of B, but not of each other. Carrier sensing at A says “idle” while C is transmitting to B.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="box"><b>Hidden terminal problem (obstacle)</b>
+      <ul><li>B and A hear each other.</li><li>B and C hear each other.</li><li>A and C <strong>cannot hear each other</strong> because a physical obstacle (a mountain in the slide) lies between them. This means <strong>A and C are unaware of their interference at B</strong>.</li></ul></div>
+    <div class="box"><b>Attenuation also causes “hidden terminals”</b>
+      <ul><li>A, B and C sit in a line. The plot shows A’s signal strength falling with distance and C’s rising toward C. At B both are strong enough, but at A, C’s signal is too weak to detect, and vice versa.</li><li>B and A hear each other; B and C hear each other.</li><li>A and C cannot hear each other, so they <strong>interfere at B</strong>.</li></ul></div>
+  </div>
+  <p>This is the key reason why <a href="#mac">802.11 cannot rely on collision detection</a> and adds ACKs and RTS/CTS.</p>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 3 · WiFi: IEEE 802.11 wireless LANs</h2>
+
+<section id="standards">
+  <h2>IEEE 802.11 standards</h2>
+  <p class="slides">Slide 7-29</p>
+  <div class="tscroll"><table>
+    <tr><th>IEEE 802.11 standard</th><th>Year</th><th>Max data rate</th><th>Range</th><th>Frequency</th></tr>
+    <tr><td>802.11b</td><td>1999</td><td>11 Mbps</td><td>30 m</td><td>2.4 GHz</td></tr>
+    <tr><td>802.11g</td><td>2003</td><td>54 Mbps</td><td>30 m</td><td>2.4 GHz</td></tr>
+    <tr><td>802.11n (WiFi 4)</td><td>2009</td><td>600 Mbps</td><td>70 m</td><td>2.4, 5 GHz</td></tr>
+    <tr><td>802.11ac (WiFi 5)</td><td>2013</td><td>3.47 Gbps</td><td>70 m</td><td>5 GHz</td></tr>
+    <tr><td>802.11ax (WiFi 6)</td><td>2020 (exp.)</td><td>14 Gbps</td><td>70 m</td><td>2.4, 5 GHz</td></tr>
+    <tr><td>802.11af</td><td>2014</td><td>35–560 Mbps</td><td>1 km</td><td>Unused TV bands (54–790 MHz)</td></tr>
+    <tr><td>802.11ah</td><td>2017</td><td>347 Mbps</td><td>1 km</td><td>900 MHz</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>All use CSMA/CA for multiple access</strong>, and <strong>all have base-station and ad-hoc network versions</strong>.</li>
+  </ul>
+  <p>Notice the pattern: the long-range standards (af, ah) use <em>low</em> frequencies (TV bands, 900 MHz). That follows directly from path loss growing as \(f^2\).</p>
+</section>
+
+<section id="arch">
+  <h2>802.11 LAN architecture</h2>
+  <p class="slides">Slide 7-30</p>
+  <p>The figure shows two cells, <strong>BSS 1</strong> and <strong>BSS 2</strong>, each with an access point. Both access points are wired to a <strong>switch or router</strong>, which connects to the <strong>Internet</strong>.</p>
+  <ul>
+    <li>A <strong>wireless host communicates with a base station</strong>.
+      <ul><li><strong>Base station = access point (AP).</strong></li></ul></li>
+    <li>A <strong>Basic Service Set (BSS)</strong>, also called a “cell”, in infrastructure mode contains:
+      <ul>
+        <li>wireless hosts</li>
+        <li>an access point (AP), which is the base station</li>
+        <li>in <strong>ad hoc mode</strong>: hosts only</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section id="channels">
+  <h2>802.11: channels</h2>
+  <p class="slides">Slide 7-31</p>
+  <ul>
+    <li>The spectrum is <strong>divided into channels</strong> at different frequencies.
+      <ul>
+        <li>The <strong>AP admin chooses the frequency</strong> for the AP.</li>
+        <li><strong>Interference is possible</strong>: the chosen channel can be the same as, or overlap, the one chosen by a neighbouring AP!</li>
+      </ul></li>
+  </ul>
+  <figure>
+  <svg viewBox="0 0 600 190" role="img" aria-label="2.4 GHz WiFi channels 1 to 13, with 1, 6, 11 non-overlapping">
+    <line x1="40" y1="140" x2="560" y2="140" stroke="var(--fg)"/>
+<line x1="40.0" y1="140" x2="40.0" y2="146" stroke="var(--fg)"/><text x="40.0" y="160" font-size="10.5" text-anchor="middle">2.400</text>
+<line x1="101.9" y1="140" x2="101.9" y2="146" stroke="var(--fg)"/><text x="101.9" y="160" font-size="10.5" text-anchor="middle">2.410</text>
+<line x1="163.8" y1="140" x2="163.8" y2="146" stroke="var(--fg)"/><text x="163.8" y="160" font-size="10.5" text-anchor="middle">2.420</text>
+<line x1="225.7" y1="140" x2="225.7" y2="146" stroke="var(--fg)"/><text x="225.7" y="160" font-size="10.5" text-anchor="middle">2.430</text>
+<line x1="287.6" y1="140" x2="287.6" y2="146" stroke="var(--fg)"/><text x="287.6" y="160" font-size="10.5" text-anchor="middle">2.440</text>
+<line x1="349.5" y1="140" x2="349.5" y2="146" stroke="var(--fg)"/><text x="349.5" y="160" font-size="10.5" text-anchor="middle">2.450</text>
+<line x1="411.4" y1="140" x2="411.4" y2="146" stroke="var(--fg)"/><text x="411.4" y="160" font-size="10.5" text-anchor="middle">2.460</text>
+<line x1="473.3" y1="140" x2="473.3" y2="146" stroke="var(--fg)"/><text x="473.3" y="160" font-size="10.5" text-anchor="middle">2.470</text>
+<line x1="535.2" y1="140" x2="535.2" y2="146" stroke="var(--fg)"/><text x="535.2" y="160" font-size="10.5" text-anchor="middle">2.480</text>
+<text x="300" y="180" font-size="11" text-anchor="middle">frequency (GHz)</text>
+<polygon points="46.2,140 64.8,65 163.8,65 182.4,140" fill="var(--c1)" fill-opacity=".3" stroke="var(--c1)" stroke-width="2"/>
+<text x="114.3" y="40" font-size="12" font-weight="700" text-anchor="middle">1</text>
+<polygon points="77.1,140 95.7,65 194.8,65 213.3,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="145.2" y="54" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<polygon points="108.1,140 126.7,65 225.7,65 244.3,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="176.2" y="40" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<polygon points="139.0,140 157.6,65 256.7,65 275.2,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="207.1" y="54" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<polygon points="170.0,140 188.6,65 287.6,65 306.2,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="238.1" y="40" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<polygon points="201.0,140 219.5,65 318.6,65 337.1,140" fill="var(--c3)" fill-opacity=".3" stroke="var(--c3)" stroke-width="2"/>
+<text x="269.0" y="54" font-size="12" font-weight="700" text-anchor="middle">6</text>
+<polygon points="231.9,140 250.5,65 349.5,65 368.1,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="300.0" y="40" font-size="12" font-weight="400" text-anchor="middle">7</text>
+<polygon points="262.9,140 281.4,65 380.5,65 399.0,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="331.0" y="54" font-size="12" font-weight="400" text-anchor="middle">8</text>
+<polygon points="293.8,140 312.4,65 411.4,65 430.0,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="361.9" y="40" font-size="12" font-weight="400" text-anchor="middle">9</text>
+<polygon points="324.8,140 343.3,65 442.4,65 461.0,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="392.9" y="54" font-size="12" font-weight="400" text-anchor="middle">10</text>
+<polygon points="355.7,140 374.3,65 473.3,65 491.9,140" fill="var(--c4)" fill-opacity=".3" stroke="var(--c4)" stroke-width="2"/>
+<text x="423.8" y="40" font-size="12" font-weight="700" text-anchor="middle">11</text>
+<polygon points="386.7,140 405.2,65 504.3,65 522.9,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="454.8" y="54" font-size="12" font-weight="400" text-anchor="middle">12</text>
+<polygon points="417.6,140 436.2,65 535.2,65 553.8,140" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".7"/>
+<text x="485.7" y="40" font-size="12" font-weight="400" text-anchor="middle">13</text>
+<text x="40" y="20" font-size="12" font-weight="600">Example: 2.4 GHz (channel numbers above)</text>
+  </svg>
+  <figcaption>Example: the 2.4 GHz band. Channel centres are only 5 MHz apart (2412, 2417, … 2472 MHz), but each channel is about 20–22 MHz wide, so neighbouring channels overlap. Only <strong>1, 6 and 11</strong> (highlighted, as on the slide) are mutually non-overlapping. The US allows channels 1–11. Europe and Japan allow 1–13, which is the “13” written on the blackboard (Japan also has channel 14 for 802.11b).</figcaption>
+  </figure>
+  <p><strong>Practical consequence</strong> <span class="tag">extra</span>: neighbouring APs should be put on 1, 6 and 11. Two APs on the <em>same</em> channel at least run CSMA/CA against each other and take turns. Two APs on <em>partially overlapping</em> channels (say 1 and 3) cannot decode each other’s frames, so they don’t defer to each other, and each simply sees the other as noise. That is usually worse. The 5 GHz band has many more non-overlapping 20 MHz channels, which is a big reason to prefer it.</p>
+</section>
+
+<section id="assoc">
+  <h2>802.11: association, and passive vs active scanning</h2>
+  <p class="slides">Slides 7-32, 7-33</p>
+  <p>An <strong>arriving host must <span style="color:var(--c2)">associate</span> with an AP</strong>:</p>
+  <ol>
+    <li>It <strong>scans channels</strong>, listening for <strong><em>beacon frames</em></strong> containing the AP’s name (<strong>SSID</strong>) and <strong>MAC address</strong>.</li>
+    <li>It <strong>selects an AP</strong> to associate with.</li>
+    <li>It <strong>then may perform authentication</strong> (covered in Chapter 8).</li>
+    <li>It <strong>then typically runs DHCP</strong> to get an IP address in the AP’s subnet.</li>
+  </ol>
+  <h3>Two ways to scan</h3>
+  <p>In both cases, host H1 sits in the overlap of BSS 1 (AP 1) and BSS 2 (AP 2).</p>
+  <div class="grid2">
+    <div class="box"><b>Passive scanning</b>
+      <ol>
+        <li><strong>Beacon frames</strong> are sent from the APs (periodically, unprompted).</li>
+        <li>An <strong>association Request frame</strong> is sent from H1 to the selected AP.</li>
+        <li>An <strong>association Response frame</strong> is sent from the selected AP to H1.</li>
+      </ol>
+      <p style="margin:0">The host just listens, which costs no transmit energy, but it must wait for beacons on each channel.</p></div>
+    <div class="box"><b>Active scanning</b>
+      <ol>
+        <li>A <strong>Probe Request frame</strong> is broadcast from H1.</li>
+        <li><strong>Probe Response frames</strong> are sent from the APs.</li>
+        <li>An <strong>Association Request frame</strong> is sent from H1 to the selected AP.</li>
+        <li>An <strong>Association Response frame</strong> is sent from the selected AP to H1.</li>
+      </ol>
+      <p style="margin:0">Faster discovery, because the host doesn’t wait for the beacon interval.</p></div>
+  </div>
+</section>
+
+<section id="mac">
+  <h2>IEEE 802.11 multiple access: why collision <em>avoidance</em>?</h2>
+  <p class="slides">Slide 7-34</p>
+  <ul>
+    <li>Goal: <strong>avoid collisions</strong>, that is, 2 or more nodes transmitting at the same time.</li>
+    <li><strong>802.11 uses CSMA: sense before transmitting.</strong>
+      <ul><li>Don’t collide with a detected ongoing transmission by another node.</li></ul></li>
+    <li><strong>802.11 has <em>no</em> collision detection!</strong>
+      <ul>
+        <li><strong>It is difficult to sense collisions:</strong> the node’s own transmitted signal is very strong, while the received signal is weak due to fading. Your own transmission drowns out everything else at your antenna, so you cannot “listen while talking” as Ethernet does.</li>
+        <li><strong>You can’t sense all collisions in any case:</strong> because of hidden terminals and fading, a collision can happen at the <em>receiver</em> while the sender hears nothing wrong.</li>
+        <li>So the goal becomes <strong><em>avoiding</em> collisions: CSMA/C</strong>ollision<strong>A</strong>voidance.</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section id="csmaca">
+  <h2>IEEE 802.11 MAC protocol: CSMA/CA</h2>
+  <p class="slides">Slide 7-35</p>
+  <div class="grid2">
+    <div class="box"><b>802.11 sender</b>
+      <ol>
+        <li><strong>If the channel is sensed idle for DIFS</strong>, then <strong>transmit the entire frame</strong> (no CD).</li>
+        <li><strong>If the channel is sensed busy</strong>, then
+          <ul>
+            <li>start a <strong>random backoff time</strong>;</li>
+            <li>the <strong>timer counts down while the channel is idle</strong> (it freezes while the channel is busy);</li>
+            <li><strong>transmit when the timer expires</strong>;</li>
+            <li>if <strong>no ACK</strong> arrives, <strong>increase the random backoff interval</strong> and repeat step 2.</li>
+          </ul></li>
+      </ol></div>
+    <div class="box"><b>802.11 receiver</b>
+      <ul><li>If the frame is received OK, <strong>return an ACK after SIFS</strong>.</li>
+      <li>The <strong>ACK is needed because of the hidden terminal problem</strong>: since the sender cannot detect collisions, the only way it learns that its frame got through is a positive ACK.</li></ul></div>
+  </div>
+  <figure>
+  <svg viewBox="0 0 520 260" role="img" aria-label="CSMA/CA timeline: DIFS, data, SIFS, ACK">
+    <text x="150" y="20" font-size="13" text-anchor="middle">sender</text><text x="370" y="20" font-size="13" text-anchor="middle">receiver</text>
+    <line x1="150" y1="30" x2="150" y2="250" stroke="var(--fg)"/><line x1="370" y1="30" x2="370" y2="250" stroke="var(--fg)"/>
+    <path d="M145 35 L140 35 L140 60 L145 60" fill="none" stroke="var(--fg)"/><text x="134" y="52" font-size="12" text-anchor="end">DIFS</text>
+    <polygon points="150,60 370,85 370,170 150,145" fill="var(--c3)" opacity=".8"/>
+    <text x="260" y="120" font-size="14" text-anchor="middle" style="fill:#fff">data</text>
+    <path d="M375 170 L380 170 L380 190 L375 190" fill="none" stroke="var(--fg)"/><text x="386" y="184" font-size="12">SIFS</text>
+    <polygon points="370,190 150,215 150,232 370,207" fill="var(--c1)" opacity=".9"/>
+    <text x="260" y="215" font-size="13" text-anchor="middle" style="fill:#fff">ACK</text>
+  </svg>
+  <figcaption>The sender waits DIFS of idle channel and sends the whole frame. The receiver waits the shorter SIFS and returns the ACK.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>802.11ac example: DIFS is 34 µs and SIFS is 16 µs.</strong></li>
+  </ul>
+  <div class="note"><b>Why these details matter <span class="tag">extra</span></b>
+  <ul>
+    <li><strong>SIFS &lt; DIFS gives the ACK priority.</strong> After a data frame ends, the receiver only waits SIFS before sending the ACK, while every other station must wait the longer DIFS before it may even start its backoff. So no one can grab the channel between a data frame and its ACK. (In 802.11ac, DIFS = SIFS + 2 × slot time = 16 + 2×9 = 34 µs.)</li>
+    <li><strong>Why back off even when the channel becomes idle?</strong> Ethernet (CSMA/CD) transmits as soon as the channel goes idle. If two stations were both waiting, they collide, detect it within microseconds, and abort. 802.11 can’t detect a collision, so a collision would waste a <em>whole frame</em>. Picking independent random backoffs makes it unlikely that two waiting stations start at the same moment. The one with the smaller backoff wins, and the others hear it and freeze their timers.</li>
+    <li>“Increase the random backoff interval” is binary exponential backoff: the contention window doubles after each failure, as in Ethernet.</li>
+  </ul></div>
+</section>
+
+<section id="rtscts">
+  <h2>Avoiding collisions (more): RTS/CTS</h2>
+  <p class="slides">Slides 7-36, 7-37</p>
+  <p><strong>Idea:</strong> the sender <strong>“reserves” channel use</strong> for data frames using <strong>small reservation packets</strong>.</p>
+  <ul>
+    <li>The sender first transmits a <em>small</em> <strong>request-to-send (RTS)</strong> packet to the BS using CSMA.
+      <ul><li>RTSs may still collide with each other, <strong>but they’re short</strong>, so a collision wastes little time.</li></ul></li>
+    <li>The BS <strong>broadcasts clear-to-send (CTS)</strong> in response to the RTS.</li>
+    <li>The <strong>CTS is heard by all nodes</strong>:
+      <ul><li>the sender transmits its data frame;</li><li>other stations defer their transmissions.</li></ul></li>
+  </ul>
+  <figure>
+  <svg viewBox="0 0 590 330" role="img" aria-label="RTS-CTS exchange between A, AP, and B">
+    <text x="70" y="20" font-size="14" text-anchor="middle">A</text><text x="280" y="20" font-size="14" text-anchor="middle">AP</text><text x="490" y="20" font-size="14" text-anchor="middle">B</text>
+    <line x1="70" y1="30" x2="70" y2="320" stroke="var(--fg)"/><line x1="280" y1="30" x2="280" y2="320" stroke="var(--fg)"/><line x1="490" y1="30" x2="490" y2="320" stroke="var(--fg)"/>
+    <line x1="70" y1="45" x2="270" y2="62" stroke="var(--c1)" stroke-width="3"/><text x="140" y="44" font-size="12">RTS(A)</text>
+    <line x1="490" y1="45" x2="290" y2="62" stroke="var(--c4)" stroke-width="3"/><text x="380" y="44" font-size="12">RTS(B)</text>
+    <text x="280" y="82" font-size="12" text-anchor="middle" fill="var(--c2)" style="fill:var(--c2)">✸ reservation collision</text>
+    <line x1="70" y1="100" x2="280" y2="118" stroke="var(--c1)" stroke-width="3"/><text x="140" y="100" font-size="12">RTS(A) (after backoff)</text>
+    <line x1="280" y1="125" x2="70" y2="143" stroke="var(--c5)" stroke-width="3"/><line x1="280" y1="125" x2="490" y2="143" stroke="var(--c5)" stroke-width="3"/>
+    <text x="150" y="128" font-size="12">CTS(A)</text><text x="370" y="128" font-size="12">CTS(A)</text>
+    <polygon points="70,155 280,172 280,240 70,223" fill="var(--c3)" opacity=".8"/><text x="150" y="200" font-size="13" style="fill:#fff">DATA (A)</text>
+    <line x1="280" y1="252" x2="70" y2="270" stroke="var(--c5)" stroke-width="3"/><line x1="280" y1="252" x2="490" y2="270" stroke="var(--c5)" stroke-width="3"/>
+    <text x="150" y="258" font-size="12">ACK(A)</text><text x="370" y="258" font-size="12">ACK(A)</text>
+    <line x1="520" y1="143" x2="520" y2="270" stroke="var(--fg)" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="527" y="210" font-size="12">B</text><text x="527" y="224" font-size="12">defers</text>
+    <line x1="20" y1="40" x2="20" y2="310" stroke="var(--muted)" marker-end="url(#a1)"/><text x="26" y="318" font-size="11" class="muted">time</text>
+  </svg>
+  <figcaption>A and B both send an RTS at the same time and they collide at the AP (a cheap collision, since RTS is tiny). After backoff, A’s RTS gets through. The AP broadcasts CTS(A), which B also hears even if B can’t hear A (hidden terminal), so B defers for the whole DATA + ACK exchange.</figcaption>
+  </figure>
+  <p>How long to defer? The RTS/CTS frames carry the <a href="#frame">duration field</a>, the reserved transmission time. Every node that overhears them sets a timer (the NAV, network allocation vector) and stays silent until it expires. RTS/CTS is optional: it is used mainly for long frames, where the overhead of reserving pays off.</p>
+</section>
+
+<section id="frame">
+  <h2>802.11 frame format and addressing</h2>
+  <p class="slides">Slides 7-38, 7-39, 7-40</p>
+  <h3>Frame fields (sizes in bytes)</h3>
+  <div class="frame">
+    <div>frame control<small>2</small></div><div>duration<small>2</small></div><div>address 1<small>6</small></div><div>address 2<small>6</small></div><div>address 3<small>6</small></div><div>seq control<small>2</small></div><div>address 4<small>6</small></div><div style="flex-grow:2">payload<small>0–2312</small></div><div>CRC<small>4</small></div>
+  </div>
+  <ul>
+    <li><strong>Address 1:</strong> MAC address of the wireless host or AP that should <strong>receive</strong> this frame.</li>
+    <li><strong>Address 2:</strong> MAC address of the wireless host or AP <strong>transmitting</strong> this frame.</li>
+    <li><strong>Address 3:</strong> MAC address of the <strong>router interface to which the AP is attached</strong>.</li>
+    <li><strong>Address 4:</strong> used <strong>only in ad hoc mode</strong>.</li>
+    <li><strong>Duration:</strong> the duration of the reserved transmission time (used with RTS/CTS).</li>
+    <li><strong>Seq control:</strong> the frame sequence number, used for reliable data transfer. Because ACKs can be lost, the sender may retransmit a frame the receiver already has, and the sequence number lets the receiver discard duplicates.</li>
+    <li><strong>CRC:</strong> a 32-bit cyclic redundancy check.</li>
+  </ul>
+
+  <h3>Why three addresses? The H1 → R1 example</h3>
+  <p>Host H1 is in a BSS whose AP is wired to router R1, which connects to the Internet. The AP is a <strong>link-layer device</strong>. R1 knows nothing about the AP and sees H1 as an ordinary Ethernet host on its subnet.</p>
+  <div class="grid2">
+    <div class="box"><b>802.11 WiFi frame (H1 → AP, over the air)</b>
+      <div class="frame" style="font-size:12px"><div>AP MAC<small>address 1</small></div><div>H1 MAC<small>address 2</small></div><div>R1 MAC<small>address 3</small></div></div>
+      <p style="margin:4px 0 0">The receiver over the air is the AP, the transmitter is H1, and the frame’s ultimate link-layer destination is R1.</p></div>
+    <div class="box"><b>802.3 Ethernet frame (AP → R1, on the wire)</b>
+      <div class="frame" style="font-size:12px"><div>R1 MAC<small>dest addr</small></div><div>H1 MAC<small>source addr</small></div></div>
+      <p style="margin:4px 0 0">The AP translates the frame. Ethernet <em>dest</em> = address 3 (R1), Ethernet <em>source</em> = address 2 (H1). To R1 it looks as if H1 sent the frame directly.</p></div>
+  </div>
+  <p><strong>Reverse direction</strong> <span class="tag">extra</span>: R1 sends an Ethernet frame with dest = H1 and source = R1. The AP converts it to an 802.11 frame with address 1 = H1 (receiver), address 2 = AP (transmitter), address 3 = R1 (original source). Address 3 is what lets the AP stay invisible to the router.</p>
+
+  <h3>Frame control field (2 bytes), sizes in bits</h3>
+  <div class="frame" style="font-size:12px">
+    <div>protocol version<small>2</small></div><div>type<small>2</small></div><div>subtype<small>4</small></div><div>to AP<small>1</small></div><div>from AP<small>1</small></div><div>more frag<small>1</small></div><div>retry<small>1</small></div><div>power mgt<small>1</small></div><div>more data<small>1</small></div><div>WEP<small>1</small></div><div>rsvd<small>1</small></div>
+  </div>
+  <ul>
+    <li><strong>Type / subtype:</strong> the frame type, such as <strong>RTS, CTS, ACK, data</strong> (and also management frames like beacon, probe and association).</li>
+    <li><strong>To AP / From AP:</strong> tell the receiver how to interpret the address fields, depending on whether the frame goes host→AP, AP→host, or AP→AP (the 4-address case).</li>
+    <li><strong>More frag:</strong> more fragments of this frame follow. <strong>Retry:</strong> this is a retransmission. <strong>Power mgt:</strong> the station is going to sleep (see <a href="#advanced">power management</a>). <strong>More data:</strong> the AP has more buffered frames for a sleeping station. <strong>WEP:</strong> the payload is encrypted. <strong>Rsvd:</strong> reserved.</li>
+  </ul>
+</section>
+
+<section id="samesubnet">
+  <h2>802.11: mobility within the same subnet</h2>
+  <p class="slides">Slide 7-41</p>
+  <p>H1 moves from BSS 1 to BSS 2. Both APs hang off the same switch, so they are on the same IP subnet.</p>
+  <ul>
+    <li><strong>H1 remains in the same IP subnet</strong>, so its <strong>IP address can remain the same</strong>. Ongoing TCP connections survive.</li>
+    <li>The question is: how does the <strong>switch</strong> know which AP H1 is now associated with?
+      <ul><li><strong>Self-learning</strong> (Chapter 6): the switch will see a frame <em>from</em> H1 arriving on the new port and “remember” which switch port can be used to reach H1. The forwarding table entry is simply overwritten.</li></ul></li>
+  </ul>
+  <p>To speed this up, the new AP can send a broadcast Ethernet frame with H1’s source address on H1’s behalf right after association <span class="tag">extra</span>. Mobility <em>across</em> subnets needs the network-layer machinery in <a href="#whatmob">Part 6</a>.</p>
+</section>
+
+<section id="advanced">
+  <h2>802.11 advanced capabilities</h2>
+  <p class="slides">Slides 7-42, 7-43</p>
+  <h3>Rate adaptation</h3>
+  <p>The base station and the mobile <strong>dynamically change the transmission rate</strong> (that is, the physical-layer modulation technique) as the mobile moves and the SNR varies. Using the <a href="#noise">BER-vs-SNR plot</a>:</p>
+  <ol>
+    <li><strong>SNR decreases and BER increases</strong> as the node moves away from the base station. On the plot, the operating point slides <em>left</em> along the current curve (say QAM256), and BER climbs.</li>
+    <li><strong>When BER becomes too high, switch to a lower transmission rate, but with lower BER.</strong> Drop from QAM256 (8 Mbps) to QAM16 (4 Mbps), or down to BPSK (1 Mbps). At the same SNR, the lower curve gives an acceptable BER.</li>
+  </ol>
+  <p>The reverse happens as the node moves closer: when SNR improves, step up to a faster modulation.</p>
+  <h3>Power management</h3>
+  <ul>
+    <li><strong>Node-to-AP:</strong> “I am going to sleep until the next beacon frame” (signalled using the power-mgt bit).
+      <ul>
+        <li>The AP knows <strong>not to transmit frames to this node</strong>. It buffers them instead.</li>
+        <li>The node <strong>wakes up before the next beacon frame</strong>.</li>
+      </ul></li>
+    <li>The <strong>beacon frame contains a list of mobiles with AP-to-mobile frames waiting to be sent</strong>.
+      <ul><li>The node <strong>will stay awake if AP-to-mobile frames are waiting</strong>. Otherwise it sleeps again until the next beacon frame.</li></ul></li>
+  </ul>
+  <p>Beacons come roughly every 100 ms and waking up takes about 250 µs, so a node with nothing to receive can sleep about 99% of the time <span class="tag">extra</span>.</p>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 4 · Bluetooth (personal area networks)</h2>
+
+<section id="bluetooth">
+  <h2>Personal area networks: Bluetooth</h2>
+  <p class="slides">Slides 7-45, 7-46</p>
+  <figure>
+  <svg viewBox="0 0 560 230" role="img" aria-label="Bluetooth piconet with master, clients, and parked devices">
+    <circle cx="200" cy="115" r="105" fill="var(--c1)" opacity=".1" stroke="var(--c1)"/>
+    <line x1="200" y1="115" x2="305" y2="115" stroke="var(--fg)" marker-end="url(#a1)"/><text x="245" y="108" font-size="11">radius of coverage</text>
+    <g font-size="12" text-anchor="middle">
+      <circle cx="200" cy="115" r="13" fill="var(--c1)"/><text x="200" y="119" style="fill:#fff">M</text>
+      <circle cx="150" cy="60" r="12" fill="var(--fg)"/><text x="150" y="64" style="fill:var(--bg)">C</text>
+      <circle cx="130" cy="150" r="12" fill="var(--fg)"/><text x="130" y="154" style="fill:var(--bg)">C</text>
+      <circle cx="225" cy="160" r="12" fill="var(--fg)"/><text x="225" y="164" style="fill:var(--bg)">C</text>
+      <circle cx="230" cy="50" r="12" fill="none" stroke="var(--muted)"/><text x="230" y="54" class="muted">P</text>
+      <circle cx="180" cy="85" r="12" fill="none" stroke="var(--muted)"/><text x="180" y="89" class="muted">P</text>
+      <circle cx="185" cy="175" r="12" fill="none" stroke="var(--muted)"/><text x="185" y="179" class="muted">P</text>
+      <circle cx="265" cy="165" r="12" fill="none" stroke="var(--muted)"/><text x="265" y="169" class="muted">P</text>
+    </g>
+    <g font-size="13">
+      <circle cx="380" cy="80" r="10" fill="var(--c1)"/><text x="398" y="85">master controller</text>
+      <circle cx="380" cy="110" r="10" fill="var(--fg)"/><text x="398" y="115">client device</text>
+      <circle cx="380" cy="140" r="10" fill="none" stroke="var(--muted)"/><text x="398" y="145">parked device (inactive)</text>
+    </g>
+  </svg>
+  <figcaption>A piconet: one master, up to 7 active clients, and parked devices (up to 255; textbook figure <span class="tag">extra</span>).</figcaption>
+  </figure>
+  <ul>
+    <li>Coverage of <strong>less than 10 m diameter</strong>.</li>
+    <li>A <strong>replacement for cables</strong> (mouse, keyboard, headphones).</li>
+    <li><strong>Ad hoc: no infrastructure.</strong></li>
+    <li>Uses the <strong>2.4–2.5 GHz ISM radio band</strong>, up to <strong>3 Mbps</strong>. ISM is the unlicensed Industrial, Scientific and Medical band, shared with WiFi and microwave ovens.</li>
+    <li><strong>Master controller / client devices:</strong>
+      <ul><li>The <strong>master polls clients</strong> and <strong>grants requests for client transmissions</strong>. A client transmits only when the master says so, which makes it a centralized polling MAC, so there are no collisions inside a piconet.</li></ul></li>
+    <li><strong>TDM, 625 µs slots.</strong> Time is divided into 625-microsecond slots.</li>
+    <li><strong>FDM:</strong> the sender uses <strong>79 frequency channels</strong> in a <strong>known, pseudo-random order</strong> from slot to slot (<strong>spread spectrum</strong>, specifically frequency hopping).
+      <ul><li>Other devices or equipment that are <em>not</em> in the piconet <strong>only interfere in some slots</strong>: they’re only on our frequency occasionally, so interference is spread thin instead of ruining everything.</li></ul></li>
+    <li><strong>Parked mode:</strong> clients can “go to sleep” (park) and later wake up, to preserve battery.</li>
+    <li><strong>Bootstrapping:</strong> nodes <strong>self-assemble (plug and play) into a piconet</strong>.</li>
+  </ul>
+</section>
+
+<section id="pandemic">
+  <h2>Pandemic + Bluetooth (exposure notification)</h2>
+  <p class="slides">Slide 47 (source: macrumors.com guide to Exposure Notification, the Apple/Google system)</p>
+  <p>The slide is a four-panel storyboard showing how Bluetooth was used for COVID-19 contact tracing in a privacy-preserving way:</p>
+  <ol>
+    <li><strong>Alice and Bob meet for the first time and have a 10-minute conversation.</strong> Their <strong>phones exchange anonymous identifier beacons</strong> over Bluetooth Low Energy. The identifiers <strong>change frequently</strong>, so they can’t be used to track a person.</li>
+    <li><strong>A few days later…</strong></li>
+    <li><strong>Bob is positively diagnosed with COVID-19</strong> and enters the test result into an app from a <strong>public health authority</strong>.</li>
+    <li><strong>With Bob’s consent, his phone uploads the last 14 days of keys</strong> (from which his broadcast beacons were derived) <strong>to the cloud</strong>. The cloud is a <strong>~14-day temporary store</strong>. <strong>Apps can only get more information with the user’s consent.</strong></li>
+  </ol>
+  <p>Final step (implied) <span class="tag">extra</span>: Alice’s phone periodically downloads the published keys, regenerates the rotating identifiers <em>locally</em>, and checks them against the beacons it heard. On a match (close enough, long enough), Alice is notified. No location data or identity ever leaves the phones. The Bluetooth signal strength (RSSI) is used as a rough proxy for distance, which is where the <a href="#fading">path-loss</a> discussion becomes practical.</p>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 5 · Cellular networks: 4G and 5G (introductory)</h2>
+
+<section id="cellular">
+  <h2>4G/5G cellular networks</h2>
+  <p class="slides">Slides 7-49, 7-50</p>
+  <ul>
+    <li>Cellular is <strong>the solution for wide-area mobile Internet</strong>.</li>
+    <li>Widespread deployment and use:
+      <ul>
+        <li>More mobile-broadband-connected devices than fixed-broadband-connected devices (<strong>5 to 1 in 2019</strong>)!</li>
+        <li><strong>4G availability: 97% of the time in Korea</strong> (90% in the US).</li>
+      </ul></li>
+    <li><strong>Transmission rates up to 100s of Mbps.</strong></li>
+    <li><strong>Technical standards:</strong> the <strong>3rd Generation Partnership Project (3GPP)</strong>, www.3gpp.org.
+      <ul><li>4G: the <strong>Long-Term Evolution (LTE)</strong> standard.</li></ul></li>
+  </ul>
+  <h3>Comparison with the wired Internet</h3>
+  <div class="grid2">
+    <div class="box"><b>Similarities to the wired Internet</b>
+      <ul>
+        <li>An <strong>edge/core distinction</strong>, but both belong to the <strong>same carrier</strong>.</li>
+        <li>The global cellular network is a <strong>network of networks</strong>.</li>
+        <li><strong>Widespread use of protocols we’ve studied:</strong> HTTP, DNS, TCP, UDP, IP, NAT, separation of data/control planes, SDN, Ethernet, tunneling.</li>
+        <li><strong>Interconnected to the wired Internet.</strong></li>
+      </ul></div>
+    <div class="box"><b>Differences from the wired Internet</b>
+      <ul>
+        <li>A <strong>different wireless link layer</strong>.</li>
+        <li><strong>Mobility as a 1st-class service.</strong></li>
+        <li>User <strong>“identity” via the SIM card</strong>.</li>
+        <li><strong>Business model:</strong> users subscribe to a cellular provider.
+          <ul>
+            <li>A strong notion of <strong>“home network”</strong> versus <strong>roaming</strong> on visited networks.</li>
+            <li><strong>Global access</strong>, with an authentication infrastructure and <strong>inter-carrier settlements</strong> (carriers bill each other for roaming users).</li>
+          </ul></li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="lteglance">
+  <h2>LTE at a glance (names you need later)</h2>
+  <p class="slides">A brief overview of slides 7-51 to 7-66. The technical details are skipped as requested.</p>
+  <p>The later 5G and mobility slides refer to these 4G elements, so here is a one-line definition of each:</p>
+  <div class="tscroll"><table>
+    <tr><th>Element</th><th>What it is</th></tr>
+    <tr><td><strong>UE</strong> (User Equipment)</td><td>The mobile device (smartphone, tablet, laptop, IoT) with an LTE radio. It is identified by the 64-bit <strong>IMSI</strong> (International Mobile Subscriber Identity) stored on its <strong>SIM</strong> (Subscriber Identity Module) card.</td></tr>
+    <tr><td><strong>eNode-B</strong></td><td>The base station at the “edge” of the carrier’s network. It manages radio resources in its cell. Like a WiFi AP, but it plays an active role in mobility and coordinates with neighbouring base stations.</td></tr>
+    <tr><td><strong>HSS</strong> (Home Subscriber Server)</td><td>A database in the <em>home</em> network holding info about its subscribers. It works with the MME in authentication.</td></tr>
+    <tr><td><strong>MME</strong> (Mobility Management Entity)</td><td>Control plane: authenticates devices with the home HSS, handles handover and tracking/paging, and sets up the tunnels.</td></tr>
+    <tr><td><strong>S-GW</strong> (Serving Gateway)</td><td>On the data path between the base station and the P-GW.</td></tr>
+    <tr><td><strong>P-GW</strong> (PDN Gateway)</td><td>The gateway from the cellular network to the Internet. It looks like any other gateway router and provides NAT.</td></tr>
+  </table></div>
+  <p>The radio access network uses <strong>OFDM</strong> (a combination of FDM and TDM) over many bands (600, 700, 850, 1500, 1700, 1900, 2100, 2600, 3500 MHz), with separate upstream and downstream channels. The core (“EPC”, Evolved Packet Core) is <strong>all-IP</strong>.</p>
+</section>
+
+<section id="spectrum">
+  <h2>Spectrum</h2>
+  <p class="slides">Slide “5G Intro: 1-54”</p>
+  <ul>
+    <li>The slide shows the <strong>United States Frequency Allocations chart</strong> (the NTIA “radio spectrum” wall chart). It is a dense, colour-coded map of who is allowed to use each slice of spectrum, from 3 kHz to 300 GHz: broadcasting, mobile, fixed, satellite, radar, aeronautical, amateur, and so on. Spectrum is a scarce, regulated resource and almost every band is already allocated.</li>
+    <li>One box is highlighted around 3.5 GHz: <strong>CBRS (Citizens Broadband Radio Service) for Private 5G/LTE and Fixed Wireless Access</strong>. CBRS (3.55–3.7 GHz in the US) is a shared band that enterprises can use to run their <em>own</em> private LTE/5G networks without buying an exclusive licence. This links to the “customization / Private 5G” point in <a href="#beyond5g">Beyond 5G</a>.</li>
+  </ul>
+</section>
+
+<section id="5gmotiv">
+  <h2>On to 5G: motivation</h2>
+  <p class="slides">Slides 67, 68, 69</p>
+  <h3>NGMN use cases</h3>
+  <p>From the Next Generation Mobile Networks (NGMN) Alliance 2020 white paper, eight use-case families, each with an example:</p>
+  <div class="tscroll"><table>
+    <tr><th>Use-case family</th><th>Example</th></tr>
+    <tr><td>Broadband access in dense areas</td><td>Pervasive video</td></tr>
+    <tr><td>Broadband access everywhere</td><td>50+ Mbps everywhere</td></tr>
+    <tr><td>Higher user mobility</td><td>High-speed train</td></tr>
+    <tr><td><strong>Massive Internet of Things</strong> (highlighted)</td><td>Sensor networks</td></tr>
+    <tr><td>Extreme real-time communications</td><td>Tactile Internet</td></tr>
+    <tr><td>Lifeline communications</td><td>Natural disaster</td></tr>
+    <tr><td><strong>Ultra-reliable communications</strong></td><td><strong>E-health services</strong> (highlighted)</td></tr>
+    <tr><td>Broadcast-like services</td><td>Broadcast services</td></tr>
+  </table></div>
+  <p class="key"><strong>“Hype/wishes need to be separated from reality, or likely nearer-term reality.”</strong></p>
+
+  <h3>The three 5G usage scenarios (ITU-R M.2083-0, 2015)</h3>
+  <p>The ITU “IMT-2020” triangle has three corners, with applications placed between them:</p>
+  <div class="grid2">
+    <div class="box"><b>eMBB: enhanced Mobile Broadband</b> (top)<br>Gigabytes in a second, 3D video and UHD screens, work and play in the cloud, augmented reality.</div>
+    <div class="box"><b>mMTC: massive Machine Type Communications</b> (bottom left)<br>Smart home/building, smart city (huge numbers of cheap, low-power, low-rate devices). Voice sits on the eMBB–mMTC edge.</div>
+    <div class="box"><b>URLLC: Ultra-Reliable and Low Latency Communications</b> (bottom right)<br>Industry automation, mission-critical applications, self-driving cars.</div>
+  </div>
+  <blockquote class="note">“Initial standards and launches have mostly focused on <strong>enhanced Mobile Broadband</strong>; 5G is expected to increasingly enable new business models and countless new use cases, in particular those of <strong>massive Machine Type Communications</strong> and <strong>Ultra-reliable and Low Latency Communications</strong>.”</blockquote>
+  <h3>Industry verticals</h3>
+  <p>From K. Schwab, “The Fourth Industrial Revolution”, World Economic Forum. 5G is aimed at: <strong>Manufacturing, Construction, Transport, Health, Smart communities, Education, Tourism, Agriculture, Finance.</strong></p>
+</section>
+
+<section id="5gradio">
+  <h2>On to 5G: radio</h2>
+  <p class="slides">Slide 70</p>
+  <ul>
+    <li><strong>Goal:</strong> a <strong>10× increase in peak bitrate</strong>, a <strong>10× decrease in latency</strong>, and a <strong>100× increase in traffic capacity</strong> over 4G.</li>
+    <li><strong>5G NR (New Radio):</strong>
+      <ul>
+        <li><strong>Two frequency bands:</strong> <strong>FR1 (450 MHz–6 GHz)</strong> and <strong>FR2 (24 GHz–52 GHz)</strong>, the <em>millimetre-wave</em> frequencies.</li>
+        <li><strong>Not backwards-compatible with 4G.</strong></li>
+        <li><strong>MIMO:</strong> multiple directional antennas (beamforming).</li>
+      </ul></li>
+    <li><strong>Millimetre-wave frequencies:</strong> <strong>much higher data rates, but over shorter distances</strong>. This is the \((fd)^2\) path-loss law again, plus mmWave is easily blocked by walls, foliage and even hands.
+      <ul>
+        <li><strong>Pico-cells:</strong> cell diameters of <strong>10–100 m</strong>.</li>
+        <li>A <strong>massive, dense deployment of new base stations is required</strong>.</li>
+      </ul></li>
+  </ul>
+  <p>Why mmWave gives more rate <span class="tag">extra</span>: Shannon capacity \(C = B\log_2(1+\text{SNR})\) grows linearly with bandwidth \(B\). Low bands are crowded (see the <a href="#spectrum">spectrum chart</a>), but at 24–52 GHz there are hundreds of MHz of free, contiguous spectrum.</p>
+</section>
+
+<section id="5garch">
+  <h2>On to 5G: SDN-like architecture</h2>
+  <p class="slides">Slide 71</p>
+  <div class="grid2">
+    <div class="box"><b>4G mobile core: “boxes and protocols”</b>
+      <p style="margin:4px 0">Fixed physical boxes (S-GW, P-GW, MME, HSS), each joined by its own protocol stack:</p>
+      <ul>
+        <li>data plane: <code>GTP-U/UDP/IP</code> tunnels (base station ↔ S-GW ↔ P-GW)</li>
+        <li>control plane: <code>GTP-C/UDP/IP</code> (MME ↔ S-GW), <code>S1-AP/SCTP/IP</code> (base station ↔ MME), <code>Diameter/SCTP/IP</code> (MME ↔ HSS)</li>
+      </ul></div>
+    <div class="box"><b>5G: microservice-like architecture</b>
+      <p style="margin:4px 0">The “Mobile Core” is a set of software functions (running in data centers) that talk over a shared service bus. The base station connects via <strong>N2</strong> (control) and <strong>N3</strong> (user data).</p></div>
+  </div>
+  <p>The 5G core functions named on the slide, with short descriptions <span class="tag">extra</span>:</p>
+  <div class="tscroll"><table>
+    <tr><th>Function</th><th>Role</th><th>Rough 4G analogue</th></tr>
+    <tr><td><strong>AMF</strong>: Access &amp; Mobility Management Function</td><td>Connection/registration, mobility, reachability</td><td>MME (mobility part)</td></tr>
+    <tr><td><strong>SMF</strong>: Session Management Function</td><td>Sets up and manages sessions, assigns IP addresses, controls the UPF</td><td>MME session part + S-GW/P-GW control</td></tr>
+    <tr><td><strong>UPF</strong>: User Plane Function</td><td>Forwards the actual user packets (the data plane), linked to the Internet</td><td>S-GW + P-GW data plane</td></tr>
+    <tr><td><strong>AUSF</strong>: Authentication Server Function</td><td>Authentication</td><td>part of HSS/MME</td></tr>
+    <tr><td><strong>UDM</strong>: Unified Data Management</td><td>Subscriber data and credentials</td><td>HSS</td></tr>
+    <tr><td><strong>UDR</strong>: Unified Data Repository</td><td>Database behind UDM/PCF</td><td>HSS storage</td></tr>
+    <tr><td><strong>UDSF</strong>: Unstructured Data Storage Function</td><td>Stores state for other functions, so they can be stateless</td><td>(new)</td></tr>
+    <tr><td><strong>PCF</strong>: Policy Control Function</td><td>Policy, QoS and charging rules</td><td>PCRF</td></tr>
+    <tr><td><strong>NRF</strong>: NF Repository Function</td><td>Service discovery: “where is the SMF?”</td><td>(new, microservice registry)</td></tr>
+    <tr><td><strong>NEF</strong>: Network Exposure Function</td><td>Exposes network capabilities to outside apps</td><td>(new)</td></tr>
+    <tr><td><strong>NSSF</strong>: Network Slice Selection Function</td><td>Picks the network slice (a virtual end-to-end network, e.g. one for URLLC and one for eMBB)</td><td>(new)</td></tr>
+  </table></div>
+  <div class="key">The big idea: the 4G core is a set of dedicated appliances wired together with special protocols. The 5G core is <strong>cloud software</strong>: control and user planes are cleanly separated (SDN-style), and functions can be scaled, placed and upgraded independently.</div>
+</section>
+
+<section id="5gplanes">
+  <h2>Functional elements; control plane; user plane</h2>
+  <p class="slides">Slides 72, 73, 74</p>
+  <h3>Functional elements: communication, computation, data</h3>
+  <p>From the edges inward, the slide shows:</p>
+  <ul>
+    <li><strong>UE</strong>: phones, cars, laptops.</li>
+    <li><strong>RAN</strong> (Radio Access Network): towers, each attached to a <strong>Far Edge DC</strong> (a small data center close to the radios).</li>
+    <li><strong>Edge DC</strong>: hosts the <strong>Mobile Core</strong>. “User control, Mobile Core implemented in ‘edge’ data center (DC).”</li>
+    <li><strong>Core DC</strong>: in the <strong>Global Core</strong> between operators.</li>
+    <li>Everything from the UE to the Edge DC is the <strong>Edge Network</strong> of <strong>Operator A</strong> (left) or <strong>Operator B</strong> (right). The Global Core connects them.</li>
+  </ul>
+  <h3>Control plane: resource control at three timescales</h3>
+  <div class="tscroll"><table>
+    <tr><th>Timescale</th><th>Where it runs (red loops in the figure)</th><th>Examples <span class="tag">extra</span></th></tr>
+    <tr><td><strong>Real-time (&lt; ms)</strong></td><td>Tight loop between UE, RAN and Far Edge DC</td><td>Radio scheduling: which UE gets which resource block in this 1 ms</td></tr>
+    <tr><td><strong>Near real-time (&gt; ms)</strong></td><td>UE ↔ Edge DC / Mobile Core within one operator</td><td>Handover decisions, session setup</td></tr>
+    <tr><td><strong>Non real-time (≫ ms)</strong></td><td>Across operators via the Core DC</td><td>Roaming authorization, policy, planning, analytics</td></tr>
+  </table></div>
+  <p>The closer to the radio, the faster a decision must be, so it is computed closer to the edge.</p>
+  <h3>User plane: resources as used by users (applications)</h3>
+  <ul>
+    <li><strong>“Local breakout”:</strong> traffic leaves at the Far Edge DC and is served right there (e.g., edge computing for AR or cars). Lowest latency.</li>
+    <li><strong>Within one operator:</strong> traffic goes up to the operator’s Edge DC / Mobile Core and back.</li>
+    <li><strong>Multi-operator end-to-end edge/core:</strong> traffic crosses Operator A’s edge, the Global Core, and Operator B’s edge.</li>
+    <li><strong>Edge/core:</strong> traffic goes from the edge to services in the core.</li>
+  </ul>
+</section>
+
+<section id="beyond5g">
+  <h2>On beyond 5G?</h2>
+  <p class="slides">Slide 75</p>
+  <ul>
+    <li><strong>“6G” is not obviously next.</strong> “NextG” and “Beyond 5G” are heard more often than “6G”.</li>
+    <li><strong>5G is on an evolutionary path (like the Internet):</strong>
+      <ul>
+        <li><strong>Agility:</strong> cloud technologies (SDN) mean new features can be <strong>introduced rapidly and deployed continuously</strong>, the way software is updated, instead of waiting for a new hardware generation.</li>
+        <li><strong>Customization:</strong> change can be introduced <strong>bottom-up</strong>, e.g. by enterprises and edge cloud partners with <strong>Private 5G</strong>:
+          <ul><li>No need to wait for standardization.</li><li>No need to reach agreement among all incumbent stakeholders.</li></ul></li>
+      </ul></li>
+  </ul>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 6 · Mobility</h2>
+
+<section id="whatmob">
+  <h2>What is mobility?</h2>
+  <p class="slides">Slides 7-77, 7-78</p>
+  <p>Mobility is a <strong>spectrum, from the network’s perspective</strong>:</p>
+  <div class="mobbar"></div>
+  <div style="display:flex;justify-content:space-between;max-width:720px;font-size:12.5px;color:var(--muted)"><span>no mobility</span><span>high mobility</span></div>
+  <div class="mobrow" style="margin-top:6px">
+    <div>Device moves between networks, but <strong>powers down while moving</strong>.</div>
+    <div>Device moves <strong>within the same AP</strong> in one provider network.</div>
+    <div class="hi">Device moves <strong>among APs</strong> in one provider network.</div>
+    <div class="hi">Device moves <strong>among multiple provider networks</strong>, while <strong>maintaining ongoing connections</strong>.</div>
+  </div>
+  <p><em>“We’re interested in these!”</em> — the two right-hand (shaded) cases. The left cases are easy: get a new IP with DHCP, or nothing changes at all.</p>
+  <h3>The mobility challenge</h3>
+  <p>If a device moves from one network to another (the figure shows a client moving from <strong>Verizon</strong> to <strong>AT&amp;T</strong>, both attached to the public Internet, along with a content-provider/datacenter network):</p>
+  <ul><li><strong>How will the “network” know to forward packets to the <em>new</em> network?</strong></li></ul>
+</section>
+
+<section id="approaches">
+  <h2>Mobility approaches</h2>
+  <p class="slides">Slides 7-79, 7-80</p>
+  <h3>Approach 1: let the network (routers) handle it</h3>
+  <ul>
+    <li>Routers <strong>advertise the well-known name, address</strong> (e.g., the permanent 32-bit IP address) <strong>or number</strong> (e.g., cell #) <strong>of the visiting mobile node</strong> via the usual routing table exchange.</li>
+    <li>Internet routing could do this already <em>with no changes!</em> Routing tables would indicate where each mobile is located via <strong>longest prefix match</strong>: a /32 route for the mobile beats its home network’s /16.</li>
+  </ul>
+  <p class="note"><b>✗ Not scalable to billions of mobiles</b>Every router in the world would need a routing entry per mobile device, updated each time it moves. Routing tables, which are aggregated precisely to <em>avoid</em> per-host entries, would explode.</p>
+  <h3>Approach 2: let the end-systems handle it (functionality at the “edge”)</h3>
+  <ul>
+    <li><strong><em>Indirect routing:</em></strong> communication from the correspondent to the mobile <strong>goes through the home network</strong>, then is <strong>forwarded to the remote mobile</strong>.</li>
+    <li><strong><em>Direct routing:</em></strong> the correspondent <strong>gets the foreign address</strong> of the mobile and <strong>sends directly to the mobile</strong>.</li>
+  </ul>
+</section>
+
+<section id="home">
+  <h2>The idea of a “home”</h2>
+  <p class="slides">Slides 7-81 to 7-84</p>
+  <h3>Contacting a mobile friend</h3>
+  <p>Consider a friend who frequently changes location (“I wonder where Alice moved to?”). How do you find them?</p>
+  <ul><li>Search all phone books?</li><li>Expect them to let you know where they are?</li><li>Call their parents?</li><li>Facebook!</li></ul>
+  <p><strong>The importance of having a “home”:</strong></p>
+  <ul>
+    <li>a <strong>definitive source of information</strong> about you;</li>
+    <li>a <strong>place where people can find out where you are</strong>.</li>
+  </ul>
+  <p>Calling the parents is the home-network approach: there is one fixed place that always knows your current location.</p>
+
+  <h3>Home network vs visited network: 4G/5G</h3>
+  <p>The figure (also slide 7-66, “Global cellular network: a network of IP networks”) shows a phone with a SIM. In its <strong>home mobile carrier network</strong> (with the Home Subscriber Server and P-GW) it is “in home network”. It can also be <strong>roaming in a visited network</strong> (a <strong>visited mobile carrier network</strong> with its own P-GW). Both networks connect via the <strong>public Internet and inter-carrier IPX</strong>.</p>
+  <ul>
+    <li><strong>Home network:</strong> your (paid) <strong>service plan</strong> with a cellular provider, e.g. Verizon or Orange.
+      <ul><li>The <strong>home network HSS stores identity and services info</strong>, used both while you are in the home network and while you are roaming.</li></ul></li>
+    <li><strong>Visited network:</strong> any network other than your home network.
+      <ul><li>It has a <strong>service agreement</strong> with other networks to provide access to visiting mobiles.</li></ul></li>
+    <li><strong>SIM card:</strong> global identity info, including the home network.</li>
+    <li><strong>All IP:</strong> carriers <strong>interconnect with each other and the public Internet at exchange points</strong>. <strong>Legacy 2G and 3G</strong> are not all-IP and are handled otherwise.</li>
+  </ul>
+
+  <h3>Home network vs visited network: ISP/WiFi</h3>
+  <ul>
+    <li>With ISP/WiFi there is <strong>no notion of a global “home”</strong>.</li>
+    <li><strong>Credentials from the ISP</strong> (e.g., username and password) are stored on the device or with the user. Each network has an <strong>authentication access server</strong> you attach through.</li>
+    <li>ISPs may have a national or international presence.</li>
+    <li><strong>Different networks need different credentials</strong>.
+      <ul>
+        <li>Some exceptions exist, e.g. <strong>eduroam</strong>, where your university login works at any participating institution worldwide.</li>
+        <li>Architectures exist (<strong>Mobile IP</strong>) for 4G-like mobility, <strong>but they are not used</strong>.</li>
+      </ul></li>
+  </ul>
+
+  <h3>Generic home/visited setup (used in the next slides)</h3>
+  <figure>
+  <svg viewBox="0 0 600 300" role="img" aria-label="Home network, visited network, correspondent">
+    <ellipse cx="140" cy="95" rx="130" ry="80" fill="var(--c1)" opacity=".1" stroke="var(--c1)"/>
+    <ellipse cx="460" cy="95" rx="130" ry="80" fill="var(--c3)" opacity=".1" stroke="var(--c3)"/>
+    <ellipse cx="300" cy="190" rx="85" ry="35" fill="var(--muted)" opacity=".1" stroke="var(--muted)"/>
+    <ellipse cx="300" cy="265" rx="70" ry="28" fill="var(--c4)" opacity=".1" stroke="var(--c4)"/>
+    <text x="60" y="35" font-size="13" font-weight="600">Home Network</text><text x="60" y="50" font-size="11" class="muted">e.g., 128.119/16</text>
+    <text x="420" y="35" font-size="13" font-weight="600">Visited Network</text><text x="420" y="50" font-size="11" class="muted">e.g., 79.129/16</text>
+    <text x="40" y="78" font-size="11">Permanent IP: 128.119.40.186</text>
+    <text x="40" y="92" font-size="11">IMSI 78:4f:43:98:d9:27</text>
+    <text x="40" y="118" font-size="11">Mobility manager</text>
+    <text x="170" y="118" font-size="11">Home Subscriber Server</text>
+    <text x="160" y="160" font-size="11">Home gateway</text>
+    <text x="390" y="78" font-size="11">📱 NAT IP: 10.0.0.99</text>
+    <text x="390" y="92" font-size="11">IMSI 78:4f:43:98:d9:27</text>
+    <text x="470" y="118" font-size="11">Mobility manager</text>
+    <text x="390" y="160" font-size="11">Visited network gateway</text>
+    <text x="300" y="194" font-size="11" text-anchor="middle">public or private Internet</text>
+    <text x="300" y="269" font-size="12" text-anchor="middle">Correspondent</text>
+  </svg>
+  <figcaption>The mobile has a permanent home IP (128.119.40.186) and a permanent identity (IMSI). In the visited network it gets a local, possibly NAT’d, address (10.0.0.99). Each network has a <em>mobility manager</em> and a gateway. The home network also has the HSS. The correspondent is whoever wants to talk to the mobile.</figcaption>
+  </figure>
+</section>
+
+<section id="registration">
+  <h2>Registration: home needs to know where you are!</h2>
+  <p class="slides">Slide 7-85</p>
+  <ol>
+    <li>The <strong>mobile <em>associates</em> with the visited mobility manager</strong>.</li>
+    <li>The <strong>visited mobility manager <em>registers</em> the mobile’s location with the home HSS</strong>.</li>
+  </ol>
+  <p><strong>End result:</strong></p>
+  <ul>
+    <li>the <strong>visited mobility manager knows about the mobile</strong>;</li>
+    <li>the <strong>home HSS knows the location of the mobile</strong>.</li>
+  </ul>
+  <p>This is the “call the parents” step: the home now always has an up-to-date answer to “where is this device?”.</p>
+</section>
+
+<section id="indirect">
+  <h2>Mobility with indirect routing</h2>
+  <p class="slides">Slides 7-86, 7-87</p>
+  <figure>
+  <svg viewBox="0 0 600 290" role="img" aria-label="Indirect routing triangle">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--c2)"/></marker></defs>
+    <ellipse cx="130" cy="80" rx="115" ry="60" fill="var(--c1)" opacity=".1" stroke="var(--c1)"/>
+    <ellipse cx="470" cy="80" rx="115" ry="60" fill="var(--c3)" opacity=".1" stroke="var(--c3)"/>
+    <ellipse cx="300" cy="240" rx="75" ry="32" fill="var(--c4)" opacity=".1" stroke="var(--c4)"/>
+    <text x="70" y="45" font-size="12" font-weight="600">Home network</text><text x="420" y="45" font-size="12" font-weight="600">Visited network</text>
+    <rect x="175" y="85" width="60" height="26" rx="5" fill="var(--surface)" stroke="var(--fg)"/><text x="205" y="102" font-size="11" text-anchor="middle">home gw</text>
+    <rect x="365" y="85" width="60" height="26" rx="5" fill="var(--surface)" stroke="var(--fg)"/><text x="395" y="102" font-size="11" text-anchor="middle">visited gw</text>
+    <text x="500" y="90" font-size="20">📱</text>
+    <text x="300" y="244" font-size="12" text-anchor="middle">Correspondent</text>
+    <line x1="280" y1="212" x2="212" y2="114" stroke="var(--c2)" stroke-width="2" marker-end="url(#a2)"/><text x="215" y="170" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">1</text>
+    <line x1="237" y1="92" x2="362" y2="92" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#a2)"/><text x="295" y="84" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">2</text><text x="275" y="122" font-size="10.5" class="muted">tunnel</text>
+    <line x1="427" y1="96" x2="495" y2="88" stroke="var(--c2)" stroke-width="2" marker-end="url(#a2)"/><text x="455" y="80" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">3</text>
+    <line x1="380" y1="113" x2="322" y2="210" stroke="var(--c5)" stroke-width="2" marker-end="url(#a2)"/><text x="360" y="170" font-size="13" font-weight="700" fill="var(--c5)" style="fill:var(--c5)">4b</text>
+    <path d="M365 104 Q300 130 237 104" fill="none" stroke="var(--c5)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="295" y="142" font-size="13" font-weight="700" fill="var(--c5)" style="fill:var(--c5)">4a</text>
+  </svg>
+  </figure>
+  <ol>
+    <li>The <strong>correspondent uses the <em>home</em> address</strong> as the datagram’s destination address. It doesn’t know or care that the mobile moved.</li>
+    <li>The <strong>home gateway receives the datagram and forwards (tunnels) it to the remote gateway</strong>. It encapsulates the whole datagram inside a new one addressed to the visited gateway.</li>
+    <li>The <strong>visited gateway router forwards it to the mobile</strong> (de-encapsulating it).</li>
+    <li>The visited gateway router <strong>forwards the reply to the correspondent</strong> either <strong>via the home network (4a)</strong> or <strong>directly (4b)</strong>.</li>
+  </ol>
+  <h3>Comments</h3>
+  <ul>
+    <li><strong>Triangle routing:</strong> correspondent → home → mobile, a detour.
+      <ul><li>It is <strong>inefficient when the correspondent and the mobile are in the same network</strong>. Two people sitting in the same café in Tokyo would have all their packets routed via the home network in, say, New York and back.</li></ul></li>
+    <li><strong>The mobile moving among visited networks is transparent to the correspondent!</strong>
+      <ul>
+        <li>The mobile registers in the new visited network.</li>
+        <li>The new visited network registers with the home HSS.</li>
+        <li>Datagrams continue to be forwarded from the home network to the mobile in the new network.</li>
+        <li><em>Ongoing (e.g., TCP) connections between the correspondent and the mobile can be maintained!</em> The correspondent only ever sees the permanent home address, so the TCP 4-tuple never changes.</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section id="direct">
+  <h2>Mobility with direct routing</h2>
+  <p class="slides">Slides 7-88, 7-89</p>
+  <figure>
+  <svg viewBox="0 0 600 290" role="img" aria-label="Direct routing">
+    <ellipse cx="130" cy="80" rx="115" ry="60" fill="var(--c1)" opacity=".1" stroke="var(--c1)"/>
+    <ellipse cx="470" cy="80" rx="115" ry="60" fill="var(--c3)" opacity=".1" stroke="var(--c3)"/>
+    <ellipse cx="300" cy="240" rx="75" ry="32" fill="var(--c4)" opacity=".1" stroke="var(--c4)"/>
+    <text x="70" y="45" font-size="12" font-weight="600">Home network</text><text x="420" y="45" font-size="12" font-weight="600">Visited network</text>
+    <rect x="160" y="85" width="80" height="26" rx="5" fill="var(--surface)" stroke="var(--fg)"/><text x="200" y="102" font-size="11" text-anchor="middle">Home HSS</text>
+    <rect x="365" y="85" width="60" height="26" rx="5" fill="var(--surface)" stroke="var(--fg)"/><text x="395" y="102" font-size="11" text-anchor="middle">visited gw</text>
+    <text x="500" y="90" font-size="20">📱</text>
+    <text x="300" y="244" font-size="12" text-anchor="middle">Correspondent</text>
+    <line x1="270" y1="212" x2="205" y2="115" stroke="var(--c2)" stroke-width="2" marker-end="url(#a2)"/><text x="215" y="172" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">1</text>
+    <line x1="215" y1="115" x2="282" y2="210" stroke="var(--c2)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a2)"/><text x="258" y="150" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">2</text>
+    <line x1="325" y1="212" x2="390" y2="115" stroke="var(--c2)" stroke-width="2" marker-end="url(#a2)"/><text x="365" y="172" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">3</text>
+    <line x1="427" y1="96" x2="495" y2="88" stroke="var(--c2)" stroke-width="2" marker-end="url(#a2)"/><text x="455" y="80" font-size="13" font-weight="700" fill="var(--c2)" style="fill:var(--c2)">4</text>
+  </svg>
+  </figure>
+  <ol>
+    <li>The <strong>correspondent contacts the <em>home</em> HSS</strong>,</li>
+    <li>and <strong>gets the mobile’s visited network</strong> (address).</li>
+    <li>The <strong>correspondent addresses the datagram to the visited network address</strong>.</li>
+    <li>The <strong>visited gateway router forwards it to the mobile</strong>.</li>
+  </ol>
+  <h3>Comments</h3>
+  <ul>
+    <li><strong>Overcomes the triangle-routing inefficiencies.</strong></li>
+    <li>It is <strong>non-transparent to the correspondent</strong>: the correspondent <strong>must get the care-of address from the home agent</strong>. The correspondent’s software has to be mobility-aware.</li>
+    <li><strong>What if the mobile changes visited network?</strong>
+      <ul><li>This <strong>can be handled, but with additional complexity</strong>. For example, the first visited network can act as an “anchor” that forwards to the new one, or the correspondent must be told the new address.</li></ul></li>
+  </ul>
+  <div class="tscroll"><table>
+    <tr><th></th><th>Indirect routing</th><th>Direct routing</th></tr>
+    <tr><td>Path</td><td>Triangle via home (inefficient)</td><td>Direct (efficient)</td></tr>
+    <tr><td>Correspondent</td><td>Unaware, uses home address</td><td>Must query the home for the care-of address</td></tr>
+    <tr><td>Mobile changes visited net mid-session</td><td>Easy: just re-register with home</td><td>Harder: extra machinery needed</td></tr>
+    <tr><td>Used by</td><td>4G/5G (home P-GW tunnelling), Mobile IP</td><td>—</td></tr>
+  </table></div>
+  <p class="note">Slides 7-91 to 7-95 (“Mobility in 4G networks”: the four mobility tasks, configuring LTE control-plane elements and data-plane tunnels, and handover between base stations) are LTE technical details and are skipped per your request. In one line: 4G implements <em>indirect routing</em>, with the S-GW → home P-GW tunnel playing the role of the home-to-visited tunnel.</p>
+</section>
+
+<section id="mobileip">
+  <h2>Mobile IP</h2>
+  <p class="slides">Slide 7-96</p>
+  <ul>
+    <li>The <strong>Mobile IP architecture was standardized ~20 years ago</strong> [RFC 5944].
+      <ul>
+        <li>That was <strong>long before ubiquitous smartphones</strong> and 4G support for Internet protocols.</li>
+        <li>It <strong>did not see wide deployment or use</strong>.</li>
+        <li>Perhaps <strong>WiFi for Internet and 2G/3G phones for voice were “good enough”</strong> at the time.</li>
+      </ul></li>
+    <li><strong>Mobile IP architecture:</strong>
+      <ul>
+        <li><strong>Indirect routing</strong> to the node (via the home network) <strong>using tunnels</strong>.</li>
+        <li><strong>Mobile IP home agent:</strong> combines the roles of the 4G <strong>HSS</strong> and the <strong>home P-GW</strong>.</li>
+        <li><strong>Mobile IP foreign agent:</strong> combines the roles of the 4G <strong>MME</strong> and the <strong>S-GW</strong>.</li>
+        <li>Protocols for <strong>agent discovery</strong> in the visited network, and for <strong>registration of the visited location</strong> in the home network, via <strong>ICMP extensions</strong>.</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section id="higher">
+  <h2>Wireless and mobility: impact on higher-layer protocols</h2>
+  <p class="slides">Slide 7-97</p>
+  <ul>
+    <li><strong>Logically, the impact should be minimal…</strong>
+      <ul>
+        <li>The <strong>best-effort service model remains unchanged</strong>.</li>
+        <li><strong>TCP and UDP can (and do) run over wireless and mobile links.</strong></li>
+      </ul></li>
+    <li><strong>…but performance-wise:</strong>
+      <ul>
+        <li><strong>Packet loss and delay</strong> due to <strong>bit errors</strong> (discarded packets, and delays for link-layer retransmissions), and <strong>handover loss</strong>.</li>
+        <li><strong>TCP interprets loss as congestion</strong> and will <strong>decrease its congestion window unnecessarily</strong>. On a wireless link, a loss is often just a corrupted frame, not a full router queue, so halving cwnd wastes capacity.</li>
+        <li><strong>Delay impairments</strong> for real-time traffic.</li>
+        <li><strong>Bandwidth is a scarce resource</strong> on wireless links.</li>
+      </ul></li>
+  </ul>
+  <p>Common fixes <span class="tag">extra</span>: local recovery (link-layer ARQ, which is exactly why 802.11 ACKs and retransmits), making the TCP sender aware of wireless links, or split-connection proxies that terminate TCP at the base station.</p>
+</section>
+
+<section id="summary">
+  <h2>Chapter 7 summary</h2>
+  <p class="slides">Slide 7-98</p>
+  <div class="grid2">
+    <div class="box"><b>Wireless</b><ul><li>Wireless links and network characteristics</li><li>WiFi: 802.11 wireless LANs</li><li>Cellular networks: 4G and 5G</li></ul></div>
+    <div class="box"><b>Mobility</b><ul><li>Mobility management: principles</li><li>Mobility management: practice (4G/5G networks, Mobile IP)</li><li>Mobility: impact on higher-layer protocols</li></ul></div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<h2 class="part">Part 7 · The blackboard photo</h2>
+
+<section id="blackboard">
+  <h2>Blackboard notes explained (<code>some_slide.jpg</code>)</h2>
+  <img class="photo" src="some_slide.jpg" alt="Classroom blackboard with notes on WiFi channels, link aggregation, transceivers, LLDP, fat-tree, sFlow/NetFlow">
+  <p>The board has two halves. The left half ties back to WiFi (this chapter). The right half is about practical <strong>data-center / enterprise switching</strong>: how real networks are built and monitored. Each item is explained below. Where the handwriting is ambiguous, I say so.</p>
+
+  <h3>Left board</h3>
+  <div class="board"><b>“INTEROP”</b>
+  Most likely <strong>Interop</strong> (e.g. Interop Tokyo), the big networking trade show. Its showpiece is <strong>ShowNet</strong>, a live network built on-site from many vendors’ equipment specifically to demonstrate <strong>interoperability</strong>: that a switch from vendor X, a router from Y and optics from Z actually work together using standard protocols. The rest of the board reads like a tour of the things you would see there.</div>
+  <div class="board"><b>“11n / ac”, “2.4G”, “5GHz”, “13”</b>
+  <ul>
+    <li><strong>802.11n</strong> (WiFi 4) works in both <strong>2.4 GHz and 5 GHz</strong>. <strong>802.11ac</strong> (WiFi 5) is 5 GHz only. See the <a href="#standards">standards table</a>.</li>
+    <li><strong>13</strong>: the number of 2.4 GHz channels available outside the US (channels 1–13, centres 5 MHz apart). See the <a href="#channels">channels figure</a>.</li>
+  </ul></div>
+  <div class="board"><b>The overlapping humps along an f axis</b>
+  A row of bell-shaped curves overlapping each other along a frequency axis. It shows two things at once:
+  <ul>
+    <li><strong>Overlapping 2.4 GHz channels</strong>: each channel is ~20 MHz wide but they are spaced 5 MHz apart, so they overlap and only 1/6/11 are clean.</li>
+    <li>It is also the classic <strong>OFDM</strong> picture: subcarriers whose spectra overlap but are orthogonal (each peak sits on the others’ zeros). See <a href="#ofdm">OFDM 2/3</a>.</li>
+  </ul></div>
+  <div class="board"><b>“sFlow”, “NetFlow”</b>
+  Two standard ways for switches and routers to <strong>export traffic statistics</strong> to a collector, so operators can see who is talking to whom and how much:
+  <ul>
+    <li><strong>NetFlow</strong> (originally Cisco; standardized as IPFIX): the router keeps a <em>flow cache</em> keyed by the 5-tuple (src IP, dst IP, src port, dst port, protocol). It counts packets and bytes per flow and exports a <em>flow record</em> when the flow ends or times out.</li>
+    <li><strong>sFlow</strong>: <em>statistical sampling</em>. The switch takes 1 in N packets, copies the packet header, and sends it to the collector along with periodic interface counters. It is cheap enough to do in switch hardware at line rate on every port.</li>
+  </ul>
+  Used for traffic monitoring, capacity planning, anomaly and DDoS detection, and billing.</div>
+
+  <h3>Right board</h3>
+  <div class="board"><b>“How they work? How they help?”</b>
+  The framing question for each technology on this half of the board: understand its mechanism, and what problem it solves.</div>
+
+  <div class="board"><b>“Link Aggregation”: SW1 ⇉ SW2, “10G ×4” → “40G ×1”</b>
+  <figure style="margin:8px 0">
+  <svg viewBox="0 0 560 170" role="img" aria-label="Link aggregation: four 10G links bundled into one logical 40G link">
+    <rect x="30" y="50" width="80" height="60" rx="6" fill="var(--surface)" stroke="var(--fg)"/><text x="70" y="85" font-size="14" text-anchor="middle">SW1</text>
+    <rect x="300" y="50" width="80" height="60" rx="6" fill="var(--surface)" stroke="var(--fg)"/><text x="340" y="85" font-size="14" text-anchor="middle">SW2</text>
+    <g stroke="var(--c1)" stroke-width="2.5"><line x1="110" y1="62" x2="300" y2="62"/><line x1="110" y1="74" x2="300" y2="74"/><line x1="110" y1="86" x2="300" y2="86"/><line x1="110" y1="98" x2="300" y2="98"/></g>
+    <ellipse cx="205" cy="80" rx="14" ry="32" fill="none" stroke="var(--c2)" stroke-width="2"/>
+    <text x="205" y="130" font-size="13" text-anchor="middle">4 × 10G physical links</text>
+    <text x="205" y="148" font-size="12" text-anchor="middle" fill="var(--c2)" style="fill:var(--c2)">bundled = one logical 40G link (LAG)</text>
+    <text x="400" y="74" font-size="12">each member: 10G</text><text x="400" y="92" font-size="12">bundle: 40G</text>
+  </svg>
+  </figure>
+  <ul>
+    <li><strong>What:</strong> several parallel physical links between the same two switches (here <strong>4 × 10 Gb/s</strong>) are bundled into <strong>one logical link</strong> (“<strong>40G ×1</strong>”). Standard: IEEE 802.3ad / 802.1AX, negotiated with <strong>LACP</strong> (Link Aggregation Control Protocol). Also called a <strong>LAG</strong>, port-channel, or bond.</li>
+    <li>The board also draws <strong>S1 — S2 with a single 40G link</strong>. The point of comparison is that 4×10G aggregated behaves like one 40G pipe.</li>
+    <li><strong>How it works:</strong> the switch <strong>hashes</strong> each frame’s header fields (MACs, IPs, ports) to choose a member link. All packets of one flow take the same link, so there is no reordering.</li>
+    <li><strong>How it helps:</strong> (1) <strong>more aggregate bandwidth</strong> using cheaper ports; (2) <strong>redundancy</strong>: if one member fails, traffic shifts to the others and the logical link stays up; (3) <strong>no spanning-tree blocking</strong>: STP would otherwise disable 3 of the 4 parallel links to break the loop, but a LAG looks like one link, so all 4 are used.</li>
+    <li><strong>Caveat:</strong> a <em>single</em> flow is still capped at 10G (one member link). A true single 40G link would let one flow reach 40G.</li>
+  </ul>
+  The “10G / <s>40G</s>” scribble near SW2 is a correction: each member link is 10G, not 40G.</div>
+
+  <div class="board"><b>Switch with “Vacant slots?” and “Transceiver”</b>
+  The drawing is a switch front panel: a long row of ports plus a small group of empty cages.
+  <ul>
+    <li>Those empty <strong>slots</strong> are for <strong>pluggable transceivers</strong>: <strong>SFP</strong> (1G), <strong>SFP+</strong> (10G), <strong>QSFP+</strong> (40G), <strong>QSFP28</strong> (100G), and so on. The switch only provides the electrical interface. You plug in a transceiver module matching the medium you need (multimode fibre, single-mode fibre for km distances, or copper/DAC).</li>
+    <li><strong>How it helps:</strong> one switch model can serve short in-rack links and long inter-building links just by changing optics. You pay for optics only when you populate a slot. A failed optic is swapped without replacing the switch.</li>
+    <li>Link to the LAG drawing <span class="tag">extra</span>: a QSFP+ 40G port is internally <strong>4 lanes × 10G</strong>, and with a “breakout” cable it can serve as 4 separate 10G links. That is another way “10G×4” and “40G×1” relate.</li>
+  </ul></div>
+
+  <div class="board"><b>“LLDP”, “show LLDP”, a switch with devices below it (circled)</b>
+  <ul>
+    <li><strong>LLDP = Link Layer Discovery Protocol</strong> (IEEE 802.1AB). Vendor-neutral; Cisco’s proprietary equivalent is CDP.</li>
+    <li><strong>How it works:</strong> every LLDP-enabled device periodically (e.g. every 30 s) sends a small Ethernet frame out of <em>each</em> port to a reserved multicast MAC (01:80:C2:00:00:0E). The frame is never forwarded beyond the neighbour. It carries TLVs: chassis ID, <strong>port ID</strong>, system name, system capabilities (bridge/router/phone), and management address. Each device stores what it hears from its neighbours.</li>
+    <li><strong><code>show lldp neighbors</code></strong>: the CLI command on a switch that lists, for each local port, which device and which port is on the other end. The circled sketch is one switch discovering the devices connected beneath it.</li>
+    <li><strong>How it helps:</strong> automatic <strong>topology discovery</strong>. You can verify cabling (“is port 12 really connected to server-7?”) and draw network maps automatically. With many vendors on one network (Interop!), it is a common language for discovery.</li>
+  </ul></div>
+
+  <div class="board"><b>Side list: “SNMP”, “LAG”, “ToR”, “DCN”</b>
+  A small list of acronyms on the far right. The second and third look struck through or underlined, possibly ticked off as discussed; my reading is <em>SNMP, LAG, ToR, DCN</em>.
+  <ul>
+    <li><strong>SNMP</strong> (Simple Network Management Protocol): the standard way a management station reads (and sets) device variables, organized in a MIB: interface counters, CPU, and also the LLDP neighbour table. Monitoring tools poll switches via SNMP, and devices can push alerts (“traps”).</li>
+    <li><strong>LAG</strong>: Link Aggregation Group, explained above.</li>
+    <li><strong>ToR</strong> (Top-of-Rack) switch: the switch at the top of each server rack, connecting the ~20–40 servers in that rack and uplinking to the aggregation/spine layer. It is the “edge” layer of a data-center network.</li>
+    <li><strong>DCN</strong>: Data Center Network.</li>
+  </ul></div>
+
+  <div class="board"><b>“K-FAT Tree”, “P4 (?)”, “SDN”</b>
+  <figure style="margin:8px 0">
+  <svg viewBox="-80 0 680 255" role="img" aria-label="k=4 fat-tree topology">
+    <line x1="150" y1="35" x2="50" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="150" y1="35" x2="195" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="150" y1="35" x2="340" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="150" y1="35" x2="485" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="250" y1="35" x2="50" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="250" y1="35" x2="195" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="250" y1="35" x2="340" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="250" y1="35" x2="485" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="350" y1="35" x2="120" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="350" y1="35" x2="265" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="350" y1="35" x2="410" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="350" y1="35" x2="555" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="450" y1="35" x2="120" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="450" y1="35" x2="265" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="450" y1="35" x2="410" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="450" y1="35" x2="555" y2="110" stroke="var(--muted)" opacity=".7"/>
+<line x1="50" y1="110" x2="50" y2="170" stroke="var(--c1)"/>
+<line x1="50" y1="110" x2="120" y2="170" stroke="var(--c1)"/>
+<line x1="120" y1="110" x2="50" y2="170" stroke="var(--c1)"/>
+<line x1="120" y1="110" x2="120" y2="170" stroke="var(--c1)"/>
+<line x1="50" y1="170" x2="35" y2="215" stroke="var(--c3)"/>
+<line x1="50" y1="170" x2="65" y2="215" stroke="var(--c3)"/>
+<line x1="120" y1="170" x2="105" y2="215" stroke="var(--c3)"/>
+<line x1="120" y1="170" x2="135" y2="215" stroke="var(--c3)"/>
+<line x1="195" y1="110" x2="195" y2="170" stroke="var(--c1)"/>
+<line x1="195" y1="110" x2="265" y2="170" stroke="var(--c1)"/>
+<line x1="265" y1="110" x2="195" y2="170" stroke="var(--c1)"/>
+<line x1="265" y1="110" x2="265" y2="170" stroke="var(--c1)"/>
+<line x1="195" y1="170" x2="180" y2="215" stroke="var(--c3)"/>
+<line x1="195" y1="170" x2="210" y2="215" stroke="var(--c3)"/>
+<line x1="265" y1="170" x2="250" y2="215" stroke="var(--c3)"/>
+<line x1="265" y1="170" x2="280" y2="215" stroke="var(--c3)"/>
+<line x1="340" y1="110" x2="340" y2="170" stroke="var(--c1)"/>
+<line x1="340" y1="110" x2="410" y2="170" stroke="var(--c1)"/>
+<line x1="410" y1="110" x2="340" y2="170" stroke="var(--c1)"/>
+<line x1="410" y1="110" x2="410" y2="170" stroke="var(--c1)"/>
+<line x1="340" y1="170" x2="325" y2="215" stroke="var(--c3)"/>
+<line x1="340" y1="170" x2="355" y2="215" stroke="var(--c3)"/>
+<line x1="410" y1="170" x2="395" y2="215" stroke="var(--c3)"/>
+<line x1="410" y1="170" x2="425" y2="215" stroke="var(--c3)"/>
+<line x1="485" y1="110" x2="485" y2="170" stroke="var(--c1)"/>
+<line x1="485" y1="110" x2="555" y2="170" stroke="var(--c1)"/>
+<line x1="555" y1="110" x2="485" y2="170" stroke="var(--c1)"/>
+<line x1="555" y1="110" x2="555" y2="170" stroke="var(--c1)"/>
+<line x1="485" y1="170" x2="470" y2="215" stroke="var(--c3)"/>
+<line x1="485" y1="170" x2="500" y2="215" stroke="var(--c3)"/>
+<line x1="555" y1="170" x2="540" y2="215" stroke="var(--c3)"/>
+<line x1="555" y1="170" x2="570" y2="215" stroke="var(--c3)"/>
+<rect x="29" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="59" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="99" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="129" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="174" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="204" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="244" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="274" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="319" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="349" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="389" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="419" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="464" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="494" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="534" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="564" y="215" width="12" height="12" fill="var(--c3)"/>
+<rect x="134" y="26" width="32" height="18" rx="3" fill="var(--c2)"/>
+<rect x="234" y="26" width="32" height="18" rx="3" fill="var(--c2)"/>
+<rect x="334" y="26" width="32" height="18" rx="3" fill="var(--c2)"/>
+<rect x="434" y="26" width="32" height="18" rx="3" fill="var(--c2)"/>
+<rect x="34" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="104" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="34" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="104" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="15" y="92" width="140" height="146" rx="8" fill="none" stroke="var(--border)" stroke-dasharray="4 3"/>
+<text x="85" y="248" font-size="11" text-anchor="middle">Pod 0</text>
+<rect x="179" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="249" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="179" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="249" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="160" y="92" width="140" height="146" rx="8" fill="none" stroke="var(--border)" stroke-dasharray="4 3"/>
+<text x="230" y="248" font-size="11" text-anchor="middle">Pod 1</text>
+<rect x="324" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="394" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="324" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="394" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="305" y="92" width="140" height="146" rx="8" fill="none" stroke="var(--border)" stroke-dasharray="4 3"/>
+<text x="375" y="248" font-size="11" text-anchor="middle">Pod 2</text>
+<rect x="469" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="539" y="101" width="32" height="18" rx="3" fill="var(--c4)"/>
+<rect x="469" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="539" y="161" width="32" height="18" rx="3" fill="var(--c1)"/>
+<rect x="450" y="92" width="140" height="146" rx="8" fill="none" stroke="var(--border)" stroke-dasharray="4 3"/>
+<text x="520" y="248" font-size="11" text-anchor="middle">Pod 3</text>
+<text x="-75" y="39" font-size="11">core</text><text x="-75" y="114" font-size="11">aggregation</text><text x="-75" y="174" font-size="11">edge (ToR)</text><text x="-75" y="225" font-size="11">hosts</text>
+  </svg>
+  <figcaption>A k = 4 fat-tree: 4 pods, each with 2 aggregation and 2 edge (ToR) switches; (k/2)² = 4 core switches; k³/4 = 16 hosts.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>k-ary fat-tree</strong> (Al-Fares et al., SIGCOMM 2008): a data-center topology built entirely from identical cheap <strong>k-port switches</strong>.
+      <ul>
+        <li>There are <strong>k pods</strong>. Each pod has <strong>k/2 edge (ToR)</strong> and <strong>k/2 aggregation</strong> switches.</li>
+        <li>Each edge switch uses k/2 ports for hosts and k/2 ports up to the aggregation switches.</li>
+        <li>There are <strong>(k/2)² core</strong> switches, each connected to one aggregation switch in every pod.</li>
+        <li>It supports <strong>k³/4 hosts</strong>. For example, k = 48 gives 27,648 hosts.</li>
+      </ul></li>
+    <li><strong>How it helps:</strong> <strong>full bisection bandwidth</strong>. Any host can talk to any other at full line rate, because there are many equal-cost paths between pods (spread with ECMP hashing, the same hashing idea as LAG). You get this without expensive giant core routers, and a failed switch only removes some of the paths.</li>
+    <li>The word next to it looks like <strong>“P4”</strong> (the programmable data-plane language) but it is hard to read. Under <strong>SDN</strong>, the idea is that in such DCNs the forwarding is often controlled centrally by software. That ties back to the <a href="#5garch">5G SDN-like architecture</a> and the “agility” argument in <a href="#beyond5g">Beyond 5G</a>.</li>
+  </ul></div>
+</section>
+
+<p style="color:var(--muted);font-size:13px;margin-top:48px">Source slides: J.F. Kurose and K.W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th ed., Chapter 7 slides (v8.2), as adapted for the course. Items tagged <span class="tag">extra</span> are added background, not on the slides.</p>
+</main>
+</div>
+</body>
+</html>

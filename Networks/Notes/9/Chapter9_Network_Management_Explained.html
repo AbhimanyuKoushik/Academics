@@ -1,0 +1,1844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Management Explained</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --surface2:#f2f0ea; --text:#1d1d1b; --muted:#5f5d57; --line:#d9d6cd;
+  --accent:#1f5fae; --accent-soft:#e3edf9; --accent2:#a3431f; --accent2-soft:#f8e8e0;
+  --ok:#2c7a3f; --ok-soft:#e2f2e6; --warn:#9a6a00; --warn-soft:#fbf1d6;
+  --t:#1f5fae; --l:#2c7a3f; --v:#a3431f;
+  --code-bg:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --surface:#1e2024; --surface2:#26292e; --text:#e8e6e1; --muted:#a3a09a; --line:#3a3d43;
+    --accent:#7fb0f0; --accent-soft:#1f2c3d; --accent2:#f0a17f; --accent2-soft:#3a251c;
+    --ok:#7fcf92; --ok-soft:#1c3123; --warn:#e8c46a; --warn-soft:#352c14;
+    --t:#7fb0f0; --l:#7fcf92; --v:#f0a17f;
+    --code-bg:#23252a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171a; --surface:#1e2024; --surface2:#26292e; --text:#e8e6e1; --muted:#a3a09a; --line:#3a3d43;
+  --accent:#7fb0f0; --accent-soft:#1f2c3d; --accent2:#f0a17f; --accent2-soft:#3a251c;
+  --ok:#7fcf92; --ok-soft:#1c3123; --warn:#e8c46a; --warn-soft:#352c14;
+  --t:#7fb0f0; --l:#7fcf92; --v:#f0a17f;
+  --code-bg:#23252a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px 40px 20px;border-right:1px solid var(--line);font-size:13.5px}
+nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li{margin:1px 0}
+nav.toc a{color:var(--text);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--surface2)}
+nav.toc .part{margin-top:14px;font-weight:600;color:var(--accent);font-size:12.5px;padding-left:8px}
+main{padding:32px 48px 80px;min-width:0}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:12px}
+header.hero h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+header.hero p{color:var(--muted);margin:4px 0}
+.themebtn{float:right;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+h2.part-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:56px 0 0;padding-top:12px;border-top:2px solid var(--accent)}
+section{scroll-margin-top:16px}
+section > h2{font-size:25px;margin:40px 0 6px;line-height:1.3}
+section h3{font-size:19px;margin:26px 0 6px}
+section h4{font-size:16px;margin:18px 0 4px}
+.pg{display:inline-block;font-size:12px;font-weight:500;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+p{margin:10px 0}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+code,kbd,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;line-height:1.5}
+pre code{background:none;padding:0}
+.cmt{color:var(--muted)}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box.slide{border-left:4px solid var(--accent)}
+.box.slide .lbl, .box.extra .lbl, .box.note .lbl, .box.exam .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+.box.slide .lbl{color:var(--accent)}
+.box.extra{border-left:4px solid var(--ok);background:var(--ok-soft)}
+.box.extra .lbl{color:var(--ok)}
+.box.note{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box.note .lbl{color:var(--warn)}
+.box.exam{border-left:4px solid var(--accent2);background:var(--accent2-soft)}
+.box.exam .lbl{color:var(--accent2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:600}
+.tablewrap{overflow-x:auto}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{fill:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+svg .muted{fill:var(--muted)}
+svg .hl{fill:var(--accent);font-weight:700}
+svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+svg .ln{stroke:var(--line);stroke-width:1.5;fill:none}
+svg .lnd{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .lnhl{stroke:var(--accent);stroke-width:3;fill:none}
+svg .bx{fill:var(--surface2);stroke:var(--muted);stroke-width:1.2}
+svg .bxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .bxo{fill:var(--accent2-soft);stroke:var(--accent2);stroke-width:1.5}
+svg .bxg{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}
+svg .arr{stroke:var(--accent);stroke-width:2;fill:none}
+svg .arr2{stroke:var(--accent2);stroke-width:2;fill:none}
+svg .arrhead{fill:var(--accent)}
+svg .arrhead2{fill:var(--accent2)}
+svg .thr{stroke:var(--accent2);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+svg .curve{stroke:var(--accent);stroke-width:2.5;fill:none}
+.pdu{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 4px}
+.pdu div{border:1px solid var(--ok);background:var(--ok-soft);padding:6px 8px;font-size:13px;text-align:center;min-width:64px;flex:1 1 auto}
+.pdu div b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.pdu .hdr{background:var(--accent-soft);border-color:var(--accent)}
+.bytes{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.byte{border:2px solid;border-radius:6px;min-width:46px;text-align:center;padding:4px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.2;background:var(--surface)}
+.byte small{display:block;font-family:system-ui,sans-serif;font-size:10.5px;color:var(--muted)}
+.byte.T{border-color:var(--t)} .byte.L{border-color:var(--l)} .byte.V{border-color:var(--v)}
+.legend span{display:inline-block;margin-right:14px;font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mem{display:inline-block;margin:6px 18px 6px 0;vertical-align:top}
+.mem table{width:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.spectrum{display:grid;grid-template-columns:28px 1fr;gap:0 12px;margin:12px 0}
+.spectrum .bar{border-radius:14px;background:linear-gradient(var(--ok-soft),var(--accent2-soft));border:1px solid var(--line)}
+.spectrum ol{margin:0;padding-left:20px}
+.calc{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;margin:16px 0}
+.calc h4{margin:0 0 8px}
+.calc label{font-size:14px;margin-right:12px;display:inline-block;margin-bottom:6px}
+.calc input,.calc select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);max-width:100%}
+.calc input[type=text]{width:260px}
+.calc input[type=number]{width:110px}
+.calc .out{font-size:14.5px;margin-top:8px}
+.err{color:var(--accent2);font-size:14px}
+details{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px}
+.kv b{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:16px}
+  main{padding:20px 16px 60px}
+  .grid2{grid-template-columns:1fr}
+  header.hero h1{font-size:27px}
+  .calc input[type=text]{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#goals">0. Chapter goals &amp; roadmap</a></li>
+    <li class="part">Part A · Operating a real network</li>
+    <li><a href="#whatsup">1. "What's UP?" — symptoms</a></li>
+    <li><a href="#disrupted">2. Why networks get disrupted</a></li>
+    <li><a href="#trouble">3. Trouble? Layered diagnosis</a></li>
+    <li><a href="#longway">4. The long way before troubleshooting</a></li>
+    <li><a href="#tools">5. ping &amp; traceroute</a></li>
+    <li><a href="#visual">6. Visualization &amp; multi-point monitoring</a></li>
+    <li><a href="#granularity">7. Granularity of information</a></li>
+    <li><a href="#topology">8. Topology, service monitoring, alerts</a></li>
+    <li><a href="#spec">9. Spec, limitation &amp; planning</a></li>
+    <li><a href="#cost">10. Monitoring costs resources</a></li>
+    <li><a href="#whatknow">11. What do we want to know? Flows</a></li>
+    <li><a href="#temp">12. Temperature &amp; humidity</a></li>
+    <li><a href="#trends">13. Peaks, trends &amp; forecasting</a></li>
+    <li><a href="#intsum">14. Intermediate summary</a></li>
+    <li class="part">Part B · Internet management framework</li>
+    <li><a href="#whatis">15. What is network management?</a></li>
+    <li><a href="#infra">16. Management infrastructure</a></li>
+    <li><a href="#standards">17. Standards: CMIP vs SNMP</a></li>
+    <li><a href="#fourparts">18. SNMP: 4 key parts</a></li>
+    <li><a href="#smi">19. SMI &amp; data types</a></li>
+    <li><a href="#mib">20. MIB modules &amp; examples</a></li>
+    <li><a href="#udpmib">21. MIB example: UDP</a></li>
+    <li><a href="#naming">22. Naming: the OID tree</a></li>
+    <li><a href="#protocol">23. SNMP protocol, messages, formats</a></li>
+    <li><a href="#security">24. Security &amp; administration</a></li>
+    <li class="part">Part C · The presentation problem</li>
+    <li><a href="#presentation">25. Presentation problem</a></li>
+    <li><a href="#solutions">26. Three possible solutions</a></li>
+    <li><a href="#asn1">27. ASN.1, BER &amp; TLV</a></li>
+    <li><a href="#summary">28. Chapter summary</a></li>
+    <li><a href="#netconf">29. NETCONF + YANG</a></li>
+    <li class="part">Part D · SNMP hands-on</li>
+    <li><a href="#lab">30. Lab topology</a></li>
+    <li><a href="#labgoal">31. What SNMP monitors</a></li>
+    <li><a href="#cisco">32. SNMPv3 on Cisco</a></li>
+    <li><a href="#linux">33. SNMPv3 on Linux</a></li>
+    <li class="part">Part E · Board notes: flow monitoring</li>
+    <li><a href="#board">34. What was on the board</a></li>
+    <li><a href="#flooding">35. Flooding vs switching (and servicing)</a></li>
+    <li><a href="#mirror">36. Port mirroring &amp; packet capture</a></li>
+    <li><a href="#tuples">37. Flows: 5-tuple vs 2-tuple</a></li>
+    <li><a href="#features">38. Flow features</a></li>
+    <li><a href="#cic">39. CICFlowMeter</a></li>
+    <li><a href="#fml">40. Flow Meter Lite (SDN counters)</a></li>
+    <li><a href="#compare">41. Capture-based vs counter-based</a></li>
+    <li class="part">Wrap-up</li>
+    <li><a href="#errata">Slide typos &amp; inconsistencies</a></li>
+    <li><a href="#selftest">Self-test questions</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <button class="themebtn" id="themebtn" type="button">Toggle theme</button>
+  <h1>Chapter 9 — Network Management, explained</h1>
+  <p>A slide-by-slide walkthrough of <code>Chapter_9_V6.0.pdf</code> (58 pages; Kurose &amp; Ross slides plus the course's own operational-monitoring and SNMP hands-on slides).</p>
+  <p>Each section carries a <span class="pg">p. N</span> tag pointing at the PDF page it explains. Blue boxes restate what the slide says; <span style="color:var(--ok);font-weight:600">green "Beyond the slide"</span> boxes add the background you need to really understand it; <span style="color:var(--warn);font-weight:600">yellow</span> boxes flag slide errors or traps.</p>
+</header>
+
+<!-- ============ 0 ============ -->
+<section id="goals">
+<h2>0. Chapter goals and roadmap <span class="pg">p. 1–2, 28, 32, 44</span></h2>
+<p>Page 1 is the title slide (Kurose &amp; Ross, <em>Computer Networking: A Top-Down Approach</em>, 6th ed., 2012, with their usual note asking that the source be credited). Page 2 lists the goals:</p>
+<div class="box slide"><span class="lbl">Slide: chapter goals</span>
+<ul>
+<li><b>Introduction to network management</b> — the <em>motivation</em> (why we need it) and its <em>major components</em>.</li>
+<li><b>The Internet network-management framework</b>:
+  <ul><li><b>MIB</b> — Management Information Base (the data being managed)</li>
+  <li><b>SMI</b> — Structure of Management Information (the data-definition language used to describe MIB data)</li>
+  <li><b>SNMP</b> — Simple Network Management Protocol (the protocol that moves the data)</li>
+  <li><b>security and administration</b></li></ul></li>
+<li><b>Presentation services: ASN.1</b> — how data is described and encoded so that different machines interpret it identically.</li>
+</ul></div>
+<p>The PDF is really two lectures merged. <b>Part A (pages 3–27)</b> is a practical, operator's view: what breaks, how you notice, what you monitor, what monitoring costs, and how you use measurements for capacity planning. <b>Parts B–C (pages 28–53)</b> are the textbook's formal framework: SNMP, MIB, SMI, OIDs, ASN.1/BER, and a comparison with NETCONF/YANG. <b>Part D (pages 54–58)</b> is a lab: enabling SNMPv3 on a Cisco switch/router and a Linux server.</p>
+<p>The "Chapter 9 outline" slide appears three times (pages 28, 32, 44), each time highlighting where we are: (1) What is network management? (2) Internet-standard management framework — SMI, MIB, SNMP protocol operations and transport mappings, security and administration; (3) ASN.1 / the presentation problem.</p>
+</section>
+
+<h2 class="part-title">Part A — Operating a real network: monitoring, troubleshooting, planning</h2>
+
+<!-- ============ 1 ============ -->
+<section id="whatsup">
+<h2>1. "What's UP?" — what users actually report <span class="pg">p. 3</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li>Can't access Facebook · Can't access IITH web site · Can't receive an e-mail · Can't join VC session · Remote login to lab server fails · Paper download from IEEE fails · … · Can't share a file with PC in next room · … · Anyway, network is soooooo slow</li>
+<li>"Looks trouble, but no idea what's happening and who is on troubleshooting"</li>
+</ul></div>
+<p>The point of this slide: <b>users never report the cause; they report a symptom, in application terms.</b> Every complaint above names an application (web, email, video-conferencing, SSH, file sharing, a digital library), yet the underlying fault could be anywhere — DNS, a proxy, a firewall rule, a routing problem, a broken cable, a dead DHCP server, an overloaded server, or simply congestion.</p>
+<p>Notice how different the complaints are in <em>scope</em>, which is itself a clue:</p>
+<ul>
+<li><b>One external site fails</b> (Facebook) but others work → the problem is probably outside your network or specific to that site (its DNS, a filter, a peering problem).</li>
+<li><b>Internal site fails</b> (IITH web site) → the campus server, campus DNS, or campus routing.</li>
+<li><b>Can't share a file with the PC in the next room</b> → this traffic never leaves the local LAN, so it points to the local switch, VLAN configuration, host firewall, or the hosts themselves — not the Internet uplink.</li>
+<li><b>Paper download from IEEE fails</b> → often an access-control issue: IEEE grants access by the institution's IP range, so if traffic exits via the wrong path/proxy/NAT address, you're not recognized.</li>
+<li><b>"Network is slow"</b> → a performance problem, not a reachability problem: congestion, loss, a saturated link, a busy server, Wi-Fi contention.</li>
+</ul>
+<p>The last bullet — <em>"no idea what's happening and who is on troubleshooting"</em> — names two separate organisational failures: <b>lack of visibility</b> (no monitoring data) and <b>lack of ownership</b> (nobody knows who is responsible for responding). Both are what network management is meant to fix.</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="disrupted">
+<h2>2. Why networks get disrupted <span class="pg">p. 4–5</span></h2>
+<div class="box slide"><span class="lbl">Slide: "Network gets disrupted — Why?"</span>
+<ul>
+<li>Networking <b>software has bugs</b></li>
+<li>Networking <b>hardware has its life time</b></li>
+<li><b>People make mistakes</b></li>
+<li>Systems have an <b>upper limit of performance</b></li>
+<li><b>Bandwidth is limited</b> and not free of charge</li>
+<li>Network is always <b>exposed to attackers and malware</b></li>
+<li><b>Natural disasters</b> happen</li>
+<li><b>Infrastructures are not perfect</b></li>
+</ul></div>
+<p>Each reason in plain terms:</p>
+<ul>
+<li><b>Software bugs</b> — routers, switches and servers run complex OSes (IOS, Junos, Linux). Bugs cause crashes, memory leaks, wrong forwarding, protocol misbehaviour. Fix = upgrade/patch, which is itself risky.</li>
+<li><b>Hardware lifetime</b> — fans, power supplies, disks, optics and NICs wear out. Failure is a matter of <em>when</em>, so you need redundancy and monitoring of health indicators (temperature, error counters).</li>
+<li><b>Human error</b> — misconfiguration is one of the most common causes of outages: a wrong ACL, a typo in a route, the wrong VLAN on a port, unplugging the wrong cable.</li>
+<li><b>Performance limits</b> — every device has finite CPU, memory, forwarding rate, table sizes. Exceed them and it degrades or fails.</li>
+<li><b>Limited, paid-for bandwidth</b> — you cannot simply buy infinite capacity; links will sometimes saturate, so you must measure and plan.</li>
+<li><b>Attackers and malware</b> — DoS floods, worms scanning the network, compromised hosts.</li>
+<li><b>Natural disasters</b> — floods, earthquakes, lightning, fire, power outages cut links and sites.</li>
+<li><b>Imperfect infrastructure</b> — power, cooling, cabling, buildings, the upstream ISP: things outside your control.</li>
+</ul>
+
+<h3>The "what can go wrong" picture <span class="pg">p. 5</span></h3>
+<p>Page 5 is a single diagram of a campus network with fire/skull icons marking typical faults. Every label, with what it means, which layer it lives at, and how you'd spot it:</p>
+<div class="tablewrap"><table>
+<tr><th>Fault on the slide</th><th>What it means</th><th>Layer</th><th>Typical symptom / how detected</th></tr>
+<tr><td>Incomplete Firewall Setting</td><td>Firewall rules missing or wrong — either legitimate traffic is blocked or bad traffic is let in.</td><td>3–4 (–7)</td><td>Some services unreachable while ping works; or security incident.</td></tr>
+<tr><td>Bandwidth Saturation</td><td>The uplink (to the Internet cloud) is full; queues overflow.</td><td>1–3</td><td>High delay, loss, "network is slow"; interface counters near line rate.</td></tr>
+<tr><td>Broken NIC / H/W Fault</td><td>A failing network card or hardware component, e.g. on a server.</td><td>1–2</td><td>Link flaps, CRC/FCS errors, the host disappears.</td></tr>
+<tr><td>Mixed VLANs</td><td>Ports assigned to the wrong VLAN, or VLANs accidentally bridged together.</td><td>2</td><td>Hosts get addresses from the wrong subnet, can't reach their gateway, or see traffic they shouldn't.</td></tr>
+<tr><td>Server Overloaded</td><td>A server's CPU/memory/connections are exhausted.</td><td>7 (host)</td><td>Ping fine, but application slow or timing out.</td></tr>
+<tr><td>Too Many APs Close-by</td><td>Wi-Fi access points on overlapping channels interfere with each other (co-channel / adjacent-channel interference).</td><td>1–2 (wireless)</td><td>Poor Wi-Fi throughput even with strong signal.</td></tr>
+<tr><td>Important Protocol Filtered-out</td><td>A necessary protocol is blocked, e.g. ICMP (breaks Path-MTU discovery and ping), DNS, DHCP.</td><td>3–4</td><td>Strange partial failures: small pages load, large ones hang; names don't resolve.</td></tr>
+<tr><td>Link Down</td><td>A physical link has failed.</td><td>1</td><td>Interface status "down", routing reconverges, a part of the network unreachable.</td></tr>
+<tr><td>Routing Loop</td><td>Routers forward a packet to each other in a circle (usually due to misconfiguration or transient inconsistency).</td><td>3</td><td>Packets die when TTL expires; traceroute shows the same hops repeating.</td></tr>
+<tr><td>Too Many PCs on One AP</td><td>One access point serves too many clients; airtime is shared.</td><td>1–2</td><td>Each user gets a tiny share of throughput; association failures.</td></tr>
+<tr><td>No DHCP?</td><td>DHCP server down/unreachable, or address pool exhausted.</td><td>3/7</td><td>Host has no IP or a 169.254.x.x link-local address.</td></tr>
+<tr><td>Black Hole AP</td><td>An AP that accepts associations but doesn't forward traffic (e.g. its uplink is dead, or it's a rogue AP). Traffic goes in and vanishes — a "black hole".</td><td>2</td><td>Wi-Fi shows "connected" but nothing works.</td></tr>
+<tr><td>L2 Loop and Broadcast Storm</td><td>Two switch ports connected in a loop without Spanning Tree Protocol. Broadcast frames circulate forever (Ethernet frames have no TTL) and multiply.</td><td>2</td><td>Entire LAN collapses; switch CPUs at 100 %; link LEDs solid.</td></tr>
+</table></div>
+<p>Take-away: <b>the same user complaint ("I can't get online") can come from any of these</b>. Diagnosis needs a method — which is the next slide.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="trouble">
+<h2>3. Trouble? — asking the right questions, layer by layer <span class="pg">p. 6</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li>What is happening? · Where does the trouble happen? · Why and how does it happen? · Since when did it happen?</li>
+<li>"Can't access to Google":
+<ul><li>Is your proxy setting correct?</li><li>Is TCP connection to proxy established?</li><li>Can your PC reach proxy?</li><li>Can proxy reach Facebook?</li><li>Does your PC have an appropriate IP address?</li><li>Are your PC really connected to LAN?</li></ul></li>
+<li>A coloured stack on the right: Application · Transport · Network · Link · Physical layer.</li>
+</ul></div>
+<h3>The four questions</h3>
+<ul>
+<li><b>What</b> is happening — precisely characterise the symptom (fails completely? slow? intermittent? for everyone or one user?).</li>
+<li><b>Where</b> — localise: which host, link, device, segment, or external party.</li>
+<li><b>Why and how</b> — the root cause and the mechanism.</li>
+<li><b>Since when</b> — the start time. This is very powerful: correlate it with changes (a config push, a software upgrade, a new device, a storm). It is only answerable if you have <em>historical monitoring data</em>, which motivates everything in the rest of Part A.</li>
+</ul>
+<h3>The checklist is the protocol stack</h3>
+<p>The six sub-questions are deliberately ordered from the top of the stack downward, and each maps to a layer of the coloured stack on the slide:</p>
+<div class="tablewrap"><table>
+<tr><th>Question</th><th>Layer</th><th>How you'd check it</th></tr>
+<tr><td>Is your proxy setting correct?</td><td>Application</td><td>Browser/OS proxy configuration.</td></tr>
+<tr><td>Is TCP connection to the proxy established?</td><td>Transport</td><td><code>telnet proxy 3128</code>, <code>nc -vz</code>, <code>ss -t</code>; does the three-way handshake complete?</td></tr>
+<tr><td>Can your PC reach the proxy?</td><td>Network</td><td><code>ping proxy</code>, <code>traceroute proxy</code>.</td></tr>
+<tr><td>Can the proxy reach the site?</td><td>Network (beyond you)</td><td>Test from the proxy itself, or check its logs.</td></tr>
+<tr><td>Does your PC have an appropriate IP address?</td><td>Network (configuration)</td><td><code>ip addr</code> / <code>ipconfig</code>; right subnet, gateway, DNS?</td></tr>
+<tr><td>Is your PC really connected to the LAN?</td><td>Link / Physical</td><td>Link LED, <code>ip link</code>, Wi-Fi association, cable.</td></tr>
+</table></div>
+<div class="box extra"><span class="lbl">Beyond the slide: top-down vs bottom-up</span>
+<p>You can walk the stack in either direction. <b>Bottom-up</b> (cable → IP address → ping gateway → ping proxy → TCP → app) is systematic and never skips a broken foundation. <b>Top-down</b> (as the slide lists) starts from the symptom and stops as soon as something works — e.g. if a TCP connection to the proxy succeeds, everything below it must be fine and you need not check the cable. A common shortcut is "divide and conquer": test the middle (ping the gateway) first, then go up or down depending on the result.</p>
+</div>
+<div class="box note"><span class="lbl">Slide slip</span>The heading says "Can't access to Google" but a bullet asks "Can proxy reach <em>Facebook</em>?" — the target site is just whichever site is failing.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="longway">
+<h2>4. The long way before troubleshooting <span class="pg">p. 7</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>Plan service and population</li><li>Estimate required resource with appropriate capacity margin</li><li>Design and implement networks</li><li>Monitor service and network</li><li>Know the normal situation</li><li><b>Distinguish anomalies</b> (Here we know a trouble!!)</li></ul>
+(picture: a long empty road into the mountains)</div>
+<p>The road picture is the message: <b>you can only recognise "trouble" at the end of a long road of preparation.</b> Each step depends on the one before it:</p>
+<ol>
+<li><b>Plan service and population</b> — what services you will offer (web, email, Wi-Fi, VoIP) and to how many users.</li>
+<li><b>Estimate required resources with a capacity margin</b> — bandwidth, number of ports/APs, server capacity, with headroom for peaks and growth (never plan to 100 %).</li>
+<li><b>Design and implement</b> — topology, addressing, VLANs, redundancy, then build it.</li>
+<li><b>Monitor service and network</b> — continuously collect measurements.</li>
+<li><b>Know the normal situation</b> — establish a <em>baseline</em>: normal traffic per hour of day, normal CPU load, normal error rate. </li>
+<li><b>Distinguish anomalies</b> — only against a baseline can you say "this is abnormal". 5 % CPU might be normal for one router and a red flag for another; 800 Mb/s at 2 pm on Monday may be normal while 800 Mb/s at 3 am Sunday is suspicious.</li>
+</ol>
+<p>So troubleshooting doesn't start when the phone rings; it starts at design time.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="tools">
+<h2>5. Very basic troubleshooting tools: ping and traceroute <span class="pg">p. 8</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li><b>ping</b> — Does a packet reach the destination and come back? How long is the RTT (Round-Trip Time)?</li>
+<li><b>traceroute</b> — Which path does a packet take toward the destination? Where does it take a long time to pass through? Helps to detect a routing loop.</li>
+</ul></div>
+<h3>ping</h3>
+<p><code>ping</code> sends an <b>ICMP Echo Request</b> (ICMP type 8) to the destination; a live host answers with an <b>ICMP Echo Reply</b> (type 0). The sender timestamps each request, so it measures:</p>
+<ul>
+<li><b>Reachability</b> — did a reply come back at all? (both the forward and the return path work)</li>
+<li><b>RTT</b> — time from sending the request to receiving the reply:
+\[ \text{RTT} = t_{\text{reply received}} - t_{\text{request sent}} \]
+which is the sum of propagation, transmission, queueing and processing delays in <em>both</em> directions.</li>
+<li><b>Loss</b> — fraction of requests without a reply.</li>
+<li><b>Variation</b> — min/avg/max/mdev of the RTTs, a first look at jitter.</li>
+</ul>
+<pre><code>$ ping -c 4 192.0.2.10
+64 bytes from 192.0.2.10: icmp_seq=1 ttl=57 time=12.4 ms
+64 bytes from 192.0.2.10: icmp_seq=2 ttl=57 time=12.1 ms
+64 bytes from 192.0.2.10: icmp_seq=3 ttl=57 time=35.8 ms   <span class="cmt">&lt;- queueing somewhere</span>
+64 bytes from 192.0.2.10: icmp_seq=4 ttl=57 time=12.3 ms
+4 packets transmitted, 4 received, 0% packet loss
+rtt min/avg/max/mdev = 12.1/18.2/35.8/10.2 ms</code></pre>
+<p class="cmt" style="font-size:13px">(Illustrative output using a documentation address.)</p>
+<div class="box note"><span class="lbl">Caveat</span>"No reply" does not prove the host is down: many firewalls drop ICMP (this is the "Important Protocol Filtered-out" case from page 5). Conversely, a ping reply only proves the IP stack is alive, not that the web server on it works — which is why later slides talk about <em>service</em> monitoring.</div>
+<h3>traceroute</h3>
+<p>traceroute exploits the IP <b>TTL</b> (Time-To-Live) field. Every router decrements TTL by 1; when it hits 0 the router discards the packet and returns an <b>ICMP Time Exceeded</b> (type 11) message, revealing its own address.</p>
+<ol>
+<li>Send probes with TTL = 1 → the 1st router replies "time exceeded" → you learn hop 1 and its RTT.</li>
+<li>TTL = 2 → hop 2 replies. And so on.</li>
+<li>When the probe finally reaches the destination, it answers differently (Linux's traceroute sends UDP to an unused high port → <b>ICMP Port Unreachable</b>; Windows <code>tracert</code> uses ICMP Echo → <b>Echo Reply</b>). That ends the trace.</li>
+</ol>
+<p>Usually 3 probes are sent per TTL, so you see 3 RTTs per hop. This answers the slide's three questions:</p>
+<ul>
+<li><b>Which path?</b> — the list of routers.</li>
+<li><b>Where does it take a long time?</b> — the hop where RTT jumps and <em>stays</em> high for all later hops is where delay is added (e.g. a congested link or a long-haul/undersea link).</li>
+<li><b>Routing loop detection</b> — in a loop, the same addresses repeat in a cycle until the maximum TTL (30 by default):</li>
+</ul>
+<pre><code> 5  198.51.100.1   8.1 ms
+ 6  198.51.100.9   9.0 ms
+ 7  198.51.100.1  10.2 ms   <span class="cmt">&lt;- back to hop 5's router</span>
+ 8  198.51.100.9  11.0 ms
+ 9  198.51.100.1  12.3 ms   <span class="cmt">... repeats until TTL 30: routing loop</span></code></pre>
+<div class="box extra"><span class="lbl">Beyond the slide: reading traceroute correctly</span>
+<ul>
+<li>A single hop with high RTT but normal RTT on later hops is <em>not</em> a problem — routers deprioritise generating ICMP replies (control-plane) compared with forwarding traffic (data-plane).</li>
+<li>The return path may differ from the forward path (asymmetric routing), so the RTT at hop k includes an unknown return route.</li>
+<li><code>* * *</code> means no reply within the timeout — maybe filtering, maybe loss.</li>
+</ul></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="visual">
+<h2>6. Why visualizing data matters; multi-point monitoring <span class="pg">p. 9–10</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 9: Why is visualizing data important?</span>
+"Network status at a glance!!" — screenshot: several terminal windows full of ping output (hard to read) being turned into one colour-coded status screen (green rows = OK, red markers = problems).</div>
+<p>One terminal of raw ping output is readable; twenty of them are not. A <b>visual dashboard</b> compresses the state of hundreds of targets into one screen so a human can instantly see <em>what</em> is wrong (a red cell) and <em>where</em> (which row). The eye is good at spotting the one colour that differs — the arrow on the slide shows many text windows collapsing into one coloured view.</p>
+<div class="box slide"><span class="lbl">Slide p. 10: Multi-point monitoring</span>
+<ul><li><b>Rough monitoring (wide and many)</b>: Reachability · Delay · Jitter</li><li>Then we go for more details</li></ul>
+Screenshot: <b>Pingman</b>, a tool that pings many targets from many points and colours the result; two red boxes highlight problem rows.</div>
+<p><b>Multi-point</b> means measuring from <em>several vantage points</em> to <em>many targets</em>. If target X is unreachable from every probe point, X (or its access link) is the problem; if it's unreachable only from one probe point, the problem is on that path. The approach is a two-stage funnel:</p>
+<ol><li><b>Rough, wide, cheap</b> monitoring of everything — just three metrics:
+<ul>
+<li><b>Reachability</b> — does it answer?</li>
+<li><b>Delay</b> — the RTT.</li>
+<li><b>Jitter</b> — the <em>variation</em> of delay between packets. Even if average delay is fine, high jitter hurts real-time traffic (VoIP, video calls) because packets arrive unevenly.</li>
+</ul></li>
+<li><b>Then zoom in</b> with expensive, detailed tools only where the rough view shows a problem.</li></ol>
+<div class="box extra"><span class="lbl">Beyond the slide: measuring jitter</span>
+<p>A simple definition is the mean absolute difference between consecutive delays: \( J = \frac{1}{N-1}\sum_{i=2}^{N} |d_i - d_{i-1}| \). RTP (RFC 3550) uses a running estimate: for consecutive packets \(i-1, i\) with send times \(S\) and receive times \(R\),</p>
+\[ D = (R_i - R_{i-1}) - (S_i - S_{i-1}), \qquad J \leftarrow J + \frac{|D| - J}{16}. \]
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="granularity">
+<h2>7. Granularity of information <span class="pg">p. 11</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+A double-headed arrow from <b>"Rough and Low Cost — Preliminary Survey"</b> (top) to <b>"Fine and High Cost — Deep Inspection"</b> (bottom), next to a list of questions ordered the same way.</div>
+<div class="spectrum">
+<div class="bar" aria-hidden="true"></div>
+<ol>
+<li><b>Is service available?</b> — yes/no from the user's view. Cheapest. <em>(rough, low cost)</em></li>
+<li><b>Is it reachable?</b> — ping.</li>
+<li><b>Is routing correct?</b> — traceroute, routing tables: is the path the intended one?</li>
+<li><b>Is topology correct?</b> — are links/devices connected as designed (no missing link, no unexpected loop)?</li>
+<li><b>Is quality fine?</b> — <b>RTT, jitter, packet loss</b> (from probes), then <b>throughput</b> (needs active bandwidth tests or interface counters; costlier, and a throughput test itself loads the network).</li>
+<li><b>Is the content of packets normal?</b> — deep packet inspection, full capture. Most expensive: needs capture hardware, huge storage, and has privacy implications. <em>(fine, high cost)</em></li>
+</ol>
+</div>
+<p>The rule: <b>the finer the information, the more it costs</b> (CPU, bandwidth, storage, people's time). So you run cheap checks everywhere all the time (preliminary survey), and use expensive deep inspection only selectively. This trade-off reappears in the intermediate summary.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="topology">
+<h2>8. Topology view, service monitoring and alerting <span class="pg">p. 12–14</span></h2>
+<h3>Understanding network topology <span class="pg">p. 12</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li><b>Overview to detail</b>: Not reachable? From where? Beyond where?</li><li><b>Scale of impact?</b></li><li><b>Why and where</b> it happened?</li><li><b>Identify problematic nodes</b></li></ul>
+Screenshot of <b>HP OpenView</b> (a commercial network-management platform): a map of nodes coloured green/yellow/red with a "Zoom" arrow into a sub-map. (Image credited to uni-magdeburg.de; "より引用" is Japanese for "quoted from".)</div>
+<p>A topology map overlays status on the network graph. That lets you reason <em>structurally</em>:</p>
+<ul>
+<li><b>Not reachable / from where / beyond where?</b> — If every node <em>beyond</em> a certain router is red but the router itself is green, the failure is the link just past it. One failed core device can turn 50 downstream nodes red; the map shows that the 50 are victims, not 50 separate faults.</li>
+<li><b>Scale of impact</b> — how many users/services sit behind the failure, which sets priority.</li>
+<li><b>Zoom</b> — start with the whole network (overview) and drill into a region/building/rack (detail). Same "rough → fine" principle as before.</li>
+<li><b>Identify problematic nodes</b> — the root-cause node(s) as opposed to symptoms.</li>
+</ul>
+<h3>Service monitoring <span class="pg">p. 13</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<b>Per layer, per protocol</b>: TCP + application protocol (ex. HTTP GET); ICMP. Screenshot: a Nagios service table (Host, Service, Status, Last Check, Duration, Attempt, Status Information) with services such as PING, FTP, POP3, HTTP, SMTP, Total Processes circled.</div>
+<p>Ping (ICMP) only says the host's IP stack is up. To know whether a <b>service</b> works you must speak its protocol:</p>
+<ul>
+<li><b>TCP check</b> — can a connection be opened on the service port (e.g. 25 for SMTP, 110 for POP3)?</li>
+<li><b>Application check</b> — actually perform a transaction: send an <code>HTTP GET</code> and verify a <code>200 OK</code> and maybe expected content; log in to POP3; send an SMTP <code>HELO</code>. The screenshot shows lines like "HTTP OK HTTP/1.1 200 OK – … bytes in 0.001 seconds".</li>
+<li><b>ICMP</b> — basic reachability, as in "PING OK – Packet loss = 0%, RTA = 0.34 ms" (RTA = round-trip average).</li>
+</ul>
+<p>"Per layer, per protocol" means checking each layer separately so a failure is localised: ping OK + TCP fails → service not listening/firewalled; TCP OK + HTTP fails → application broken.</p>
+<h3>Being alerted anywhere <span class="pg">p. 14</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>Know the outage of critical services <b>quickly</b></li><li>Need the <b>guideline who handles the alert</b></li></ul>
+Picture: a red "CRITICAL" row in the Nagios table triggers a message to an operator's phone: "Nagios Alert — XX Host unreachable. Critical!!"</div>
+<p>Monitoring is useless if nobody is looking at the screen at 3 am. Alerts (SMS, e-mail, push, phone call) push critical events to people. But alerting requires an <b>operational guideline</b>: who is on call, who gets which alert, how fast they must respond, how to escalate. This directly answers the "who is on troubleshooting?" question from page 3. (Too many alerts → people ignore them, so alerts should be reserved for things that really need a human.)</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="spec">
+<h2>9. Spec, limitation and planning <span class="pg">p. 15</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+"If you procure a backbone router, what kind of information should we carefully check?" — Packet processing performance · Backplane capacity · Power consumption · Heat emission · Dimension and weight. (Pictures of large chassis routers and a small 1U router.)</div>
+<div class="tablewrap"><table>
+<tr><th>Spec</th><th>What it means and why it matters</th></tr>
+<tr><td><b>Packet processing performance</b></td><td>How many packets per second (pps) the router can forward and with what features enabled (ACLs, QoS, NAT may lower it). Worst case is minimum-size packets: a 64-byte Ethernet frame occupies 84 bytes on the wire (with 8 B preamble + 12 B inter-frame gap), so a 1 Gb/s port at line rate is \( \frac{10^9}{84\times 8} \approx 1.488 \) Mpps. A router quoted only in Gb/s may fall far short in pps.</td></tr>
+<tr><td><b>Backplane capacity</b></td><td>The internal switching fabric bandwidth connecting line cards. To be non-blocking it must carry all ports at full rate simultaneously (e.g. 48 × 10 Gb/s full-duplex ⇒ 960 Gb/s). If the backplane is smaller than the sum of the ports, traffic between cards is throttled.</td></tr>
+<tr><td><b>Power consumption</b></td><td>Watts drawn — determines the electrical circuit, UPS size and running cost; big routers can draw kilowatts.</td></tr>
+<tr><td><b>Heat emission</b></td><td>Almost all power becomes heat (1 W ≈ 3.412 BTU/h). Your machine room's cooling must remove it, or equipment overheats (→ section 12).</td></tr>
+<tr><td><b>Dimension and weight</b></td><td>Rack units, depth, whether it fits through the door and in the rack, and floor load limits — a fully loaded chassis can weigh well over 100 kg.</td></tr>
+</table></div>
+<p>The broader lesson: <b>every device has limits, and they must be known at planning time</b>; the "systems have upper limit of performance" reason from page 4 is exactly this.</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="cost">
+<h2>10. Monitoring uses resources <span class="pg">p. 16</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>What is the cost of monitoring?
+<ul><li>Additional CPU load to equipment</li><li>Network bandwidth to transmit monitoring data</li><li>Disk space to store data</li><li>Additional HW and SW for monitoring purpose</li></ul></li></ul>
+Pictures: "Port Mirroring and Full Dump?" (a router copying traffic to a disk); "Monitoring target gets busy to answer queries" (a router on fire under a pile of queries); "Monitoring traffic causes congestion" (many servers sending monitoring data); and the question "How much disk space do we need for taking full dump of 100 Mbps link?"</div>
+<p>Monitoring is not free — it can even <em>cause</em> the problem it's looking for (an observer effect):</p>
+<ul>
+<li><b>CPU load on equipment</b> — every SNMP query is processed by the router's control-plane CPU. Polling thousands of objects every few seconds can make the target "busy to answer queries", and a busy CPU may then drop routing-protocol packets.</li>
+<li><b>Network bandwidth</b> — monitoring traffic shares links with user traffic; from many sources it can itself congest a link.</li>
+<li><b>Disk space</b> — logs and captures accumulate forever unless you plan retention.</li>
+<li><b>Extra HW/SW</b> — monitoring servers, capture appliances, taps, licences, and people to run them.</li>
+</ul>
+<p><b>Port mirroring</b> (Cisco calls it SPAN) makes a switch copy every frame of one port/VLAN to a monitoring port where a capture box records it. A <b>full dump</b> stores every byte. Answering the slide's question:</p>
+\[ 100\ \text{Mb/s} = \frac{100\times10^6}{8}\ \text{B/s} = 12.5\ \text{MB/s} \]
+\[ 12.5\ \text{MB/s} \times 3600\ \text{s} = 45\ \text{GB/hour}, \qquad 45 \times 24 = 1080\ \text{GB} \approx 1.08\ \text{TB/day} \]
+<p>That's for one direction at full load; a full-duplex link can carry 100 Mb/s each way, i.e. up to ≈ 2.16 TB/day, plus capture-file overhead (pcap adds a 16-byte record header per packet). A year of one direction is ≈ 394 TB. That is why full dumps are rarely kept for long — leading to the next slide.</p>
+<div class="calc" id="calc-dump">
+<h4>Calculator: full-dump storage</h4>
+<label>Link rate (Mb/s) <input type="number" id="dRate" value="100" min="0" step="any"></label>
+<label>Average utilisation (%) <input type="number" id="dUtil" value="100" min="0" max="100" step="any"></label>
+<label>Directions <select id="dDir"><option value="1">1 (one way)</option><option value="2">2 (full duplex)</option></select></label>
+<label>Days kept <input type="number" id="dDays" value="7" min="0" step="any"></label>
+<div class="out" id="dOut"></div>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="whatknow">
+<h2>11. Defining "what we want to know"; retention; flow-based monitoring <span class="pg">p. 17–19</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 17</span>
+<ul>
+<li><b>Total volume of traffic</b> — traffic counter on the interface (I/F) serves very well.</li>
+<li><b>Trend of network flow</b> — sampling (1 packet out of 100, for example) is enough; depends on traffic volume.</li>
+<li><b>Distribution of protocols</b> — first 128 [bytes] of the entire packet is enough.</li>
+<li>We can know a lot without storing huge packet-capture data; at the same time we need packet capture for some purposes — R&amp;D, security, troubleshooting, etc.</li>
+</ul>
+Picture: a router feeding a disk; a full bar (full capture) vs a mostly empty dashed bar (sampled/truncated).</div>
+<p>The idea: <b>decide the question first, then collect the minimum data that answers it.</b></p>
+<ul>
+<li><b>"How much traffic?"</b> → you don't need packets at all. Every interface keeps byte and packet <em>counters</em> (readable via SNMP: <code>ifInOctets</code>/<code>ifHCInOctets</code>). Read the counter every 5 minutes; the rate is
+\[ \text{rate} = \frac{8\,(C_{t_2} - C_{t_1})}{t_2 - t_1}\ \text{bits/s}. \]
+That's a few bytes per interface per interval.</li>
+<li><b>"What is the trend / who is talking to whom?"</b> → statistical <b>sampling</b>: look at 1 packet in N. With enough packets the sample is statistically representative (law of large numbers). How small N can be "depends on the traffic volume": on a busy link 1/1000 still gives plenty of samples; on a quiet one you need a higher rate.</li>
+<li><b>"Which protocols/apps?"</b> → only the <b>headers</b> are needed. The first ~128 bytes contain Ethernet + IP + TCP/UDP headers (and often the start of the application header), so payload need not be stored (this is "snap length" truncation, e.g. <code>tcpdump -s 128</code>).</li>
+<li><b>Full capture</b> is still needed for research, security forensics (what exactly did the attacker send?), and deep troubleshooting of protocol bugs — but targeted and time-limited.</li>
+</ul>
+<div class="box extra"><span class="lbl">Worked comparison</span>
+<p>100 Mb/s link, average packet 800 B ⇒ \( 12.5\times10^6/800 = 15\,625 \) packets/s. Sampling 1/100 and keeping 128 B per sampled packet: \( 156.25 \times 128 = 20\ \text{kB/s} \approx 1.73\ \text{GB/day} \) — versus 1080 GB/day for a full dump, a ~600× saving.</p></div>
+
+<h3>Some questions <span class="pg">p. 18</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>Which data are we going to keep?</li><li>How fast does its size grow? (slide: "glow")</li><li>How long do we keep that data?</li><li>Need to watch carefully — tcpdump data, Squid log, HTTP access log, …</li></ul></div>
+<p>This is <b>data-retention planning</b>:</p>
+<ul>
+<li><b>Which data</b> — counters, flow records, logs, full captures? Each has a different size/usefulness ratio.</li>
+<li><b>Growth rate</b> — storage needed = growth rate × retention period. Logs grow with traffic, which itself grows (section 13).</li>
+<li><b>Retention period</b> — set by operational need (compare with last month), legal requirements (some laws require keeping access logs) and privacy (some data must be deleted).</li>
+<li>The examples are the big offenders: <b>tcpdump</b> captures (full packets), <b>Squid</b> logs (a web proxy cache logs every URL requested by every user), <b>HTTP access logs</b> (every request to a web server). They contain personal data and silently fill disks — a full disk can crash the logging server itself.</li>
+</ul>
+
+<h3>Flow-based monitoring <span class="pg">p. 19</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<b>Sampling</b>: statistically analyse the traffic trend · capture 1 out of N packets, only headers · <b>sFlow / NetFlow</b>. Screenshot: a stacked traffic graph per application with a table of protocols (HTTP, SSH, DNS, …) and their volumes.</div>
+<p>A <b>flow</b> is a set of packets sharing the same key — classically the 5-tuple (src IP, dst IP, src port, dst port, protocol). Flow monitoring summarises traffic per flow instead of storing packets:</p>
+<ul>
+<li><b>NetFlow</b> (Cisco; standardised as IPFIX) — the router keeps a flow cache and exports one record per flow (start/end time, bytes, packets, 5-tuple) to a collector. "Sampled NetFlow" builds flows from 1 in N packets to save router CPU.</li>
+<li><b>sFlow</b> — the switch samples 1 in N packets, copies their headers (e.g. the first 128 B) plus interface counters, and sends them immediately to a collector, which does the statistics.</li>
+</ul>
+<p>The collector then produces "top talkers", per-application breakdowns, and trend graphs like the screenshot — enough to answer "who/what is using the bandwidth" at a tiny fraction of full-capture cost.</p>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="temp">
+<h2>12. Temperature and humidity <span class="pg">p. 20</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>Check CPU temperature using <b>SNMP</b></li><li>Put a <b>thermometer on top of the rack</b></li><li>Monitor with <b>infra-red sensors</b></li></ul>
+Pictures: a thermal (IR) image of a rack, colour scale 28 °C (blue) to 42 °C (red) with hot spots; graphs "POD Rack Temperature" and "POD Rack Humidity" over several days; the question "Which way we go?"</div>
+<p>Network management is not only about packets — the physical environment matters. Too hot ⇒ hardware throttles, fails early or shuts down; too humid ⇒ condensation/corrosion; too dry ⇒ static discharge. The slide offers three ways to measure, and "Which way we go?" asks you to weigh them:</p>
+<div class="tablewrap"><table>
+<tr><th>Method</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>CPU/chassis temperature via SNMP</td><td>No extra hardware; most devices have internal sensors exposed in their MIB (e.g. ENTITY-SENSOR-MIB or vendor MIBs); fits your existing SNMP monitoring.</td><td>Measures the device's inside, not the room; only covers SNMP-capable devices.</td></tr>
+<tr><td>Thermometer (and hygrometer) on top of the rack</td><td>Cheap; measures the air environment; also gives humidity (the POD graphs).</td><td>A single point — misses hot spots lower in the rack; needs its own network-connected sensor.</td></tr>
+<tr><td>Infra-red (thermal) sensors/camera</td><td>Shows the whole spatial temperature distribution; finds hot spots (the red blobs) and blocked airflow.</td><td>Expensive; usually a periodic survey rather than continuous monitoring.</td></tr>
+</table></div>
+<p>In practice you combine them: SNMP for continuous per-device data, a few rack sensors for the room, and an occasional IR survey.</p>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="trends">
+<h2>13. Peaks, trends, and estimating the future <span class="pg">p. 21–26</span></h2>
+<h3>Knowing peaks and trends <span class="pg">p. 21</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li><b>Daily observation</b> — when is the network busiest?</li><li><b>Weekly observation</b> — on what kind of day is it vacant and busy?</li><li><b>Long-term observation</b> — is the network demand increasing? How much?</li></ul>
+Three MRTG-style traffic graphs (bits/s, green = inbound, blue line = outbound): a daily graph with "Peak of Office Hour" circled; a weekly graph with "Holiday" and "Weekend" circled (low traffic); a yearly graph with an arrow showing growth.</div>
+<p>Measuring the same quantity at three time scales answers three different questions:</p>
+<ul>
+<li><b>Daily</b> — the diurnal cycle. On an office/campus network traffic rises in the morning, peaks during office hours, falls at night. The peak hour determines how big links must be.</li>
+<li><b>Weekly</b> — weekdays vs weekends/holidays. Low-traffic periods are when you schedule maintenance (upgrades, reboots).</li>
+<li><b>Long-term</b> — the trend line (the arrow) tells you whether demand grows and how fast — the input to capacity planning.</li>
+</ul>
+<div class="box extra"><span class="lbl">Beyond the slide: how such graphs are made</span>
+<p>Tools like MRTG/Cacti poll interface octet counters via SNMP every 5 min, compute rates, and store them in a round-robin database that keeps fine resolution for recent data and averages for older data (5-min for a day, 30-min for a week, 2-h for a month, 1-day for a year) — so storage stays constant. That's why the yearly graph is labelled "1 day average": short peaks get smoothed away at long time scales.</p></div>
+
+<h3>Traffic growth in an IX <span class="pg">p. 22</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li><b>IX: Internet Exchange = core of the Internet</b></li><li>Application breakthrough, infrastructure breakthrough</li></ul>
+Graph: total traffic at JPIX (Japan Internet Exchange) from 2000 to 2007 rising from near 0 to ~110 Gb/s, accelerating; a red arrow shows the steepening trend.</div>
+<p>An <b>Internet Exchange (IX/IXP)</b> is a facility where many ISPs and networks interconnect and exchange traffic directly (peering), so its total traffic is a good barometer of the Internet as a whole. The curve isn't a straight line — it bends upward (roughly exponential), and its steep phases correspond to <b>breakthroughs</b>:</p>
+<ul>
+<li><b>Application breakthroughs</b> — a new popular application (P2P file sharing, video streaming) suddenly multiplies per-user traffic.</li>
+<li><b>Infrastructure breakthroughs</b> — faster access technology (e.g. ADSL then FTTH in Japan in the early 2000s) lets each user send/receive far more.</li>
+</ul>
+
+<h3>Change of application trends <span class="pg">p. 23</span></h3>
+<div class="box slide"><span class="lbl">Slide (partly in Japanese)</span>
+<ul><li>「求められる品質が変化する」 = "<b>The required quality changes</b>"
+<ul><li>Email / FTP / Web → 「下りスループット優先」 = <b>downlink throughput has priority</b></li>
+<li>P2P → 「上りのスループットも必要」 = <b>uplink throughput is also needed</b></li>
+<li>Network game → 「低遅延」 = <b>low latency</b></li></ul></li></ul>
+Chart: "CacheLogic Research — Internet Protocols Trends 1993 to 2004", % of Internet traffic: email (cyan) and FTP (yellow) dominate in 1993; Web (red) rises to ~65 % around 1998–2000; then P2P (green) takes over, reaching ~60 % by 2004.</div>
+<p>The mix of applications changes over time, and with it <b>what "good quality" means</b>:</p>
+<ul>
+<li><b>Email/FTP/Web</b> are download-heavy client-server apps: users mainly <em>receive</em>, so ISPs optimised downstream bandwidth (this is why ADSL is <em>A</em>symmetric — fast down, slow up).</li>
+<li><b>P2P</b> turns every user into a server too, so <b>upstream</b> bandwidth suddenly matters, breaking the asymmetric assumption.</li>
+<li><b>Network games</b> (and VoIP/video calls) need little bandwidth but <b>low latency</b> (and low jitter).</li>
+</ul>
+<p>So capacity planning can't just extrapolate total volume; it must watch <em>which kind</em> of traffic is growing.</p>
+
+<h3>Number of BGP full routes <span class="pg">p. 24</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+"Is the memory of routers enough?" — graph from bgp.potaroo.net (Geoff Huston's BGP statistics) showing the growth of the global BGP routing table over the years, with red arrows showing the growth rate increasing. ("より抜粋" = "excerpted from".)</div>
+<p>A router that takes a <b>BGP full route</b> (full table) holds a route to every prefix announced on the Internet. That table keeps growing, and it must fit in the router's memory: both the routing table (RIB, in DRAM) and especially the forwarding table (FIB, often in limited, expensive TCAM). A router bought today with "enough" memory may run out in a few years — another planning limit.</p>
+<div class="box extra"><span class="lbl">Real example</span>On 12 August 2014 the global IPv4 table crossed ~512 k prefixes, the default TCAM limit on some widely-deployed older routers; those routers started failing to install routes, causing outages at several ISPs ("512k day"). Today the IPv4 table is roughly a million prefixes.</div>
+
+<h3>Is demand increasing? <span class="pg">p. 25</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+"Very slow growth" — graphs of a server's "cpu0 – Memory Usage" (daily, weekly, monthly) and "cpu0 – Used Space – /pub" (yearly, July–November), where used space rises only slowly (yellow trend line).</div>
+<p>The counter-example: <b>not every resource grows quickly</b>. Here memory usage is flat and disk usage of <code>/pub</code> grows only slowly over months. The point is to <em>measure</em> rather than assume — you upgrade what is actually growing toward its limit, not everything. It also shows why long time scales are needed: a slow trend is invisible on a daily graph and only appears on the yearly one.</p>
+
+<h3>How to estimate demand increase? <span class="pg">p. 26</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>Increasing demand grows even more rapidly</li><li>Stay aware of demand increase</li><li>Do consider the peak demand</li></ul>
+Two sketches: (left) Demand vs Time with a Threshold line — demand rises slowly, crosses the threshold (red circle), then shoots up steeply; (right) Demand over Morning–Noon–Night — a fluctuating curve whose peak (red circle, at night) pokes above the threshold although the rest stays below.</div>
+<figure>
+<svg viewBox="0 0 760 240" role="img" aria-label="Two sketches of demand versus threshold">
+  <!-- left -->
+  <line x1="40" y1="200" x2="340" y2="200" class="lnd"/><line x1="40" y1="200" x2="40" y2="20" class="lnd"/>
+  <text x="46" y="30" font-size="13">Demand</text><text x="300" y="222" font-size="13">Time</text>
+  <line x1="40" y1="95" x2="345" y2="95" class="thr"/><text x="46" y="88" font-size="12" class="muted">Threshold (capacity)</text>
+  <polyline points="40,170 120,155 180,140 215,118 245,95 270,72 295,50 320,28" class="curve"/>
+  <circle cx="245" cy="95" r="14" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+  <text x="190" y="188" font-size="12" class="muted">slow at first… then accelerates</text>
+  <!-- right -->
+  <line x1="420" y1="200" x2="730" y2="200" class="lnd"/><line x1="420" y1="200" x2="420" y2="20" class="lnd"/>
+  <text x="426" y="30" font-size="13">Demand</text>
+  <text x="440" y="222" font-size="13">Morning</text><text x="565" y="222" font-size="13">Noon</text><text x="680" y="222" font-size="13">Night</text>
+  <line x1="420" y1="95" x2="735" y2="95" class="thr"/><text x="426" y="88" font-size="12" class="muted">Threshold</text>
+  <polyline points="420,185 450,172 470,160 490,150 505,155 520,142 540,147 560,135 580,140 600,128 620,133 640,118 660,124 680,100 692,82 705,104 720,98" class="curve"/>
+  <circle cx="692" cy="88" r="15" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+  <line x1="420" y1="140" x2="730" y2="140" stroke="var(--ok)" stroke-width="1.3" stroke-dasharray="2 4"/><text x="600" y="160" font-size="12" fill="var(--ok)">average looks safe</text>
+</svg>
+<figcaption>Left: growth that compounds crosses the threshold sooner than a straight-line guess, then keeps steepening. Right: the daily <em>average</em> is below capacity, but the <em>peak</em> exceeds it — and the peak is what users feel.</figcaption>
+</figure>
+<ul>
+<li><b>"Increasing demand grows even more rapidly"</b> — growth is typically multiplicative (a percentage per year), i.e. exponential: \( D(t) = D_0 (1+g)^t \). On a linear plot it looks slow at first, then explodes. If you extrapolate with a straight line you will be late.</li>
+<li><b>"Stay aware"</b> — keep watching the long-term graphs and re-estimate regularly; growth rates themselves change with application/infrastructure breakthroughs.</li>
+<li><b>"Consider the peak"</b> — size for the busy hour, not the daily average. If the average is 60 % but the peak hits 100 %, users suffer every evening.</li>
+</ul>
+<div class="box extra"><span class="lbl">Worked example: time until the upgrade is needed</span>
+<p>Peak demand today is 60 % of link capacity \(C\), growing \(g = 40\%\) per year. Solve \( 0.6\,C\,(1.4)^t = C \):</p>
+\[ t = \frac{\ln(1/0.6)}{\ln 1.4} = \frac{0.511}{0.336} \approx 1.5\ \text{years}. \]
+<p>And upgrades take months (budget, procurement, installation), so you must start planning almost immediately. With a linear mental model ("we grew 24 points last year, 40 points left") you'd guess ~1.7 years — and the gap widens the longer the horizon.</p></div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="intsum">
+<h2>14. Intermediate summary <span class="pg">p. 27</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li><b>Monitoring services and networks</b>
+<ul><li>"broader overview" and "deep inspection"</li><li>"Just reach" or "Appropriately reach"</li><li>Importance of visualization</li><li>Trade-offs between monitoring granularity and cost</li></ul></li>
+<li><b>Make feedback from statistical evidence to the operation in the next stage</b>
+<ul><li>What kind of difficulty will we face in the future?</li><li>When does it happen?</li><li>Let's be prepared with some solutions before it happens!!</li></ul></li>
+</ul></div>
+<ul>
+<li><b>Broader overview vs deep inspection</b> — the two ends of the granularity spectrum (section 7); use both, in that order.</li>
+<li><b>"Just reach" vs "appropriately reach"</b> — reachability (ping succeeds) is not the same as <em>good</em> service (low enough delay, jitter, loss, enough throughput). A link at 99 % utilisation still "reaches".</li>
+<li><b>Visualization</b> — turns data into instantly understandable status (sections 6, 8).</li>
+<li><b>Granularity vs cost</b> — finer data costs more CPU, bandwidth and storage (sections 7, 10, 11).</li>
+<li><b>Feedback loop</b> — monitoring isn't just for firefighting today. Statistical evidence (trends, peaks) feeds the <em>next</em> planning stage: predict what will break (e.g. uplink saturation, router memory), when (growth-rate estimate), and fix it <em>before</em> it happens. This closes the loop with "Plan → Estimate → Design → Monitor" from section 4.</li>
+</ul>
+</section>
+
+<h2 class="part-title">Part B — The Internet-standard management framework (SNMP)</h2>
+
+<!-- ============ 15 ============ -->
+<section id="whatis">
+<h2>15. What is network management? <span class="pg">p. 29</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li><b>Autonomous systems</b> (aka "network"): 1000s of interacting hardware/software components</li>
+<li>Other complex systems requiring monitoring and control: jet airplane, nuclear power plant, others?</li></ul>
+<blockquote>"Network management includes the deployment, integration and coordination of the hardware, software, and human elements to monitor, test, poll, configure, analyze, evaluate, and control the network and element resources to meet the real-time, operational performance, and Quality of Service requirements at a reasonable cost."</blockquote></div>
+<p>The analogy: a pilot doesn't inspect each engine part; the cockpit gathers sensor readings into gauges and alarms, and lets the pilot act through controls. Similarly a network operator needs <em>instrumentation</em> (data from every device), a <em>console</em> (a management station), and <em>controls</em> (the ability to change configuration remotely). "Others?" — e.g. power grids, factories, data centres, a car's engine computer.</p>
+<p>Breaking the definition (from Saydam &amp; Magedanz, quoted in Kurose–Ross) into parts:</p>
+<div class="kv">
+<b>Deployment, integration, coordination</b><span>— of three kinds of elements: <b>hardware</b> (devices, probes), <b>software</b> (agents, management applications), and <b>humans</b> (operators, procedures — the "who handles the alert" point).</span>
+<b>Monitor</b><span>— passively observe state (counters, status).</span>
+<b>Test</b><span>— actively check (ping, service checks).</span>
+<b>Poll</b><span>— periodically ask devices for data.</span>
+<b>Configure</b><span>— change device settings.</span>
+<b>Analyze, evaluate</b><span>— turn data into understanding (trends, root cause).</span>
+<b>Control</b><span>— act on the network (shut a port, reroute).</span>
+<b>Goal</b><span>— meet <b>real-time, operational performance, and QoS</b> requirements…</span>
+<b>Constraint</b><span>— …at a <b>reasonable cost</b> (cf. "monitoring uses resources").</span>
+</div>
+<div class="box extra"><span class="lbl">Beyond the slide: FCAPS</span>The ISO splits network management into five functional areas — <b>F</b>ault, <b>C</b>onfiguration, <b>A</b>ccounting, <b>P</b>erformance, <b>S</b>ecurity management. Part A of these slides was mostly Fault (troubleshooting, alerts) and Performance (delay, throughput, trends, capacity) management.</div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="infra">
+<h2>16. Infrastructure for network management <span class="pg">p. 30</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+Definitions: a <b>managing entity</b> (holding its own copy of "data") talks over a <b>network management protocol</b> to several <b>managed devices</b>, each containing an <b>agent</b> and "data". Text: "<b>managed devices</b> contain <b>managed objects</b> whose data is gathered into a <b>Management Information Base (MIB)</b>".</div>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="Managing entity connected through the network to managed devices with agents and MIB data">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+  </defs>
+  <ellipse cx="420" cy="170" rx="210" ry="150" fill="var(--accent-soft)" stroke="var(--line)"/>
+  <text x="420" y="40" text-anchor="middle" font-size="12" class="muted">the managed network</text>
+  <rect x="8" y="120" width="184" height="90" rx="10" class="bxo"/>
+  <text x="100" y="148" text-anchor="middle" font-size="15" font-weight="700">Managing entity</text>
+  <text x="100" y="168" text-anchor="middle" font-size="11">(management station / NMS)</text>
+  <rect x="55" y="178" width="90" height="22" rx="4" class="bxa"/><text x="100" y="194" text-anchor="middle" font-size="12">data (copy)</text>
+  <g font-size="12">
+    <rect x="470" y="60" width="150" height="56" rx="8" class="bx"/><text x="545" y="80" text-anchor="middle" font-weight="600">managed device</text>
+    <rect x="482" y="88" width="60" height="20" rx="4" class="bxg"/><text x="512" y="102" text-anchor="middle">agent</text>
+    <rect x="548" y="88" width="62" height="20" rx="4" class="bxa"/><text x="579" y="102" text-anchor="middle">MIB data</text>
+    <rect x="520" y="140" width="150" height="56" rx="8" class="bx"/><text x="595" y="160" text-anchor="middle" font-weight="600">managed device</text>
+    <rect x="532" y="168" width="60" height="20" rx="4" class="bxg"/><text x="562" y="182" text-anchor="middle">agent</text>
+    <rect x="598" y="168" width="62" height="20" rx="4" class="bxa"/><text x="629" y="182" text-anchor="middle">MIB data</text>
+    <rect x="460" y="225" width="150" height="56" rx="8" class="bx"/><text x="535" y="245" text-anchor="middle" font-weight="600">managed device</text>
+    <rect x="472" y="253" width="60" height="20" rx="4" class="bxg"/><text x="502" y="267" text-anchor="middle">agent</text>
+    <rect x="538" y="253" width="62" height="20" rx="4" class="bxa"/><text x="569" y="267" text-anchor="middle">MIB data</text>
+    <rect x="270" y="235" width="150" height="56" rx="8" class="bx"/><text x="345" y="255" text-anchor="middle" font-weight="600">managed device</text>
+    <rect x="282" y="263" width="60" height="20" rx="4" class="bxg"/><text x="312" y="277" text-anchor="middle">agent</text>
+    <rect x="348" y="263" width="62" height="20" rx="4" class="bxa"/><text x="379" y="277" text-anchor="middle">MIB data</text>
+  </g>
+  <path d="M192,150 L468,92" class="arr" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <path d="M192,165 L518,172" class="arr" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <path d="M192,180 L458,250" class="arr" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <path d="M170,210 L280,233" class="arr" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <text x="200" y="62" font-size="13" fill="var(--accent)" font-weight="600" class="halo">network management protocol (SNMP) ↘</text>
+</svg>
+<figcaption>The managing entity exchanges data with agents in managed devices using a network management protocol. Each agent exposes that device's managed objects; the collection of all these objects is the MIB.</figcaption>
+</figure>
+<div class="tablewrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Managing entity</b></td><td>An application, usually with a human in the loop, running on a central management station (NMS). It collects, processes, analyses and displays management information, and issues commands. It keeps its own copy of the data it collected.</td><td>Nagios, Cacti, Zabbix, HP OpenView on a server in the NOC.</td></tr>
+<tr><td><b>Managed device</b></td><td>A piece of network equipment (including its software) that is being managed.</td><td>Router, switch, AP, server, printer, modem, UPS.</td></tr>
+<tr><td><b>Managed object</b></td><td>An individual manageable piece of hardware/software inside the device, and the configuration/state data about it.</td><td>A network interface card; a single counter like "number of UDP datagrams received"; a routing-table entry.</td></tr>
+<tr><td><b>MIB</b></td><td>The (conceptual, distributed) database of all managed objects' values. Each device's agent holds its own part.</td><td>A router's interface counters, uptime, routing table, temperature.</td></tr>
+<tr><td><b>Agent</b></td><td>A process inside the managed device that talks to the managing entity, reads/writes the device's MIB values locally, and sends notifications.</td><td><code>snmpd</code> on Linux; the SNMP engine in Cisco IOS.</td></tr>
+<tr><td><b>Network management protocol</b></td><td>The protocol between managing entity and agents: queries, responses, configuration commands, and unsolicited event notifications.</td><td>SNMP.</td></tr>
+</table></div>
+<p>Important subtlety: the protocol itself doesn't manage anything — it is just a <em>tool</em> that moves information. The decisions (what to poll, what's abnormal, what to change) are made by the managing entity and its human operators.</p>
+</section>
+
+<!-- ============ 17 ============ -->
+<section id="standards">
+<h2>17. Network management standards: OSI CMIP vs SNMP <span class="pg">p. 31</span></h2>
+<div class="grid2">
+<div class="box slide"><span class="lbl">Slide: OSI CMIP</span>
+<ul><li><b>Common Management Information Protocol</b></li><li>designed in the 1980s: <em>the</em> unifying network management standard</li><li>too slowly standardized</li></ul></div>
+<div class="box slide"><span class="lbl">Slide: SNMP — Simple Network Management Protocol</span>
+<ul><li>Internet roots (<b>SGMP</b>)</li><li>started simple</li><li>deployed, adopted rapidly</li><li>growth: size, complexity</li><li>currently: <b>SNMP V3</b></li><li><em>de facto</em> network management standard</li></ul></div>
+</div>
+<p>This is the same story as OSI vs TCP/IP in general. ISO designed CMIP (with its service CMIS) as a complete, powerful, object-oriented management framework, but the standardisation process took so long and the result was so heavy that by the time it was ready, the Internet community had already deployed something simpler.</p>
+<p><b>SNMP</b> grew from <b>SGMP</b> (Simple Gateway Monitoring Protocol, 1987, RFC 1028), which only monitored routers ("gateways" in old terminology). Its success came from being simple to implement in small devices. It then evolved:</p>
+<ul>
+<li><b>SNMPv1</b> (RFC 1157, 1990) — basic get/set/trap; security = a plaintext "community string" (effectively a password sent in the clear).</li>
+<li><b>SNMPv2c</b> (1996) — added GetBulk, Inform, 64-bit counters, better errors; still community-based security.</li>
+<li><b>SNMPv3</b> (RFCs 3411–3418, 2002) — the current standard; its main addition is real security: authentication, encryption, access control (section 24).</li>
+</ul>
+<p>"Growth: size, complexity" — the protocol stayed small-ish, but the number of MIB modules and objects exploded. Today SNMP is the <em>de facto</em> standard (standard by widespread use, not by mandate) for <em>monitoring</em>; for configuration, the industry is moving toward NETCONF/YANG (section 29).</p>
+</section>
+
+<!-- ============ 18 ============ -->
+<section id="fourparts">
+<h2>18. SNMP overview: 4 key parts <span class="pg">p. 33</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li><b>Management Information Base (MIB)</b>: distributed information store of network management data</li>
+<li><b>Structure of Management Information (SMI)</b>: data definition language for MIB objects</li>
+<li><b>SNMP protocol</b>: convey manager ↔ managed object info, commands</li>
+<li><b>Security, administration capabilities</b>: major addition in SNMPv3</li>
+</ul></div>
+<p>An analogy with a database system makes the division clear:</p>
+<div class="tablewrap"><table>
+<tr><th>SNMP part</th><th>Database analogy</th><th>Role</th></tr>
+<tr><td>SMI</td><td>The SQL <code>CREATE TABLE</code> language / schema language</td><td>Says <em>how</em> to define objects: their type, access, meaning.</td></tr>
+<tr><td>MIB</td><td>The actual schemas + the data</td><td>The specific objects (written in SMI) and their current values in each device. "Distributed" because each device stores its own values.</td></tr>
+<tr><td>SNMP protocol</td><td>The query protocol (like SQL over a network connection)</td><td>Messages to read (Get), write (Set) and notify (Trap).</td></tr>
+<tr><td>Security &amp; administration</td><td>Database users, passwords, GRANT/REVOKE</td><td>Who may read/write which objects; authenticity and privacy of messages.</td></tr>
+</table></div>
+<p>The separation is deliberate: the language (SMI), the content (MIB) and the transport (protocol) evolve independently. A new device type only needs a new MIB module; the protocol doesn't change.</p>
+</section>
+
+<!-- ============ 19 ============ -->
+<section id="smi">
+<h2>19. SMI: the data definition language <span class="pg">p. 34</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<b>Purpose</b>: syntax, semantics of management data well-defined, unambiguous.
+<ul><li><b>Base data types</b>: straightforward, boring</li><li><b>OBJECT-TYPE</b>: data type, status, semantics of a managed object</li><li><b>MODULE-IDENTITY</b>: groups related objects into a MIB module</li></ul>
+Basic data types: INTEGER, Integer32, Unsigned32, OCTET STRING, OBJECT IDENTIFIER, IPaddress, Counter32, Counter64, Gauge32, TimeTicks, Opaque.</div>
+<p>Why do we need a definition language at all? If a manager reads "ipInDelivers = 5000" from a Cisco router and a Juniper router, both must mean exactly the same thing — same unit, same width, same rules for wrap-around. SMI (current version: SMIv2, RFC 2578) is a restricted subset of ASN.1 (section 27) plus some SNMP-specific macros, used to write those definitions precisely. It has three kinds of constructs: base data types, OBJECT-TYPE, and MODULE-IDENTITY.</p>
+<h3>The base data types</h3>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Description</th><th>Typical use</th></tr>
+<tr><td><code>INTEGER</code></td><td>32-bit signed integer as defined in ASN.1, range \(-2^{31}\) to \(2^{31}-1\); also used for <em>enumerations</em> with named values.</td><td><code>ifAdminStatus</code> ∈ {up(1), down(2), testing(3)}</td></tr>
+<tr><td><code>Integer32</code></td><td>Same range as INTEGER; used when the value is a plain number.</td><td>Configuration values</td></tr>
+<tr><td><code>Unsigned32</code></td><td>Unsigned 32-bit, \(0\) to \(2^{32}-1\).</td><td>Non-negative quantities</td></tr>
+<tr><td><code>OCTET STRING</code></td><td>Byte string (up to 65 535 bytes) — arbitrary binary or text.</td><td><code>sysDescr</code>, MAC addresses</td></tr>
+<tr><td><code>OBJECT IDENTIFIER</code></td><td>A name in the OID tree (section 22), e.g. 1.3.6.1.2.1.7.1.</td><td><code>sysObjectID</code> (identifies the device model)</td></tr>
+<tr><td><code>IpAddress</code></td><td>32-bit IPv4 address in network byte order.</td><td>Interface addresses</td></tr>
+<tr><td><code>Counter32</code></td><td>Non-negative integer that only <b>increases</b>, from 0 to \(2^{32}-1\), then <b>wraps</b> to 0. Its absolute value is meaningless — only differences between two reads matter.</td><td><code>ifInOctets</code>, <code>udpInDatagrams</code></td></tr>
+<tr><td><code>Counter64</code></td><td>Same, 64 bits — needed for fast interfaces.</td><td><code>ifHCInOctets</code> ("HC" = high capacity)</td></tr>
+<tr><td><code>Gauge32</code></td><td>Non-negative integer that can go <b>up and down</b>, latching at its max.</td><td>Interface speed, queue length, number of current connections</td></tr>
+<tr><td><code>TimeTicks</code></td><td>Time in <b>hundredths of a second</b> since some reference.</td><td><code>sysUpTime</code> (time since the agent restarted)</td></tr>
+<tr><td><code>Opaque</code></td><td>An arbitrary ASN.1-encoded value wrapped as an octet string, to pass data SMI doesn't otherwise support (legacy).</td><td>Rarely used</td></tr>
+</table></div>
+<div class="box extra"><span class="lbl">Why Counter64 exists — counter wrap</span>
+<p>A Counter32 of bytes on a link of rate \(R\) bits/s wraps after</p>
+\[ T_{\text{wrap}} = \frac{2^{32}}{R/8}\ \text{s}. \]
+<p>At 100 Mb/s: \( 2^{32}\cdot 8/10^8 \approx 344\ \text{s} \) (≈ 5.7 min). At 1 Gb/s: ≈ 34 s. At 10 Gb/s: ≈ 3.4 s. If you poll every 5 minutes, a 1 Gb/s counter may have wrapped several times between polls and the rate you compute is garbage. With Counter64 at 100 Gb/s the wrap time is ≈ 47 years. When a single wrap may have occurred, the difference is computed modulo \(2^{32}\): \( \Delta = (C_2 - C_1) \bmod 2^{32} \).</p>
+<div class="calc" style="margin-bottom:0">
+<label>Link rate (Gb/s) <input type="number" id="wRate" value="1" min="0" step="any"></label>
+<div class="out" id="wOut"></div>
+</div></div>
+<h3>OBJECT-TYPE and MODULE-IDENTITY</h3>
+<ul>
+<li><b>OBJECT-TYPE</b> defines one managed object: its <em>data type</em> (SYNTAX), access rights, <em>status</em> (current/deprecated/obsolete), a human-readable <em>semantics</em> (DESCRIPTION), and its name/position in the OID tree. Example in section 20.</li>
+<li><b>MODULE-IDENTITY</b> groups related objects into a <b>MIB module</b> and records who wrote it and when (version history). Example in section 20.</li>
+</ul>
+<div class="box note"><span class="lbl">Slide typos</span>The slide prints "OBJECT IDENTIFIED" (correct: <code>OBJECT IDENTIFIER</code>), "Guage32" (correct: <code>Gauge32</code>), "Time Ticks" (one word: <code>TimeTicks</code>), "IPaddress" (correct: <code>IpAddress</code>).</div>
+</section>
+
+<!-- ============ 20 ============ -->
+<section id="mib">
+<h2>20. SNMP MIB: modules and objects <span class="pg">p. 35–36</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 35</span>
+"MIB module specified via SMI MODULE-IDENTITY (100 standardized MIBs, more vendor-specific)". Diagram: a red ellipse "MODULE" containing several overlapping blue ellipses "OBJECT TYPE:", with arrows labelled "objects specified via SMI OBJECT-TYPE construct".</div>
+<p>So the MIB is a <b>collection of modules</b>; each module (declared with MODULE-IDENTITY) contains many objects (each declared with OBJECT-TYPE). The IETF has standardised hundreds of MIB modules (the slide's "~100" dates from its era) — e.g. IF-MIB for interfaces, IP-MIB, TCP-MIB, UDP-MIB, HOST-RESOURCES-MIB, ENTITY-MIB. Vendors write many more <b>vendor-specific (private) MIBs</b> for their own features, placed under the <code>enterprises</code> branch of the OID tree.</p>
+
+<h3>Example 1: OBJECT-TYPE <code>ipInDelivers</code> <span class="pg">p. 36</span></h3>
+<pre><code>ipInDelivers OBJECT-TYPE
+    SYNTAX      Counter32
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "The total number of input datagrams successfully
+         delivered to IP user-protocols (including ICMP)"
+    ::= { ip 9 }</code></pre>
+<div class="tablewrap"><table>
+<tr><th>Clause</th><th>Meaning here</th></tr>
+<tr><td><code>ipInDelivers</code></td><td>The object's human-readable name (descriptor).</td></tr>
+<tr><td><code>SYNTAX Counter32</code></td><td>Its type: a 32-bit monotonically increasing, wrapping counter.</td></tr>
+<tr><td><code>MAX-ACCESS read-only</code></td><td>A manager may read but not Set it (makes sense: you can't set "how many datagrams were delivered"). Other values: <code>read-write</code>, <code>read-create</code>, <code>not-accessible</code>, <code>accessible-for-notify</code>.</td></tr>
+<tr><td><code>STATUS current</code></td><td>The definition is valid and in use (vs <code>deprecated</code>, <code>obsolete</code>).</td></tr>
+<tr><td><code>DESCRIPTION</code></td><td>The precise semantics: counts IP datagrams handed up to upper-layer protocols (TCP, UDP, ICMP…) on this node — i.e. datagrams addressed to <em>this</em> node, not forwarded ones.</td></tr>
+<tr><td><code>::= { ip 9 }</code></td><td>Its position in the OID tree: child number 9 of the <code>ip</code> node. Since <code>ip</code> = 1.3.6.1.2.1.4, the OID is <b>1.3.6.1.2.1.4.9</b>.</td></tr>
+</table></div>
+
+<h3>Example 2: MODULE-IDENTITY <code>ipMIB</code> <span class="pg">p. 36</span></h3>
+<pre><code>ipMIB MODULE-IDENTITY
+    LAST-UPDATED "941101000Z"
+    ORGANIZATION "IETF SNMPv2 Working Group"
+    CONTACT-INFO
+        " Keith McCloghrie
+          ……"
+    DESCRIPTION
+        "The MIB module for managing IP and ICMP implementations,
+         but excluding their management of IP routes."
+    REVISION "019331000Z"
+    ………
+    ::= { mib-2 48 }</code></pre>
+<ul>
+<li><code>LAST-UPDATED</code> — timestamp of the last revision (format <code>YYMMDDHHMMZ</code>; Z = UTC).</li>
+<li><code>ORGANIZATION</code> — who is responsible (here the IETF SNMPv2 working group).</li>
+<li><code>CONTACT-INFO</code> — a person to contact (Keith McCloghrie, a major SNMP author).</li>
+<li><code>DESCRIPTION</code> — scope of the module: managing IP and ICMP implementations, <em>excluding</em> IP route management (routes have their own MIB).</li>
+<li><code>REVISION</code> — one clause per historical revision, giving a version history.</li>
+<li><code>::= { mib-2 48 }</code> — the module's own OID: 1.3.6.1.2.1.48.</li>
+</ul>
+<div class="box note"><span class="lbl">Slide typos</span>The slide writes "OBJECT TYPE" (SMI keyword is <code>OBJECT-TYPE</code>), "ORGANZATION" and "IETF SNPv2"; the date strings are garbled (the real RFC 2011 has <code>"9411010000Z"</code> = 1 Nov 1994 00:00 UTC for both).</div>
+<div class="box extra"><span class="lbl">Beyond the slide: scalar instances get ".0"</span>The OID in the definition names the <em>object type</em>. To read the actual value of a scalar (single-valued) object you append <code>.0</code> to name its single instance: <code>snmpget … 1.3.6.1.2.1.4.9.0</code> (<code>ipInDelivers.0</code>). Table columns are instead suffixed with the row's index (e.g. <code>ifInOctets.3</code> for interface 3).</div>
+</section>
+
+<!-- ============ 21 ============ -->
+<section id="udpmib">
+<h2>21. MIB example: the UDP module <span class="pg">p. 37</span></h2>
+<div class="tablewrap"><table>
+<tr><th>Object ID</th><th>Name</th><th>Type</th><th>Comments</th></tr>
+<tr><td>1.3.6.1.2.1.7.1</td><td><code>udpInDatagrams</code></td><td>Counter32</td><td>total # datagrams delivered at this node</td></tr>
+<tr><td>1.3.6.1.2.1.7.2</td><td><code>udpNoPorts</code></td><td>Counter32</td><td># undeliverable datagrams: no application at port</td></tr>
+<tr><td>1.3.6.1.2.1.7.3</td><td><code>udpInErrors</code></td><td>Counter32</td><td># undeliverable datagrams: all other reasons</td></tr>
+<tr><td>1.3.6.1.2.1.7.4</td><td><code>udpOutDatagrams</code></td><td>Counter32</td><td># datagrams sent</td></tr>
+<tr><td>1.3.6.1.2.1.7.5</td><td><code>udpTable</code></td><td>SEQUENCE</td><td>one entry for each port in use by an app, gives port # and IP address</td></tr>
+</table></div>
+<p>All objects of the UDP group share the prefix 1.3.6.1.2.1.7 (= mib-2.udp) and are numbered 1–5 beneath it. What each tells you:</p>
+<ul>
+<li><b>udpInDatagrams</b> — UDP datagrams successfully delivered to an application on this host.</li>
+<li><b>udpNoPorts</b> — datagrams that arrived for a port with no listening application (the host would answer with ICMP Port Unreachable — exactly what traceroute relies on!). A sudden jump can indicate a port scan.</li>
+<li><b>udpInErrors</b> — datagrams dropped for other reasons: bad checksum, socket receive buffer full, etc. Rising <code>udpInErrors</code> on a DNS server usually means it's overloaded.</li>
+<li><b>udpOutDatagrams</b> — datagrams sent by this host.</li>
+<li><b>udpTable</b> — not a single value but a <b>table</b> (in SMI: <code>SEQUENCE OF UdpEntry</code>): one row per UDP listener, with columns local IP address and local port. Tables are how SMI models lists of things (interfaces, routes, connections).</li>
+</ul>
+<p>Note the accounting identity: every arriving datagram is either delivered, or dropped for "no port", or dropped for "other errors" — so (ignoring wrap) total received = <code>udpInDatagrams + udpNoPorts + udpInErrors</code>.</p>
+<div class="box note"><span class="lbl">Slide typos</span>The slide capitalises the names (UDPInDatagrams, UDPNoPorts, UDPOutDatagrams) and misspells one as "UDInErrors"; the real names start with lowercase <code>udp…</code>. "underliverable"/"undeliverable" — same word.</div>
+</section>
+
+<!-- ============ 22 ============ -->
+<section id="naming">
+<h2>22. SNMP naming: the ISO Object Identifier tree <span class="pg">p. 38–39</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 38</span>
+<b>Question</b>: how to name every possible standard object (protocol, data, more…) in every possible network standard?? <b>Answer</b>: the ISO Object Identifier tree — hierarchical naming of all objects; each branch point has a name and a number.
+<br>1.3.6.1.2.1.7.1 decoded: ISO . ISO-ident. Org. . US DoD . Internet . management . MIB2 . UDP . udpInDatagrams</div>
+<p>This is the same idea as DNS names or file paths: a <b>global hierarchy with delegated authority</b>. Each node is owned by some organisation that assigns numbers to its children; nobody else can create a clashing name. An <b>OID</b> is the path of numbers from the root to a node. The numbers are what's actually transmitted; the names are only for humans.</p>
+<figure>
+<svg viewBox="0 0 960 565" role="img" aria-label="OSI object identifier tree from root to udpInDatagrams">
+  <!-- connectors -->
+  <g class="ln">
+    <path d="M480,22 V34 M220,34 H740 M220,34 V41 M740,34 V41"/>
+    <path d="M480,73 V91 M330,91 H640 M330,91 V106 M480,91 V106"/>
+    <path d="M640,138 V156 M520,156 H820 M680,156 V171 M820,156 V171"/>
+    <path d="M160,285 H880 M160,285 V301 M400,285 V301 M520,285 V301 M640,285 V301 M760,285 V301 M880,285 V301"/>
+    <path d="M520,333 V366"/>
+    <path d="M50,415 H875 M50,415 V431 M125,415 V431 M200,415 V431 M275,415 V431 M350,415 V431 M425,415 V431 M575,415 V431 M650,415 V431 M725,415 V431 M800,415 V431 M875,415 V431"/>
+  </g>
+  <g class="lnhl">
+    <path d="M480,22 V41"/>
+    <path d="M480,73 V91 H640 V106"/>
+    <path d="M640,138 V156 H520 V171"/>
+    <path d="M520,203 V236"/>
+    <path d="M520,268 V285 H280 V301"/>
+    <path d="M280,333 V366"/>
+    <path d="M280,398 V415 H500 V431"/>
+    <path d="M500,463 V496"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" class="halo">
+    <text x="480" y="16" class="muted">(root)</text>
+    <text x="220" y="55">itu-t</text><text x="220" y="68" class="muted">(0)</text>
+    <text x="480" y="55" class="hl">iso</text><text x="480" y="68" class="hl">(1)</text>
+    <text x="740" y="55">joint-iso-itu-t</text><text x="740" y="68" class="muted">(2)</text>
+    <text x="330" y="120">standard</text><text x="330" y="133" class="muted">(0)</text>
+    <text x="480" y="120">member-body</text><text x="480" y="133" class="muted">(2)</text>
+    <text x="640" y="120" class="hl">identified-organization</text><text x="640" y="133" class="hl">(3)</text>
+    <text x="520" y="185" class="hl">US DoD</text><text x="520" y="198" class="hl">(6)</text>
+    <text x="680" y="185">Open Software Fdn</text><text x="680" y="198" class="muted">(22)</text>
+    <text x="820" y="185">NATO identified</text><text x="820" y="198" class="muted">(57)</text>
+    <text x="520" y="250" class="hl">internet</text><text x="520" y="263" class="hl">(1)</text>
+    <text x="160" y="315">directory</text><text x="160" y="328" class="muted">(1)</text>
+    <text x="280" y="315" class="hl">management</text><text x="280" y="328" class="hl">(2)</text>
+    <text x="400" y="315">experimental</text><text x="400" y="328" class="muted">(3)</text>
+    <text x="520" y="315">private</text><text x="520" y="328" class="muted">(4)</text>
+    <text x="640" y="315">security</text><text x="640" y="328" class="muted">(5)</text>
+    <text x="760" y="315">snmpV2</text><text x="760" y="328" class="muted">(6)</text>
+    <text x="880" y="315">mail</text><text x="880" y="328" class="muted">(7)</text>
+    <text x="280" y="380" class="hl">MIB-2</text><text x="280" y="393" class="hl">(1)</text>
+    <text x="520" y="380">enterprises</text><text x="520" y="393" class="muted">(1)</text>
+  </g>
+  <line x1="280" y1="398" x2="280" y2="415" class="lnhl"/>
+  <text x="575" y="372" font-size="11.5" class="muted halo">vendor MIBs, e.g. cisco(9) = 1.3.6.1.4.1.9</text>
+  <g text-anchor="middle" font-size="11.5" class="halo">
+    <text x="50" y="445">system</text><text x="50" y="458" class="muted">(1)</text>
+    <text x="125" y="445">interface</text><text x="125" y="458" class="muted">(2)</text>
+    <text x="200" y="445">addr. transl.</text><text x="200" y="458" class="muted">(3)</text>
+    <text x="275" y="445">ip</text><text x="275" y="458" class="muted">(4)</text>
+    <text x="350" y="445">icmp</text><text x="350" y="458" class="muted">(5)</text>
+    <text x="425" y="445">tcp</text><text x="425" y="458" class="muted">(6)</text>
+    <text x="500" y="445" class="hl">udp</text><text x="500" y="458" class="hl">(7)</text>
+    <text x="575" y="445">egp</text><text x="575" y="458" class="muted">(8)</text>
+    <text x="650" y="445">cmot</text><text x="650" y="458" class="muted">(9)</text>
+    <text x="725" y="445">transmission</text><text x="725" y="458" class="muted">(10)</text>
+    <text x="800" y="445">snmp</text><text x="800" y="458" class="muted">(11)</text>
+    <text x="875" y="445">rmon</text><text x="875" y="458" class="muted">(16)</text>
+    <text x="500" y="510" class="hl" font-size="12.5">udpInDatagrams</text><text x="500" y="523" class="hl">(1)</text>
+  </g>
+  <text x="480" y="553" text-anchor="middle" font-size="11.5" class="muted">siblings under udp: udpNoPorts(2), udpInErrors(3), udpOutDatagrams(4), udpTable(5)</text>
+</svg>
+<figcaption>The OID tree (redrawn from page 39). The highlighted path spells 1.3.6.1.2.1.7.1 = iso.org.dod.internet.mgmt.mib-2.udp.udpInDatagrams.</figcaption>
+</figure>
+<h3>Decoding 1.3.6.1.2.1.7.1 step by step</h3>
+<div class="tablewrap"><table>
+<tr><th>Arc</th><th>Node</th><th>Who assigns below it / meaning</th></tr>
+<tr><td>1</td><td>iso</td><td>ISO's branch (others at top level: itu-t(0), joint-iso-itu-t(2)).</td></tr>
+<tr><td>3</td><td>identified-organization</td><td>Organisations registered with ISO (siblings: standard(0), member-body(2)).</td></tr>
+<tr><td>6</td><td>dod</td><td>US Department of Defense — which funded ARPANET, so the Internet lives under it. (Siblings: Open Software Foundation(22), NATO(57).)</td></tr>
+<tr><td>1</td><td>internet</td><td>The Internet's subtree, delegated to IANA/IETF. 1.3.6.1 is the prefix of essentially every SNMP OID.</td></tr>
+<tr><td>2</td><td>mgmt</td><td>IETF-standardised management objects. Siblings: directory(1), experimental(3), <b>private(4)</b> (→ enterprises(1) → vendor numbers, e.g. Cisco = 9, so Cisco's MIBs live under 1.3.6.1.4.1.9), security(5), snmpV2(6), mail(7).</td></tr>
+<tr><td>1</td><td>mib-2</td><td>The standard MIB-II. Its children are protocol groups: system(1), interfaces(2), address translation(3), ip(4), icmp(5), tcp(6), udp(7), egp(8), cmot(9), transmission(10), snmp(11), rmon(16) … and later modules such as ipMIB(48).</td></tr>
+<tr><td>7</td><td>udp</td><td>The UDP group.</td></tr>
+<tr><td>1</td><td>udpInDatagrams</td><td>The object.</td></tr>
+</table></div>
+<p>Because the tree is ordered, OIDs have a natural <b>lexicographic order</b> — e.g. 1.3.6.1.2.1.7.1 &lt; 1.3.6.1.2.1.7.2 &lt; 1.3.6.1.2.1.7.5.1… This ordering is what makes <code>GetNextRequest</code> and "walking" a MIB possible (section 23).</p>
+</section>
+
+<!-- ============ 23 ============ -->
+<section id="protocol">
+<h2>23. The SNMP protocol: modes, message types, formats <span class="pg">p. 40–42</span></h2>
+<h3>Two ways to convey MIB info and commands <span class="pg">p. 40</span></h3>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Request-response mode versus trap mode">
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+    <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker>
+  </defs>
+  <g font-size="13" text-anchor="middle">
+    <rect x="60" y="20" width="240" height="44" rx="10" class="bxo"/><text x="180" y="47" font-weight="600">managing entity</text>
+    <rect x="60" y="160" width="240" height="44" rx="10" class="bxg"/><text x="180" y="187" font-weight="600">agent + MIB data (managed device)</text>
+    <rect x="460" y="20" width="240" height="44" rx="10" class="bxo"/><text x="580" y="47" font-weight="600">managing entity</text>
+    <rect x="460" y="160" width="240" height="44" rx="10" class="bxg"/><text x="580" y="187" font-weight="600">agent + MIB data (managed device)</text>
+  </g>
+  <path d="M130,64 V156" class="arr" marker-end="url(#ah2)"/><text x="122" y="115" font-size="13" text-anchor="end" fill="var(--accent)" font-weight="600">request</text>
+  <path d="M230,160 V68" class="arr2" marker-end="url(#ah3)"/><text x="238" y="115" font-size="13" fill="var(--accent2)" font-weight="600">response</text>
+  <path d="M580,160 V68" class="arr2" marker-end="url(#ah3)"/><text x="590" y="115" font-size="13" fill="var(--accent2)" font-weight="600">trap msg</text>
+  <text x="180" y="232" text-anchor="middle" font-size="14" font-weight="700">request/response mode</text>
+  <text x="580" y="232" text-anchor="middle" font-size="14" font-weight="700">trap mode</text>
+</svg>
+<figcaption>Polling (manager-initiated) vs. traps (agent-initiated, unsolicited).</figcaption>
+</figure>
+<ul>
+<li><b>Request/response mode (polling)</b> — the manager sends a request (get or set some MIB values) to the agent; the agent performs it and replies. Used for regular data collection (e.g. reading interface counters every 5 min) and for configuration.</li>
+<li><b>Trap mode (notifications)</b> — the agent sends an unsolicited <b>trap</b> to the manager when something exceptional happens (link down, reboot, authentication failure, temperature too high). No request precedes it.</li>
+</ul>
+<p>Why both? Polling alone means you only learn about a failure at the next poll, and polling everything frequently is expensive. Traps alone are unreliable (the device that fails may be unable to send anything; traps over UDP can be lost). So real systems poll at a moderate rate <em>and</em> listen for traps for fast notification.</p>
+
+<h3>Message types <span class="pg">p. 41</span></h3>
+<div class="tablewrap"><table>
+<tr><th>Message type</th><th>Direction</th><th>Function</th></tr>
+<tr><td><code>GetRequest</code></td><td rowspan="3">Manager → agent</td><td>"Get me data": return the values of the listed object instances.</td></tr>
+<tr><td><code>GetNextRequest</code></td><td>Return the value of the <b>next</b> object instance in lexicographic OID order after the one named. Lets a manager <em>walk</em> a MIB or a table without knowing in advance which instances exist.</td></tr>
+<tr><td><code>GetBulkRequest</code></td><td>Return a <b>block</b> of values (many successive GetNexts in one request) — efficient retrieval of large tables. (Added in SNMPv2.)</td></tr>
+<tr><td><code>InformRequest</code></td><td>Manager → manager</td><td>"Here's a MIB value" — informs a remote managing entity of values; unlike a trap, the receiver <b>acknowledges</b> it with a Response.</td></tr>
+<tr><td><code>SetRequest</code></td><td>Manager → agent</td><td>Set the value of one or more MIB objects (configuration/control, e.g. shut down an interface by setting <code>ifAdminStatus</code> to down(2)).</td></tr>
+<tr><td><code>Response</code></td><td>Agent → manager</td><td>Carries the values (or error) in response to any Get/Set/Inform request.</td></tr>
+<tr><td><code>Trap</code></td><td>Agent → manager</td><td>Unsolicited notification of an exceptional event; not acknowledged.</td></tr>
+</table></div>
+<p>The slide's parenthesis "(instance, next in list, block)" matches the three Get variants: <b>instance</b> = GetRequest, <b>next in list</b> = GetNextRequest, <b>block</b> = GetBulkRequest.</p>
+<div class="box extra"><span class="lbl">How a walk works (the basis of the <code>snmpwalk</code> command in Part D)</span>
+<pre><code>GetNext(1.3.6.1.2.1.7)      → 1.3.6.1.2.1.7.1.0 = 18234   (udpInDatagrams.0)
+GetNext(1.3.6.1.2.1.7.1.0)  → 1.3.6.1.2.1.7.2.0 = 51      (udpNoPorts.0)
+GetNext(1.3.6.1.2.1.7.2.0)  → 1.3.6.1.2.1.7.3.0 = 0       (udpInErrors.0)
+...                           (continue until the returned OID leaves the 1.3.6.1.2.1.7 subtree)</code></pre>
+<p>Each step feeds back the OID just returned. GetBulk does the same in one round trip with a <em>max-repetitions</em> count, which matters when a table has thousands of rows.</p>
+<p>In practice, informs are also widely sent agent → manager in SNMPv2c/v3 as "acknowledged traps", because plain traps over UDP may be lost silently.</p></div>
+
+<h3>Message formats <span class="pg">p. 42</span></h3>
+<p><b>Get/Set PDU</b> (used by GetRequest, GetNextRequest, SetRequest, Response):</p>
+<div class="pdu">
+<div class="hdr"><b>PDU type</b>0–3</div><div class="hdr"><b>Request ID</b></div><div class="hdr"><b>Error Status</b>0–5</div><div class="hdr"><b>Error Index</b></div>
+<div><b>Name</b>OID</div><div><b>Value</b></div><div><b>Name</b>OID</div><div><b>Value</b></div><div>…</div>
+</div>
+<p class="cmt" style="font-size:13px">Blue = Get/Set header; green = variables to get/set (the "variable bindings" list).</p>
+<ul>
+<li><b>PDU type (0–3)</b> — which operation: 0 = GetRequest, 1 = GetNextRequest, 2 = Response, 3 = SetRequest.</li>
+<li><b>Request ID</b> — chosen by the manager, copied into the Response; lets the manager match responses to requests and detect duplicates. Needed because SNMP runs over UDP — if no response arrives within a timeout, the manager retransmits.</li>
+<li><b>Error Status (0–5)</b> — in a Response: 0 noError, 1 tooBig (response wouldn't fit in a message), 2 noSuchName (unknown object), 3 badValue (wrong type/value in a Set), 4 readOnly, 5 genErr (other error). (SNMPv2 added more codes.)</li>
+<li><b>Error Index</b> — which variable binding (1, 2, …) caused the error.</li>
+<li><b>Variable bindings</b> — a list of (Name, Value) pairs. In a Get the values are empty placeholders (NULL); in the Response they are filled in; in a Set they are the new values. Several objects can be fetched in one message.</li>
+</ul>
+<p><b>Trap PDU</b> (SNMPv1):</p>
+<div class="pdu">
+<div class="hdr"><b>PDU type</b>4</div><div class="hdr"><b>Enterprise</b></div><div class="hdr"><b>Agent Addr</b></div><div class="hdr"><b>Trap Type</b>0–7</div><div class="hdr"><b>Specific code</b></div><div class="hdr"><b>Time stamp</b></div>
+<div><b>Name</b></div><div><b>Value</b></div><div>…</div>
+</div>
+<p class="cmt" style="font-size:13px">Blue = trap header; green = trap info (variable bindings giving details).</p>
+<ul>
+<li><b>PDU type = 4</b> — trap.</li>
+<li><b>Enterprise</b> — the OID of the type of device/software generating the trap (its <code>sysObjectID</code>, e.g. under 1.3.6.1.4.1.9 for Cisco).</li>
+<li><b>Agent Addr</b> — IP address of the agent that sent it.</li>
+<li><b>Trap Type</b> — the generic trap: 0 coldStart (agent rebooted, config may have changed), 1 warmStart (reinitialised, config unchanged), 2 linkDown, 3 linkUp, 4 authenticationFailure (someone used a wrong community/credentials), 5 egpNeighborLoss, 6 enterpriseSpecific.</li>
+<li><b>Specific code</b> — when Trap Type = enterpriseSpecific, a vendor-defined code saying which event.</li>
+<li><b>Time stamp</b> — the agent's <code>sysUpTime</code> (TimeTicks) when the event happened.</li>
+<li><b>Name/Value…</b> — variable bindings with details (e.g. <code>ifIndex</code> of the interface that went down).</li>
+</ul>
+<p>The whole thing is the <b>SNMP PDU</b>; it is wrapped in an SNMP message (version + community string in v1/v2c, or a security header in v3), encoded with ASN.1 BER (section 27), and carried in UDP.</p>
+<div class="box extra"><span class="lbl">Transport mapping (the "Transport Mappings" in the outline)</span>
+<ul>
+<li>SNMP normally runs over <b>UDP</b>: agents listen on <b>port 161</b> for requests; managers listen on <b>port 162</b> for traps/informs.</li>
+<li>Why UDP? Management must work precisely when the network is sick; TCP's connection setup and congestion back-off can stall on a lossy network, whereas a lightweight request/response with application-level retry (using the Request ID) is simple and robust. It also keeps agents cheap.</li>
+</ul></div>
+<div class="box note"><span class="lbl">Slide vs. standard</span>The slide says Trap Type "0–7"; SNMPv1 (RFC 1157) defines generic types 0–6. Also, in SNMPv2/v3 the trap no longer uses this special format: it uses the same layout as the Get/Set PDU (type 7, SNMPv2-Trap) with <code>sysUpTime.0</code> and <code>snmpTrapOID.0</code> as the first two variable bindings. Other v2 PDU numbers: GetBulk = 5, Inform = 6, Report = 8.</div>
+</section>
+
+<!-- ============ 24 ============ -->
+<section id="security">
+<h2>24. SNMP security and administration <span class="pg">p. 43</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li><b>Encryption</b>: DES-encrypt SNMP message</li>
+<li><b>Authentication</b>: compute, send MIC(m,k): compute hash (MIC) over message (m), secret shared key (k)</li>
+<li><b>Protection against playback</b>: use nonce</li>
+<li><b>View-based access control</b>: SNMP entity maintains a database of access rights, policies for various users; the database itself is accessible as a managed object!</li>
+</ul></div>
+<p>Why this matters: SNMP Set can reconfigure or shut down devices, and Get can leak the whole network's structure. SNMPv1/v2c's only "security" is a <em>community string</em> (default often "public"/"private") sent in plaintext — anyone sniffing can read it and reuse it. SNMPv3 added a <b>User-based Security Model (USM)</b> and a <b>View-based Access Control Model (VACM)</b>, which provide the four properties on the slide:</p>
+<h3>1. Confidentiality — encryption</h3>
+<p>The PDU is encrypted with a symmetric key shared between the user and the agent (originally <b>DES</b> in CBC mode; AES-128 was added later and is preferred because 56-bit DES is breakable). An eavesdropper sees only ciphertext.</p>
+<h3>2. Integrity and authentication — MIC</h3>
+<p>Sender and receiver share a secret key \(k\) (derived from the user's password). The sender computes a <b>Message Integrity Code</b> over the message and the key, and sends it along:</p>
+\[ \text{MIC}(m, k) = H(m \,\|\, k) \quad\text{(concept)} \]
+<p>The receiver recomputes the MIC from the received \(m\) and its own copy of \(k\); if it matches, the message (a) wasn't modified in transit and (b) came from someone who knows \(k\), i.e. the claimed user. An attacker without \(k\) cannot produce a valid MIC for a modified message because \(H\) is a cryptographic hash. In the real protocol this is <b>HMAC</b> (HMAC-MD5-96 or HMAC-SHA-96, now SHA-2 variants):</p>
+\[ \text{HMAC}(k,m) = H\big((k \oplus \text{opad}) \,\|\, H((k \oplus \text{ipad}) \,\|\, m)\big). \]
+<h3>3. Protection against playback (replay)</h3>
+<p>Even an authenticated message could be <em>recorded</em> and re-sent later (e.g. replay a "set interface down" command). A <b>nonce</b> — a value used only once — prevents that: the receiver rejects any message whose nonce it has seen or that is stale. In SNMPv3 USM the nonce role is played by the pair (<code>snmpEngineBoots</code>, <code>snmpEngineTime</code>): the agent's reboot counter and seconds since boot, which are included in the authenticated message; messages outside a 150-second time window are rejected.</p>
+<h3>4. View-based access control (VACM)</h3>
+<ul>
+<li>The SNMP entity keeps a <b>database of access rights</b>: which users/groups may <em>read</em>, <em>write</em> or <em>receive notifications</em> for which <b>views</b>. A view is a set of OID subtrees (e.g. "everything under 1.3.6.1.2.1 except the routing table").</li>
+<li>Rights also depend on the <b>security level</b> the request used: <code>noAuthNoPriv</code>, <code>authNoPriv</code> (authenticated, not encrypted — used in the lab in Part D) or <code>authPriv</code> (authenticated + encrypted).</li>
+<li>"<b>The database itself is accessible as a managed object!</b>" — the access-control tables are themselves MIB objects (e.g. <code>vacmAccessTable</code>), so an administrator can configure security remotely using SNMP itself. Elegant, but it means those objects must be very carefully protected — whoever can write them controls everything.</li>
+</ul>
+</section>
+
+<h2 class="part-title">Part C — The presentation problem and ASN.1</h2>
+
+<!-- ============ 25 ============ -->
+<section id="presentation">
+<h2>25. The presentation problem <span class="pg">p. 45–46</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 45</span>
+<b>Q</b>: does perfect memory-to-memory copy solve "the communication problem"? <b>A</b>: not always!
+<pre style="margin:6px 0"><code>struct {
+   char code;
+   int  x;
+} test;
+test.x = 256;
+test.code = 'a';</code></pre>
+Host 1 stores <code>test.code</code> = a, then <code>test.x</code> as bytes 00000001, 00000011. Host 2 stores <code>test.code</code> = a, then <code>test.x</code> as 00000011, 00000001. <b>Problem</b>: different data format, storage conventions.</div>
+<p>Suppose host 1 sends the raw bytes of <code>test</code> and host 2 copies them straight into its own memory. Each byte arrives perfectly, yet host 2 may read a different number! The reason is <b>byte order (endianness)</b>:</p>
+<ul>
+<li><b>Big-endian</b> (host 1 on the slide): the most significant byte is stored at the lowest address. Network byte order, SPARC, PowerPC.</li>
+<li><b>Little-endian</b> (host 2): least significant byte first. x86, most ARM configurations.</li>
+</ul>
+<div>
+<div class="mem"><b>host 1 (big-endian)</b><table><tr><th>addr</th><th>byte</th></tr><tr><td>+0</td><td>'a'</td></tr><tr><td>+1</td><td>00000001</td></tr><tr><td>+2</td><td>00000011</td></tr></table></div>
+<div class="mem"><b>host 2 (little-endian)</b><table><tr><th>addr</th><th>byte</th></tr><tr><td>+0</td><td>'a'</td></tr><tr><td>+1</td><td>00000011</td></tr><tr><td>+2</td><td>00000001</td></tr></table></div>
+</div>
+<p>Using the bytes drawn on the slide (0x01, 0x03 as a 16-bit value): host 1 interprets <code>01 03</code> as \(1\cdot256+3 = 259\). If those bytes are copied verbatim into host 2, host 2 reads the first byte as least significant: \(0x01 + 0x03\cdot256 = 769\). Same bytes, different number.</p>
+<p>Endianness is only one of the differences. Others: size of <code>int</code> (16/32/64 bits), alignment and padding inside structs (a compiler may insert 3 padding bytes after <code>char code</code>), character encoding (ASCII vs EBCDIC vs UTF-16), and floating-point format. So "memory-to-memory copy" does not communicate <em>meaning</em> — that is the <b>presentation problem</b>, the job of the OSI presentation layer (layer 6), which the Internet stack leaves to applications.</p>
+<div class="box note"><span class="lbl">Slide inconsistency</span>The code sets <code>test.x = 256</code>, which is 0x0100 (bytes 00000001 00000000), but the figure draws 00000001 00000011 (that is 259). The figure is just illustrating "same bytes, swapped order"; the arithmetic point is unaffected.</div>
+
+<h3>A real-life presentation problem <span class="pg">p. 46</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+An "aging 60's hippie" says "<b>Groovy!</b>"; both a <b>grandma</b> and a <b>2012 teenager</b> receive the word and are confused ("???").</div>
+<p>The word was transmitted perfectly — both heard "Groovy!" — but the meaning didn't get through, because each generation uses a different "format" (slang) for the same idea ("this pleases me"). Bits arriving intact ≠ meaning arriving intact.</p>
+</section>
+
+<!-- ============ 26 ============ -->
+<section id="solutions">
+<h2>26. Presentation problem: potential solutions <span class="pg">p. 47–48</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 47 (each asks: real-world analogy? pros and cons?)</span>
+<ol>
+<li>Sender learns receiver's format. Sender translates into receiver's format. Sender sends.</li>
+<li>Sender sends. Receiver learns sender's format. Receiver translates into receiver-local format.</li>
+<li>Sender translates to a host-independent format. Sends. Receiver translates to receiver-local format.</li>
+</ol></div>
+<p>The slide leaves the analogies and pros/cons as questions; here are answers.</p>
+<div class="tablewrap"><table>
+<tr><th>Option</th><th>Real-world analogy</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><b>1. Sender translates to receiver's format</b> ("receiver-makes-right" is the opposite; this is "sender-makes-right")</td><td>A tourist learns the local language before speaking; the hippie says "Cool, dude!" to the teenager and "How lovely, dear" to grandma.</td><td>Receiver does no work; only one translation, done once.</td><td>Sender must know <em>every</em> possible receiver format; with \(N\) formats each host needs \(N-1\) translators (\(N(N-1)\) in total). Can't send one message to many different receivers (broadcast/multicast). Adding a new machine type means updating every other host.</td></tr>
+<tr><td><b>2. Receiver translates from sender's format</b> ("receiver-makes-right")</td><td>The listener learns the speaker's slang / hires an interpreter at their end; a reader learns to read the original language.</td><td>Sender just sends native bytes — fast; one message can go to many receivers; when both share a format, no translation at all.</td><td>Every receiver must know every sender format (again \(N(N-1)\) translators); message must say which format it's in; new machine types require updating all receivers.</td></tr>
+<tr><td><b>3. Host-independent (canonical) intermediate format</b></td><td>A common lingua franca: everyone translates into English (or standard formal language) and back; the UN uses a few working languages; the slide's grandma/hippie/teen all map to "It is pleasing to me!".</td><td>Each host needs only <b>one</b> translator pair (its own format ↔ canonical): \(2N\) instead of \(N(N-1)\). New machine types only need their own translator. The format is self-describing and standardised.</td><td>Two translations every time, even when sender and receiver use the same native format (wasted work); the canonical form may be more verbose.</td></tr>
+</table></div>
+<h3>Solving the presentation problem <span class="pg">p. 48</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<ol><li>Translate local-host format to host-independent format</li><li>Transmit data in host-independent format</li><li>Translate host-independent format to remote-host format</li></ol>
+Picture: the hippie's "Groovy!" goes to a <b>presentation service</b>, becomes the neutral "It is pleasing to me!", and other presentation services render it as "Cat's pajamas!" for grandma and "Awesome, dude!" for the 2012 teenager — who now understand ("!").</div>
+<p>The Internet chose option 3. Every host needs only to translate to/from the shared standard. Familiar examples: <b>network byte order</b> (big-endian) for protocol header fields — C's <code>htonl()</code>/<code>ntohl()</code> convert host ↔ network order; XDR (used by NFS); JSON/XML; Protocol Buffers; and, for SNMP, <b>ASN.1 with BER</b>.</p>
+</section>
+
+<!-- ============ 27 ============ -->
+<section id="asn1">
+<h2>27. ASN.1, BER and TLV encoding <span class="pg">p. 49–51</span></h2>
+<div class="box slide"><span class="lbl">Slide p. 49: ASN.1 — Abstract Syntax Notation 1</span>
+<ul>
+<li><b>ISO standard X.680</b> — used extensively in the Internet; "like eating vegetables, knowing this is 'good for you'!"</li>
+<li><b>Defined data types, object constructors</b> — like SMI</li>
+<li><b>BER: Basic Encoding Rules</b> — specify how ASN.1-defined data objects are to be transmitted; each transmitted object has <b>Type, Length, Value (TLV)</b> encoding.</li>
+</ul></div>
+<p>There are two separate things:</p>
+<ul>
+<li><b>ASN.1 (abstract syntax)</b> — a language to <em>describe</em> data types, independent of any machine: primitive types (INTEGER, BOOLEAN, OCTET STRING, OBJECT IDENTIFIER, NULL, REAL…) and constructors to build structured types (SEQUENCE — like a struct; SEQUENCE OF — like a list; CHOICE — like a union). SMI is a subset of ASN.1 with SNMP-specific additions, which is why the slide says "like SMI".</li>
+<li><b>BER (transfer syntax, ITU-T X.690)</b> — rules for turning a value of an ASN.1 type into a byte stream that goes on the wire. It is the "host-independent format" of section 26.</li>
+</ul>
+<p>"Used extensively in the Internet": besides SNMP, ASN.1 encodings underlie X.509 certificates (every HTTPS certificate is DER, a strict subset of BER), LDAP, Kerberos, and cellular signalling protocols. The vegetables joke: it's tedious but everyone ends up depending on it.</p>
+
+<h3>TLV encoding <span class="pg">p. 50</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+<b>Idea</b>: transmitted data is <b>self-identifying</b>.
+<ul><li><b>T</b>: data type, one of the ASN.1-defined types</li><li><b>L</b>: length of data in bytes</li><li><b>V</b>: value of data, encoded according to the ASN.1 standard</li></ul>
+Tag values: 1 Boolean · 2 Integer · 3 Bitstring · 4 Octet string · 5 Null · 6 Object Identifier · 9 Real</div>
+<p>"Self-identifying" means a receiver can parse the stream without knowing in advance what's coming: the <b>Type</b> byte says how to interpret the value, the <b>Length</b> says how many bytes to read, so it can also skip values it doesn't understand and find the start of the next one. Structured values (SEQUENCE, tag 16, sent as 0x30) simply contain further TLVs in their V part, so TLVs nest like parentheses.</p>
+<div class="box extra"><span class="lbl">Beyond the slide: BER details you need to decode real bytes</span>
+<ul>
+<li><b>Tag byte</b>: bits 8–7 = class (00 universal, 01 application, 10 context-specific, 11 private), bit 6 = primitive(0)/constructed(1), bits 5–1 = tag number. For small universal primitive types the byte equals the tag number (INTEGER = 0x02, OCTET STRING = 0x04); a SEQUENCE is constructed, so 16 becomes 0x30. SNMP PDUs use context-specific constructed tags: GetRequest = 0xA0, GetNext = 0xA1, Response = 0xA2, Set = 0xA3, SNMPv1 Trap = 0xA4 (this is the "PDU type 0–4" of section 23).</li>
+<li><b>Length</b>: if &lt; 128, one byte (short form). Otherwise the first byte is 0x80 + (number of length bytes), followed by the length in big-endian (long form), e.g. 300 → <code>82 01 2C</code>.</li>
+<li><b>INTEGER value</b>: two's complement, big-endian, minimum number of bytes (a leading 0x00 is added if the top bit would otherwise make a positive number look negative, e.g. 128 → <code>02 02 00 80</code>).</li>
+<li><b>OBJECT IDENTIFIER value</b>: first two arcs combined as \(40\cdot a + b\) (1.3 → 43 = 0x2B), each remaining arc in base-128 with the high bit set on all but its last byte. So 1.3.6.1.2.1.7.1 → <code>06 07 2B 06 01 02 01 07 01</code>.</li>
+</ul></div>
+
+<h3>TLV encoding example <span class="pg">p. 51</span></h3>
+<div class="box slide"><span class="lbl">Slide</span>
+A module of data type declarations written in ASN.1: <code>lastname ::= OCTET STRING</code>, <code>weight ::= INTEGER</code>. Instances of the types specified in the module: <code>{weight, 259}</code>, <code>{lastname, "smith"}</code>. Both feed into <b>Basic Encoding Rules (BER)</b>, which produce the "transmitted byte stream": (bottom to top) 4, 5, s, m, i, t, h, 2, 2, 1, 3 — annotated "Type=4, octet string", "Length, 5 bytes", "Value, 5 octets (chars)", "Type=2, integer", "Length, 2 bytes", "Value, 259".</div>
+<p>The figure is drawn so that the first byte sent is at the <em>bottom</em>. In transmission order:</p>
+<div class="legend"><span><i style="background:var(--t)"></i>Type</span><span><i style="background:var(--l)"></i>Length</span><span><i style="background:var(--v)"></i>Value</span></div>
+<div class="bytes">
+<div class="byte T">04<small>OCTET STR</small></div><div class="byte L">05<small>5 bytes</small></div>
+<div class="byte V">73<small>'s'</small></div><div class="byte V">6D<small>'m'</small></div><div class="byte V">69<small>'i'</small></div><div class="byte V">74<small>'t'</small></div><div class="byte V">68<small>'h'</small></div>
+<div class="byte T">02<small>INTEGER</small></div><div class="byte L">02<small>2 bytes</small></div>
+<div class="byte V">01<small>high</small></div><div class="byte V">03<small>low</small></div>
+</div>
+<ul>
+<li><b>lastname = "smith"</b>: T = 4 (octet string), L = 5 (five characters), V = the five ASCII bytes s, m, i, t, h.</li>
+<li><b>weight = 259</b>: T = 2 (integer), L = 2, V = 259 in big-endian: \(259 = 1\cdot 256 + 3\) ⇒ bytes <code>01 03</code>. That's the "1, 3" at the top of the slide's stack. Note this <em>fixes</em> the byte-order problem of section 25: BER mandates big-endian, so every receiver knows <code>01 03</code> means 259, whatever its own CPU does.</li>
+</ul>
+<p>Total: 7 + 4 = 11 bytes. The receiver reads <code>04</code> → "an octet string follows", <code>05</code> → "five bytes", reads "smith"; then <code>02</code> → integer, <code>02</code> → two bytes, reads 0x0103 = 259 and converts it to its own local integer format.</p>
+
+<div class="calc" id="ber">
+<h4>Try it: BER/TLV encoder</h4>
+<label>Type <select id="berType">
+<option value="int">INTEGER (tag 2)</option>
+<option value="str">OCTET STRING (tag 4)</option>
+<option value="oid">OBJECT IDENTIFIER (tag 6)</option>
+<option value="bool">BOOLEAN (tag 1)</option>
+<option value="null">NULL (tag 5)</option>
+</select></label>
+<label>Value <input type="text" id="berVal" value="259"></label>
+<div class="legend"><span><i style="background:var(--t)"></i>Type</span><span><i style="background:var(--l)"></i>Length</span><span><i style="background:var(--v)"></i>Value</span></div>
+<div class="bytes" id="berOut"></div>
+<div class="out" id="berNote"></div>
+</div>
+<p class="cmt" style="font-size:13.5px">Try <code>smith</code> as OCTET STRING, <code>259</code>, <code>128</code>, <code>-1</code> as INTEGER, and <code>1.3.6.1.2.1.7.1</code> as OBJECT IDENTIFIER.</p>
+</section>
+
+<!-- ============ 28 ============ -->
+<section id="summary">
+<h2>28. Network management: summary <span class="pg">p. 52</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li>Network management — <b>extremely important: 80 % of network "cost"</b>; ASN.1 for data description; SNMP protocol as a tool for conveying information</li>
+<li>Network management: <b>more art than science</b> — what to measure/monitor? how to respond to failures? alarm correlation/filtering?</li>
+</ul></div>
+<ul>
+<li><b>80 % of cost</b> — buying equipment is the smaller part of a network's lifetime cost; most goes into <em>operating</em> it: staff, monitoring, troubleshooting, upgrades, downtime. Good management reduces this.</li>
+<li><b>ASN.1 for data description, SNMP as a tool</b> — the framework gives a common language and a transport; it doesn't tell you what to do with them.</li>
+<li><b>More art than science</b> — the hard questions have no formula:
+<ul>
+<li><em>What to measure/monitor?</em> — the granularity-vs-cost trade-off of Part A.</li>
+<li><em>How to respond to failures?</em> — procedures, priorities, automation vs. human judgement.</li>
+<li><em>Alarm correlation/filtering?</em> — one root failure (e.g. a core router dies) can trigger hundreds of alarms (every downstream device "unreachable", every service check failing). Correlation groups them and identifies the root cause; filtering suppresses the noise, so operators aren't flooded and don't start ignoring alarms. Recall the topology map of section 8.</li>
+</ul></li>
+</ul>
+</section>
+
+<!-- ============ 29 ============ -->
+<section id="netconf">
+<h2>29. NETCONF + YANG: towards more configuration automation <span class="pg">p. 53</span></h2>
+<p>The slide compares the classic SNMP+MIB framework with the modern NETCONF+YANG one. Every row, with an explanation:</p>
+<div class="tablewrap"><table>
+<tr><th>Aspect</th><th>SNMP + MIB</th><th>NETCONF + YANG</th><th>What it means</th></tr>
+<tr><td>Primary purpose</td><td>Network monitoring and statistics collection</td><td>Network configuration and state management</td><td>SNMP excels at reading counters; NETCONF was designed (RFC 6241) because operators were configuring devices by screen-scraping CLIs.</td></tr>
+<tr><td>Management protocol</td><td>SNMP</td><td>NETCONF</td><td>The wire protocols.</td></tr>
+<tr><td>Data model</td><td>MIB (defined using SMI)</td><td>YANG</td><td>YANG (RFC 6020/7950) is a modelling language for configuration and state data, playing the role SMI plays for SNMP — but readable, modular and with types, constraints and groupings.</td></tr>
+<tr><td>Data identification</td><td>Object Identifiers (OIDs)</td><td>Hierarchical data paths</td><td><code>1.3.6.1.2.1.2.2.1.10.3</code> vs something like <code>/interfaces/interface[name='eth0']/statistics/in-octets</code> — human-readable names instead of numbers.</td></tr>
+<tr><td>Data structure</td><td>Object- and table-based</td><td>Hierarchical tree structure</td><td>MIBs are flat scalars plus 2-D tables; YANG models nest naturally (containers, lists inside lists), matching how configuration is really structured.</td></tr>
+<tr><td>Configuration changes</td><td>Supported via SNMP SET, but with limitations</td><td>Designed for structured configuration management</td><td>Few vendors made their full configuration writable via MIBs; Sets are per-object and awkward for large changes.</td></tr>
+<tr><td>Transaction support</td><td>Limited support for atomic multi-object changes</td><td>Supports transactional configuration changes, validation, and commit operations</td><td>NETCONF has separate datastores (<em>running</em>, <em>candidate</em>, <em>startup</em>): edit the candidate, <code>&lt;validate&gt;</code> it, then <code>&lt;commit&gt;</code> all at once — all-or-nothing; <code>&lt;lock&gt;</code> prevents concurrent edits; confirmed-commit rolls back automatically if you lose contact (e.g. you locked yourself out).</td></tr>
+<tr><td>Data retrieval</td><td>GET, GETNEXT, GETBULK</td><td>GET, GET-CONFIG</td><td>NETCONF's <code>&lt;get-config&gt;</code> returns only configuration (from a chosen datastore); <code>&lt;get&gt;</code> returns config + operational state; both support filters selecting a subtree.</td></tr>
+<tr><td>Notifications</td><td>SNMP Trap / Inform</td><td>NETCONF Notifications</td><td>Event streams the client subscribes to (RFC 5277).</td></tr>
+<tr><td>Security</td><td>SNMPv3 authentication and encryption</td><td>SSH-based secure communication</td><td>NETCONF runs over SSH (port 830) or TLS, reusing well-understood secure transports instead of a protocol-specific security model.</td></tr>
+<tr><td>Data encoding</td><td>ASN.1 BER</td><td>XML</td><td>Binary, compact, hard for humans vs. textual, verbose, readable and tool-friendly. (RESTCONF, a later HTTP-based sibling, also allows JSON.)</td></tr>
+<tr><td>Automation support</td><td>Limited, particularly for complex configuration tasks</td><td>Well-suited for model-driven network automation</td><td>Tools (Ansible, Python ncclient, controllers) can generate configuration from YANG models and push it to many devices transactionally.</td></tr>
+<tr><td>Typical use cases</td><td>Network monitoring, fault detection, performance statistics</td><td>Configuration automation, configuration validation, and network state management</td><td>In practice they coexist: SNMP for monitoring, NETCONF/YANG for configuring.</td></tr>
+</table></div>
+</section>
+
+<h2 class="part-title">Part D — SNMP hands-on</h2>
+
+<!-- ============ 30 ============ -->
+<section id="lab">
+<h2>30. Lab topology: Layer 1/2/3 setup <span class="pg">p. 54–55</span></h2>
+<p>Page 54 is the "SNMP Hands-on" title. Page 55 shows the lab network in two views — physical cabling (top) and the logical IP subnet (bottom):</p>
+<figure>
+<svg viewBox="0 0 760 380" role="img" aria-label="Lab physical and logical topology">
+  <text x="20" y="22" font-size="13" font-weight="700" fill="var(--accent)">Physical (Layer 1/2)</text>
+  <rect x="300" y="30" width="140" height="40" rx="8" class="bxo"/><text x="370" y="55" text-anchor="middle" font-size="13" font-weight="600">Router</text>
+  <rect x="300" y="120" width="140" height="40" rx="8" class="bxa"/><text x="370" y="145" text-anchor="middle" font-size="13" font-weight="600">Switch (Cat 2960)</text>
+  <rect x="30" y="120" width="120" height="40" rx="8" class="bx"/><text x="90" y="145" text-anchor="middle" font-size="13" font-weight="600">Linux server</text>
+  <rect x="600" y="120" width="130" height="40" rx="8" class="bxg"/><text x="665" y="145" text-anchor="middle" font-size="13" font-weight="600">Wireless AP</text>
+  <line x1="370" y1="70" x2="370" y2="120" class="lnd"/>
+  <line x1="150" y1="140" x2="300" y2="140" class="lnd"/>
+  <line x1="440" y1="140" x2="600" y2="140" class="lnd"/>
+  <g font-size="12" class="halo">
+    <text x="378" y="85">Ge0/1</text><text x="378" y="114">Ge0/1</text>
+    <text x="156" y="133">eth1</text><text x="250" y="133">Ge0/21</text>
+    <text x="446" y="133">Ge0/3</text><text x="556" y="133">Ge0/0</text>
+  </g>
+  <text x="20" y="215" font-size="13" font-weight="700" fill="var(--accent)">Logical (Layer 3): VLAN 10, 192.168.10.0/24</text>
+  <line x1="60" y1="285" x2="720" y2="285" stroke="var(--accent)" stroke-width="3"/>
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="70" y="230" width="140" height="34" rx="7" class="bxo"/><text x="140" y="252">Router Ge0/1.10</text>
+    <line x1="140" y1="264" x2="140" y2="285" class="lnd"/><text x="140" y="305" font-weight="700">.1</text><text x="140" y="321" class="muted">gateway</text>
+    <rect x="240" y="315" width="120" height="34" rx="7" class="bx"/><text x="300" y="337">Server Eth1</text>
+    <line x1="300" y1="285" x2="300" y2="315" class="lnd"/><text x="316" y="302" font-weight="700">.2</text>
+    <rect x="400" y="315" width="130" height="34" rx="7" class="bxg"/><text x="465" y="337">AP Ge0/0.10</text>
+    <line x1="465" y1="285" x2="465" y2="315" class="lnd"/><text x="481" y="302" font-weight="700">.3</text>
+    <rect x="570" y="230" width="140" height="34" rx="7" class="bxa"/><text x="640" y="252">Switch Vlan 10</text>
+    <line x1="640" y1="264" x2="640" y2="285" class="lnd"/><text x="640" y="305" font-weight="700">.4</text><text x="640" y="321" class="muted">mgmt IP (SVI)</text>
+  </g>
+</svg>
+<figcaption>Redrawn from page 55. All four devices sit in one subnet, so the manager can reach every agent.</figcaption>
+</figure>
+<ul>
+<li><b>Physical</b>: the router's <code>Ge0/1</code> connects to the switch's <code>Ge0/1</code>; the Linux server's <code>eth1</code> connects to switch port <code>Ge0/21</code>; the AP's <code>Ge0/0</code> connects to switch port <code>Ge0/3</code>.</li>
+<li><b>Logical</b>: everyone is in <b>VLAN 10, subnet 192.168.10.0/24</b>:
+<ul>
+<li>192.168.10.<b>1</b> — router subinterface <code>Ge0/1.10</code>. A <em>subinterface</em> (the ".10") is a logical interface that handles frames tagged with 802.1Q VLAN 10 on the physical port — the "router-on-a-stick" design; the router is the subnet's default gateway.</li>
+<li>192.168.10.<b>2</b> — Linux server <code>Eth1</code>.</li>
+<li>192.168.10.<b>3</b> — AP subinterface <code>Ge0/0.10</code>.</li>
+<li>192.168.10.<b>4</b> — switch interface <code>Vlan 10</code>. A layer-2 switch has no IP on its ports; to be managed over IP (SNMP, SSH) it gets an address on a virtual "switched virtual interface" in a VLAN. That's the address queried later with <code>snmpwalk</code>.</li>
+</ul></li>
+</ul>
+</section>
+
+<!-- ============ 31 ============ -->
+<section id="labgoal">
+<h2>31. SNMP: monitoring networks and servers <span class="pg">p. 56</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul><li>Packet loss? No answer to ping and telnet? Routing table is not calculated?
+<ul><li>Bandwidth saturates</li><li>CPU load is too high</li><li>Available memory is out</li></ul></li>
+<li>Configure SNMPv3 service on network equipment, servers and end-user devices</li><li>And more information</li></ul></div>
+<p>The symptoms on top (loss, no ping/telnet reply, routing protocol not converging) often have resource-exhaustion causes underneath, each of which SNMP can measure directly:</p>
+<div class="tablewrap"><table>
+<tr><th>Cause</th><th>Why it produces the symptom</th><th>What to poll via SNMP</th></tr>
+<tr><td>Bandwidth saturates</td><td>Queues overflow → packet loss, high delay.</td><td>IF-MIB <code>ifHCInOctets</code>/<code>ifHCOutOctets</code> (rate), <code>ifInDiscards</code>/<code>ifOutDiscards</code>, <code>ifSpeed</code>/<code>ifHighSpeed</code>.</td></tr>
+<tr><td>CPU load too high</td><td>The control plane can't answer ping/telnet, and can't process routing updates → routes not calculated.</td><td>HOST-RESOURCES-MIB <code>hrProcessorLoad</code> (servers); vendor MIBs on routers (Cisco: CISCO-PROCESS-MIB <code>cpmCPUTotal5minRev</code>); UCD-SNMP-MIB load averages on Linux.</td></tr>
+<tr><td>Available memory is out</td><td>Can't store routes/ARP entries/buffers; processes crash.</td><td>HOST-RESOURCES-MIB <code>hrStorageUsed</code>/<code>hrStorageSize</code>; Linux UCD-SNMP-MIB <code>memAvailReal</code>; vendor memory-pool MIBs.</td></tr>
+</table></div>
+<p>So the lab's aim: run an SNMPv3 agent on every device type — network equipment (router, switch), servers, end-user devices — so one manager can collect all these numbers. "And more information": SNMP also gives uptime, interface status, ARP/route tables, temperatures, etc.</p>
+</section>
+
+<!-- ============ 32 ============ -->
+<section id="cisco">
+<h2>32. Enabling SNMPv3 on a Cisco router and switch <span class="pg">p. 57</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+Same setting applied to router and switch: <b>User name</b>: iith · <b>Group name</b>: iithauth · <b>Password</b>: iithsnmp · <b>Authentication protocol</b>: MD5</div>
+<pre><code>switch1(config)#snmp-server engineID local 192168010004
+switch1(config)#snmp-server group iithauth v3 auth
+switch1(config)#snmp-server user iith iithauth v3 auth md5 iithsnmp</code></pre>
+<p>Line by line (all typed in global configuration mode, <code>configure terminal</code>):</p>
+<ol>
+<li><code>snmp-server engineID local 192168010004</code> — sets this device's <b>SNMP engine ID</b>, the unique identifier of an SNMPv3 entity. USM uses it to <em>localise</em> keys: the user's password is hashed together with the engine ID, so the same password yields a different key on each device (a key stolen from one device is useless on another). Here the ID is chosen mnemonically from the switch's IP 192.168.010.004. <em>Note:</em> because keys depend on it, set the engine ID <b>before</b> creating users; changing it later invalidates existing users, which must be re-created.</li>
+<li><code>snmp-server group iithauth v3 auth</code> — creates group <b>iithauth</b> for SNMPv3 with security level <b>auth</b> = authNoPriv: messages must be authenticated (MIC) but are not encrypted. A group is where VACM access rights live (optionally with <code>read</code>/<code>write</code> view names; without them the default read view covers the standard tree).</li>
+<li><code>snmp-server user iith iithauth v3 auth md5 iithsnmp</code> — creates user <b>iith</b> in group <b>iithauth</b>, using SNMPv3 with authentication protocol <b>HMAC-MD5</b> and password <b>iithsnmp</b>.</li>
+</ol>
+<p><b>Getting information</b> from the Catalyst 2960 switch, from the Linux machine (net-snmp tools):</p>
+<pre><code>$ snmpwalk -v 3 -u iith -l authNoPriv -A iithsnmp 192.168.10.4</code></pre>
+<div class="tablewrap"><table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>snmpwalk</code></td><td>Walks the MIB with repeated GetNext requests (section 23) and prints every object.</td></tr>
+<tr><td><code>-v 3</code></td><td>Use SNMPv3.</td></tr>
+<tr><td><code>-u iith</code></td><td>Security (user) name.</td></tr>
+<tr><td><code>-l authNoPriv</code></td><td>Security level: authenticated, not encrypted — must match the group's <code>auth</code> level.</td></tr>
+<tr><td><code>-A iithsnmp</code></td><td>Authentication pass-phrase.</td></tr>
+<tr><td><code>192.168.10.4</code></td><td>The agent: the switch's Vlan 10 address (UDP port 161 by default).</td></tr>
+</table></div>
+<div class="box extra"><span class="lbl">Useful variations</span>
+<pre><code><span class="cmt"># be explicit about the auth protocol (net-snmp's default has changed across versions)</span>
+$ snmpwalk -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp 192.168.10.4 system
+<span class="cmt"># one value: uptime (TimeTicks) and interface byte counters</span>
+$ snmpget  -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp 192.168.10.4 SNMPv2-MIB::sysUpTime.0
+$ snmpwalk -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp 192.168.10.4 IF-MIB::ifHCInOctets
+<span class="cmt"># the UDP group from section 21, numerically</span>
+$ snmpwalk -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp -On 192.168.10.4 1.3.6.1.2.1.7
+<span class="cmt"># GetBulk-based walk: much faster on big tables</span>
+$ snmpbulkwalk -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp 192.168.10.4 ifTable</code></pre>
+<p>Typical output lines look like <code>SNMPv2-MIB::sysDescr.0 = STRING: Cisco IOS Software, C2960 Software …</code> and <code>IF-MIB::ifOperStatus.1 = INTEGER: up(1)</code>.</p>
+<p>In a production network you'd use <code>v3 priv</code> + <code>auth sha … priv aes 128 …</code> and <code>-l authPriv -a SHA -x AES -X &lt;privpass&gt;</code>: MD5 and DES are considered weak today, and authNoPriv sends all data (but not the password) in the clear.</p></div>
+</section>
+
+<!-- ============ 33 ============ -->
+<section id="linux">
+<h2>33. Enabling SNMPv3 on a Linux server <span class="pg">p. 58</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+Give the same configuration to the Linux server. Edit <code>/etc/snmp/snmpd.conf</code>; restart snmpd; get system information from your friends.</div>
+<pre><code># vi /etc/snmp/snmpd.conf
+createUser iith MD5 iithsnmp
+rwuser iith auth
+
+# AGENT BEHAVIOR
+# Comment for Local system
+# Uncomment for all interfaces
+agentAddress udp:161,udp6:[::1]:161
+
+# service snmpd restart</code></pre>
+<ul>
+<li><code>createUser iith MD5 iithsnmp</code> — net-snmp directive creating SNMPv3 USM user <b>iith</b> with MD5 authentication and pass-phrase <b>iithsnmp</b> (same credentials as the Cisco devices, so one manager configuration works everywhere). With no privacy protocol given, the user can't do authPriv. (Pass-phrases must be ≥ 8 characters; "iithsnmp" is exactly 8.) On startup snmpd converts this into a localised key and stores it in its persistent file (typically <code>/var/lib/snmp/snmpd.conf</code>); the helper <code>net-snmp-create-v3-user</code> does the same.</li>
+<li><code>rwuser iith auth</code> — grants user <b>iith</b> <b>read-write</b> access, requiring at least the <b>auth</b> security level (authNoPriv or better). (<code>rouser</code> would grant read-only — safer if you don't need Set.) This is the net-snmp shorthand for VACM configuration.</li>
+<li><code>agentAddress udp:161,udp6:[::1]:161</code> — where the agent listens. <code>udp:161</code> = UDP port 161 on <b>all IPv4 interfaces</b>; <code>udp6:[::1]:161</code> = IPv6 only on loopback. The default packaged config listens on localhost only (e.g. <code>agentAddress udp:127.0.0.1:161</code>) — that's the "comment for local system / uncomment for all interfaces" note: to be pollable from other machines you must enable the all-interfaces line.</li>
+<li><code>service snmpd restart</code> (or <code>systemctl restart snmpd</code>) — reload the configuration.</li>
+<li><b>"Get system information from your friends"</b> — query a classmate's server, e.g.
+<pre style="margin:6px 0"><code>$ snmpwalk -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp &lt;friend's IP&gt; system
+$ snmpwalk -v3 -u iith -l authNoPriv -a MD5 -A iithsnmp &lt;friend's IP&gt; HOST-RESOURCES-MIB::hrStorageTable</code></pre>
+If it times out: check <code>ss -ulpn | grep 161</code> on their side (is snmpd listening on the right address?) and the host firewall (UDP 161 allowed?).</li>
+</ul>
+</section>
+
+<h2 class="part-title">Part E — Board notes: flow-based monitoring (from the lecture, not in the PDF)</h2>
+
+<!-- ============ 34 ============ -->
+<section id="board">
+<h2>34. What was on the board</h2>
+<p>The lecture extended the slides' "Flow-based monitoring" idea (section 11) into a concrete pipeline. Reading the board left to right:</p>
+<div class="box slide"><span class="lbl">Board</span>
+<ul>
+<li><b>Flow Features</b> ← computed per <b>Flow</b>, where a flow is identified by a <b>5-tuple</b> or a <b>2-tuple</b>.</li>
+<li><b>CIC Flow Meter ⇐ Packet Capture</b> (an arrow loops back from CICFlowMeter up to "Flow Features"), and <b>Port-Mirroring</b> feeds the capture. The left sketch shows a switch with cables. Its traffic is copied out and saved as packet lists (capture files).</li>
+<li><b>Flow Meter <u>Lite</u></b> → <b>Flow Rules</b>, <b>Counters</b>, <b>Passive Flow Remove</b>. The right sketch shows a controller "C" above several switches, plus a flow table with the columns <b>Match | Act. | Counters</b>.</li>
+</ul></div>
+<p>So the two routes to the same goal, <em>flow features</em>, are:</p>
+<ol>
+<li><b>Heavy route</b>: copy every packet (port mirroring) → store it (packet capture) → have CICFlowMeter group packets into flows and compute ~80 features.</li>
+<li><b>Lite route</b>: don't copy packets at all. Install per-flow <b>rules</b> in SDN switches and let each rule's <b>counters</b> count the flow's packets and bytes. When the flow ends, the switch <b>removes</b> the rule and reports the final counters by itself ("passive"). Features are computed from those counters.</li>
+</ol>
+<p>The flooding-vs-switching question explains why route 1 needs port mirroring in the first place, so we start there.</p>
+</section>
+
+<!-- ============ 35 ============ -->
+<section id="flooding">
+<h2>35. Flooding vs switching (and the controller "servicing" a new flow)</h2>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="Flooding: frame copied to all ports. Switching: frame sent only to destination, with a mirror copy to a capture box.">
+  <defs>
+    <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+    <marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker>
+  </defs>
+  <text x="180" y="20" text-anchor="middle" font-size="14" font-weight="700">(a) Flooding</text>
+  <text x="560" y="20" text-anchor="middle" font-size="14" font-weight="700">(b) Switching + mirror port</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="130" y="130" width="100" height="40" rx="8" class="bxo"/><text x="180" y="155">hub / flood</text>
+    <rect x="30" y="45" width="70" height="34" rx="6" class="bxa"/><text x="65" y="67">A (src)</text>
+    <rect x="260" y="45" width="70" height="34" rx="6" class="bx"/><text x="295" y="67">B</text>
+    <rect x="30" y="225" width="70" height="34" rx="6" class="bx"/><text x="65" y="247">C (dst)</text>
+    <rect x="260" y="225" width="70" height="34" rx="6" class="bx"/><text x="295" y="247">D</text>
+    <rect x="510" y="130" width="100" height="40" rx="8" class="bxa"/><text x="560" y="155">switch</text>
+    <rect x="410" y="45" width="70" height="34" rx="6" class="bxa"/><text x="445" y="67">A (src)</text>
+    <rect x="640" y="45" width="70" height="34" rx="6" class="bx"/><text x="675" y="67">B</text>
+    <rect x="410" y="225" width="70" height="34" rx="6" class="bx"/><text x="445" y="247">C (dst)</text>
+    <rect x="620" y="225" width="120" height="34" rx="6" class="bxg"/><text x="680" y="247">capture box</text>
+  </g>
+  <path d="M90,79 L150,128" class="arr" marker-end="url(#fa)"/>
+  <path d="M215,128 L270,82" class="arr" marker-end="url(#fa)"/>
+  <path d="M150,172 L90,222" class="arr" marker-end="url(#fa)"/>
+  <path d="M215,172 L270,222" class="arr" marker-end="url(#fa)"/>
+  <path d="M470,79 L530,128" class="arr" marker-end="url(#fa)"/>
+  <path d="M530,172 L470,222" class="arr" marker-end="url(#fa)"/>
+  <line x1="595" y1="128" x2="650" y2="82" class="ln" stroke-dasharray="3 4"/>
+  <path d="M598,172 L660,222" class="arr2" stroke-dasharray="6 4" marker-end="url(#fb)"/>
+  <text x="180" y="290" text-anchor="middle" font-size="12" class="muted">every port gets a copy: B and D see A→C traffic</text>
+  <text x="560" y="290" text-anchor="middle" font-size="12" class="muted">only C gets it; the SPAN port gets a deliberate copy</text>
+  <text x="672" y="205" font-size="11.5" fill="var(--accent2)" class="halo">mirror copy</text>
+</svg>
+<figcaption>Flooding gives everyone a copy for free. Switching delivers only to the destination, so a monitor has to ask for a copy (port mirroring).</figcaption>
+</figure>
+<div class="tablewrap"><table>
+<tr><th></th><th>Flooding</th><th>Switching (forwarding)</th></tr>
+<tr><td>What happens to a frame</td><td>Sent out of <b>every port except the one it came in on</b>.</td><td>Sent out of <b>only the port where the destination lives</b>.</td></tr>
+<tr><td>When it happens</td><td>Always in a <b>hub</b> (a layer-1 repeater). In a <b>switch</b> it happens for broadcast frames (<code>ff:ff:ff:ff:ff:ff</code>, e.g. ARP requests, DHCP Discover), for most multicast, and for <b>unknown unicast</b> (destination MAC not yet in the MAC table).</td><td>In a switch, once the destination MAC is in its MAC (CAM) table. The switch <em>learns</em> by recording each frame's <b>source</b> MAC against its ingress port.</td></tr>
+<tr><td>Bandwidth</td><td>Wasted: every link carries every frame. One shared collision domain in a hub.</td><td>Efficient: each port carries only its own traffic, so many conversations run in parallel.</td></tr>
+<tr><td>Security / privacy</td><td>Any host can sniff everyone's traffic (NIC in promiscuous mode).</td><td>A host sees only its own traffic plus broadcasts.</td></tr>
+<tr><td>Monitoring</td><td>Easy: plug a sniffer into any port and you see everything.</td><td>Hard: a sniffer on an ordinary port sees almost nothing. You need <b>port mirroring</b> or a TAP (section 36).</td></tr>
+<tr><td>Failure mode</td><td>Loops cause broadcast storms (the "L2 loop" on page 5).</td><td>If the MAC table overflows (e.g. a MAC-flooding attack), the switch falls back to flooding unknown unicast and behaves like a hub.</td></tr>
+</table></div>
+<p>The switch's learning algorithm in four lines:</p>
+<pre><code>on frame (src, dst) arriving at port p:
+    MAC_table[src] = p                      <span class="cmt"># learn (with an ageing timer, ~300 s)</span>
+    if dst is broadcast or dst not in MAC_table:  FLOOD to all ports except p
+    elif MAC_table[dst] == p:                     DROP  <span class="cmt"># filter: dst is on the same segment</span>
+    else:                                         FORWARD to MAC_table[dst]</code></pre>
+
+<h3>"Servicing" a new flow in SDN</h3>
+<p>The right-hand sketch moves the same decision into an <b>SDN controller</b>. An OpenFlow switch has no built-in learning logic, only a flow table. When a packet matches no rule (a <b>table-miss</b>), the switch sends it to the controller as a <b>Packet-In</b>. The controller then <em>services</em> the request in one of two ways:</p>
+<ul>
+<li><b>Flood it</b>: if the controller doesn't yet know where the destination is, it answers with a <b>Packet-Out</b> whose action is <code>FLOOD</code>. This is the same flooding as above, now decided by software.</li>
+<li><b>Switch it</b>: once the destination is known, the controller sends a <b>Flow-Mod</b> that installs a rule <em>match = this flow → action = output port k</em>. Every later packet of that flow is switched in hardware without bothering the controller.</li>
+</ul>
+<p>This is why SDN suits flow monitoring. Each installed rule <em>is</em> a flow, and the switch keeps <b>counters</b> on every rule automatically (section 40). How specific the match is (5-tuple or 2-tuple) decides how fine the flows are (section 37).</p>
+<div class="box note"><span class="lbl">Interpretation note</span>The board itself doesn't show "flooding vs servicing". I've read "servicing" as the controller handling (servicing) a table-miss packet, either by flooding it or by installing a switching rule. If your lecturer meant something else by it, the flooding/switching contrast above still holds.</div>
+</section>
+
+<!-- ============ 36 ============ -->
+<section id="mirror">
+<h2>36. Port mirroring and packet capture</h2>
+<p><b>Port mirroring</b> (Cisco: <b>SPAN</b>, Switched Port ANalyzer) tells a switch to send a copy of every frame seen on one or more <em>source</em> ports or VLANs out of a <em>destination</em> (monitor) port. A capture machine on that port records the frames with <code>tcpdump</code>/Wireshark into <code>.pcap</code> files. These are the stacked "packet lists" in the left-hand sketch.</p>
+<pre><code><span class="cmt">! Cisco: copy both directions of Gi0/21 (the server) to Gi0/24 (capture box)</span>
+monitor session 1 source interface Gi0/21 both
+monitor session 1 destination interface Gi0/24
+
+<span class="cmt"># on the capture box: full packets, rotate a new file every 100 MB</span>
+$ sudo tcpdump -i eth1 -w trace.pcap -C 100
+<span class="cmt"># or headers only (section 11): first 128 bytes of each packet</span>
+$ sudo tcpdump -i eth1 -s 128 -w hdrs.pcap</code></pre>
+<ul>
+<li><b>Variants</b>: local SPAN (same switch); <b>RSPAN</b> (the copy is carried over a dedicated VLAN to another switch); <b>ERSPAN</b> (the copy is GRE-encapsulated and routed over IP to a remote collector).</li>
+<li><b>Limits</b>:
+<ul>
+<li><b>Oversubscription.</b> Mirroring both directions of a 1 Gb/s full-duplex port can produce up to 2 Gb/s of copies, which a 1 Gb/s monitor port can't carry. Excess copies are silently dropped.</li>
+<li><b>Lower priority.</b> The switch gives mirroring lower priority than real forwarding, so copies can be lost under load.</li>
+<li><b>Missing frames.</b> Errored frames are usually not mirrored.</li>
+</ul>
+A hardware <b>network TAP</b> splits the light or electrical signal itself and loses nothing, but it costs money and must be inserted in the link.</li>
+<li><b>Cost</b> (from section 10): every byte is copied, stored and later re-read. That's ≈1 TB/day per direction for a saturated 100 Mb/s link. This is the "heavy" route.</li>
+</ul>
+</section>
+
+<!-- ============ 37 ============ -->
+<section id="tuples">
+<h2>37. What is a flow? 5-tuple vs 2-tuple</h2>
+<p>A <b>flow</b> is a set of packets that share the same values of a chosen <b>flow key</b> and are close together in time. The key decides how fine-grained the flows are.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>5-tuple flow</th><th>2-tuple flow</th></tr>
+<tr><td>Key</td><td>(src IP, dst IP, src port, dst port, protocol)</td><td>(src IP, dst IP)</td></tr>
+<tr><td>What one flow represents</td><td>One <b>transport connection / conversation</b>, e.g. one TCP connection from a browser to a web server.</td><td><b>All</b> traffic between a pair of hosts, across every application and connection.</td></tr>
+<tr><td>Example</td><td><code>10.0.0.1:51000 → 10.0.0.2:80 TCP</code> and <code>10.0.0.1:51001 → 10.0.0.2:80 TCP</code> are <b>two</b> flows.</td><td>Both of those, plus any SSH or DNS between the two hosts, form <b>one</b> flow <code>10.0.0.1 → 10.0.0.2</code>.</td></tr>
+<tr><td>Number of flows / table entries</td><td>Large: a busy host opens thousands of connections.</td><td>Much smaller: at most one per host pair.</td></tr>
+<tr><td>What you can learn</td><td>Per-application behaviour (the port gives the service), connection timing, TCP flags.</td><td>Who talks to whom and how much: traffic-matrix and "top talker" questions.</td></tr>
+<tr><td>Good for</td><td>Intrusion detection, application classification, per-connection QoS.</td><td>Capacity planning, coarse anomaly detection (e.g. one host suddenly sends 100× more), scan detection.</td></tr>
+<tr><td>Cost in an SDN switch</td><td>One rule per connection. This can exhaust the switch's flow table (TCAM is small, typically a few thousand entries) and generates a Packet-In for every new connection.</td><td>Far fewer rules and Packet-Ins. This is the "lite" choice.</td></tr>
+</table></div>
+<ul>
+<li><b>Direction.</b> A flow can be <em>unidirectional</em> (A→B and B→A are separate flows, as in NetFlow or one OpenFlow rule) or <em>bidirectional</em> (both directions form one flow, as in CICFlowMeter). In bidirectional flows the first packet seen defines the <b>forward</b> direction, and replies are <b>backward</b>.</li>
+<li><b>Ending a flow.</b> Because ports get reused, the key alone isn't enough. A flow ends at a <b>TCP FIN/RST</b>, after an <b>idle timeout</b> (no packets for a while), or at an <b>active/hard timeout</b> that caps very long flows so they get reported periodically.</li>
+<li>Other granularities exist: a <b>3-tuple</b> (dst IP, dst port, protocol) means "traffic to a service"; NetFlow v5 adds the ToS byte and input interface to the 5-tuple.</li>
+</ul>
+</section>
+
+<!-- ============ 38 ============ -->
+<section id="features">
+<h2>38. Flow features</h2>
+<p><b>Flow features</b> are numbers computed per flow that summarise its behaviour without keeping the packets. They are the input to dashboards and, increasingly, to <b>machine-learning</b> classifiers that label flows as normal vs attack, or by application (video, VoIP, web, …). The main families:</p>
+<div class="tablewrap"><table>
+<tr><th>Family</th><th>Examples</th><th>Why it's useful</th></tr>
+<tr><td>Volume</td><td>total packets and bytes, forward and backward</td><td>Size of the conversation. Asymmetry shows a download vs an upload.</td></tr>
+<tr><td>Time</td><td>flow duration; bytes/s, packets/s</td><td>Long and slow (SSH) vs short and bursty (web) vs fast and constant (video).</td></tr>
+<tr><td>Packet length statistics</td><td>min / max / mean / std of packet size, per direction</td><td>VoIP has small constant packets; bulk transfer has full-MTU (1500 B) packets.</td></tr>
+<tr><td>Inter-arrival time (IAT)</td><td>min / max / mean / std of the gap between consecutive packets</td><td>Periodicity (VoIP every 20 ms, malware beacons), burstiness.</td></tr>
+<tr><td>TCP flags</td><td>counts of SYN, FIN, RST, PSH, ACK, URG</td><td>Many SYNs and no ACKs = SYN flood or port scan. Many RSTs = refused connections.</td></tr>
+<tr><td>Header / window</td><td>header bytes, initial TCP window per direction</td><td>Fingerprints the OS or tool.</td></tr>
+<tr><td>Activity</td><td>active time vs idle time (mean/max/min)</td><td>Interactive sessions alternate between activity and idleness.</td></tr>
+<tr><td>Ratios</td><td>down/up ratio, average packet size</td><td>Normalised shape of the flow.</td></tr>
+</table></div>
+
+<h3>Worked example: computing features by hand</h3>
+<p>One TCP connection <code>10.0.0.1:51000 → 10.0.0.2:80</code> (an HTTP fetch). Forward (F) = client→server, backward (B) = server→client.</p>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>time (ms)</th><th>dir</th><th>size (B)</th><th>flags / content</th></tr>
+<tr><td>1</td><td>0</td><td>F</td><td>60</td><td>SYN</td></tr>
+<tr><td>2</td><td>10</td><td>B</td><td>60</td><td>SYN, ACK</td></tr>
+<tr><td>3</td><td>11</td><td>F</td><td>52</td><td>ACK</td></tr>
+<tr><td>4</td><td>20</td><td>F</td><td>400</td><td>PSH, ACK (HTTP GET)</td></tr>
+<tr><td>5</td><td>45</td><td>B</td><td>1500</td><td>ACK (data)</td></tr>
+<tr><td>6</td><td>46</td><td>B</td><td>1500</td><td>PSH, ACK (data)</td></tr>
+<tr><td>7</td><td>60</td><td>F</td><td>52</td><td>ACK</td></tr>
+<tr><td>8</td><td>70</td><td>F</td><td>52</td><td>FIN, ACK</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>Feature</th><th>Computation</th><th>Value</th></tr>
+<tr><td>Flow duration</td><td>\(t_{\text{last}} - t_{\text{first}} = 70 - 0\)</td><td>70 ms</td></tr>
+<tr><td>Total fwd / bwd packets</td><td>F = {1,3,4,7,8}, B = {2,5,6}</td><td>5 / 3</td></tr>
+<tr><td>Total fwd / bwd bytes</td><td>\(60+52+400+52+52\); \(60+1500+1500\)</td><td>616 / 3060</td></tr>
+<tr><td>Flow bytes/s</td><td>\(3676 / 0.070\)</td><td>≈ 52 514 B/s</td></tr>
+<tr><td>Flow packets/s</td><td>\(8 / 0.070\)</td><td>≈ 114.3</td></tr>
+<tr><td>Fwd packet length max / min / mean</td><td>\(616/5\)</td><td>400 / 52 / 123.2</td></tr>
+<tr><td>Bwd packet length max / min / mean</td><td>\(3060/3\)</td><td>1500 / 60 / 1020</td></tr>
+<tr><td>Flow IATs</td><td>gaps: 10, 1, 9, 25, 1, 14, 10</td><td>mean 10, max 25, min 1 ms</td></tr>
+<tr><td>Fwd IATs</td><td>fwd times 0, 11, 20, 60, 70 → gaps 11, 9, 40, 10</td><td>mean 17.5, max 40, min 9 ms</td></tr>
+<tr><td>Bwd IATs</td><td>bwd times 10, 45, 46 → gaps 35, 1</td><td>mean 18 ms</td></tr>
+<tr><td>Down/Up ratio</td><td>bwd packets / fwd packets</td><td>0.6</td></tr>
+<tr><td>Average packet size</td><td>\(3676/8\)</td><td>459.5 B</td></tr>
+<tr><td>SYN / FIN / PSH flag counts</td><td>packets 1, 2 / 8 / 4, 6</td><td>2 / 1 / 2</td></tr>
+</table></div>
+<p>The mean IAT can be checked another way: \( \bar{\text{IAT}} = \frac{\text{duration}}{N-1} = \frac{70}{7} = 10 \) ms. The shape is obvious from the numbers: a small request upstream, large full-MTU packets downstream, a short life. That's a typical web fetch. A SYN-flood flow would instead show 1 packet, a SYN count of 1, 0 backward packets and near-zero duration.</p>
+<p class="cmt" style="font-size:13.5px">(Illustrative. CICFlowMeter's exact conventions differ in details, e.g. some length features count only payload bytes.)</p>
+<p>With a <b>2-tuple</b> key, this connection would be merged with every other connection between the two hosts, so per-connection details like the SYN/FIN pattern get blurred. That is the granularity trade-off of section 7 again.</p>
+</section>
+
+<!-- ============ 39 ============ -->
+<section id="cic">
+<h2>39. CICFlowMeter</h2>
+<p><b>CICFlowMeter</b> is an open-source flow generator from the <b>Canadian Institute for Cybersecurity (CIC)</b>, University of New Brunswick, originally called ISCXFlowMeter. It is written in Java, and a Python port also exists. The board's arrow <b>"CIC Flow Meter ⇐ Packet Capture"</b> is its input. Its output, looping back on the board, is <b>flow features</b>.</p>
+<ol>
+<li><b>Input</b>: a <code>.pcap</code> file (offline) or a live interface. In practice that's the mirror port from section 36.</li>
+<li><b>Flow assembly</b>: every packet is mapped to a <b>bidirectional 5-tuple flow</b> (Flow ID like <code>10.0.0.2-10.0.0.1-80-51000-6</code>). The first packet sets the forward direction.</li>
+<li><b>Termination</b>: a TCP flow ends on <b>FIN</b>. Any flow also ends at the <b>flow timeout</b> (default 120 s), after which a new flow starts with the same key. An <b>activity timeout</b> (default 5 s) separates "active" and "idle" periods inside a flow.</li>
+<li><b>Output</b>: one CSV row per flow with <b>~80 features</b> covering all the families in section 38. Examples: <code>Flow Duration</code>, <code>Tot Fwd Pkts</code>, <code>Tot Bwd Pkts</code>, <code>TotLen Fwd Pkts</code>, <code>Fwd Pkt Len Max/Min/Mean/Std</code>, <code>Flow Byts/s</code>, <code>Flow Pkts/s</code>, <code>Flow IAT Mean/Std/Max/Min</code>, <code>Fwd IAT Tot</code>, <code>Bwd IAT Mean</code>, <code>SYN/FIN/RST/PSH/ACK/URG Flag Cnt</code>, <code>Down/Up Ratio</code>, <code>Pkt Size Avg</code>, <code>Init Fwd Win Byts</code>, <code>Active Mean</code>, <code>Idle Mean</code>, … Researchers then add a <code>Label</code> column (BENIGN, DDoS, PortScan, …).</li>
+</ol>
+<p>The well-known intrusion-detection datasets <b>CIC-IDS2017</b> and <b>CSE-CIC-IDS2018</b> were produced exactly this way: attacks were run in a testbed, packets were captured, and CICFlowMeter turned them into labelled flow-feature CSVs used to train ML intrusion detectors.</p>
+<div class="grid2">
+<div class="box extra"><span class="lbl">Strengths</span>
+<ul><li>Very rich features: per-packet timing (IAT), lengths, flags. Good inputs for ML.</li><li>Works on any capture, offline and repeatable.</li><li>Standard tool, so results compare with published datasets.</li></ul></div>
+<div class="box note"><span class="lbl">Weaknesses</span>
+<ul><li>Needs <b>every packet</b>: port mirroring and packet capture, with all the bandwidth, disk and CPU costs of section 10.</li><li>Struggles at high line rates. It is a software tool, and mirror ports drop packets under load.</li><li>Captures may contain payloads, which raises privacy concerns.</li><li>Typically offline, so there's a delay before features exist.</li></ul></div>
+</div>
+</section>
+
+<!-- ============ 40 ============ -->
+<section id="fml">
+<h2>40. Flow Meter <em>Lite</em>: features from SDN flow rules and counters</h2>
+<p>The circled word <b>"Lite"</b> is the point. Get flow features <em>without capturing packets</em> by letting the network switches do the counting. The board lists the three ingredients: <b>Flow Rules</b>, <b>Counters</b>, <b>Passive Flow Remove</b>. The sketch beside them shows a controller C managing OpenFlow switches, each with a <b>Match | Action | Counters</b> table.</p>
+<figure>
+<svg viewBox="0 0 760 360" role="img" aria-label="SDN controller exchanging Packet-In, Flow-Mod, Stats and Flow-Removed with an OpenFlow switch whose flow table has match, action, counters and timeouts">
+  <defs>
+    <marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+    <marker id="gb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker>
+  </defs>
+  <rect x="20" y="20" width="240" height="54" rx="10" class="bxo"/>
+  <text x="140" y="43" text-anchor="middle" font-size="14" font-weight="700">SDN controller "C"</text>
+  <text x="140" y="62" text-anchor="middle" font-size="12">+ Flow Meter Lite app</text>
+  <rect x="20" y="276" width="240" height="54" rx="10" class="bxa"/>
+  <text x="140" y="300" text-anchor="middle" font-size="14" font-weight="700">OpenFlow switch</text>
+  <text x="140" y="318" text-anchor="middle" font-size="12">forwards packets, counts per rule</text>
+  <path d="M60,272 V80" class="arr" marker-end="url(#ga)"/><text x="66" y="180" font-size="13" font-weight="700" fill="var(--accent)" class="halo">1</text>
+  <path d="M110,80 V272" class="arr2" marker-end="url(#gb)"/><text x="116" y="180" font-size="13" font-weight="700" fill="var(--accent2)" class="halo">2</text>
+  <path d="M160,272 V80" class="arr" stroke-dasharray="5 4" marker-end="url(#ga)" marker-start="url(#ga)"/><text x="166" y="180" font-size="13" font-weight="700" fill="var(--accent)" class="halo">3</text>
+  <path d="M215,272 V80" class="arr" marker-end="url(#ga)"/><text x="221" y="180" font-size="13" font-weight="700" fill="var(--accent)" class="halo">4</text>
+  <g font-size="12.5">
+    <text x="290" y="34"><tspan font-weight="700">1 Packet-In</tspan> — table-miss: first packet of a new flow goes to C</text>
+    <text x="290" y="56"><tspan font-weight="700">2 Flow-Mod</tspan> — C installs a rule (5- or 2-tuple match),</text>
+    <text x="310" y="74">idle/hard timeout, SEND_FLOW_REM flag</text>
+    <text x="290" y="96"><tspan font-weight="700">3 Stats request/reply</tspan> — C polls counters (active, optional)</text>
+    <text x="290" y="118"><tspan font-weight="700">4 Flow-Removed</tspan> — rule expires; switch pushes final</text>
+    <text x="310" y="136">counters by itself (passive flow remove)</text>
+  </g>
+  <g font-size="11.5">
+    <rect x="290" y="170" width="450" height="26" class="bxa"/>
+    <text x="298" y="188" font-weight="700">Match</text><text x="508" y="188" font-weight="700">Action</text><text x="578" y="188" font-weight="700">Counters</text><text x="690" y="188" font-weight="700">Timeout</text>
+    <rect x="290" y="196" width="450" height="30" class="bx"/>
+    <text x="298" y="215">10.0.0.1:51000→10.0.0.2:80 TCP</text><text x="508" y="215">out:2</text><text x="578" y="215">5 pkt, 616 B</text><text x="690" y="215">idle 5s</text>
+    <rect x="290" y="226" width="450" height="30" class="bx"/>
+    <text x="298" y="245">10.0.0.2 → 10.0.0.1 (2-tuple)</text><text x="508" y="245">out:1</text><text x="578" y="245">3 pkt, 3060 B</text><text x="690" y="245">idle 5s</text>
+    <rect x="290" y="256" width="450" height="30" class="bx"/>
+    <text x="298" y="275">* (table-miss, lowest priority)</text><text x="508" y="275">to C</text><text x="578" y="275">—</text><text x="690" y="275">none</text>
+    <line x1="500" y1="170" x2="500" y2="286" class="lnd"/><line x1="570" y1="170" x2="570" y2="286" class="lnd"/><line x1="682" y1="170" x2="682" y2="286" class="lnd"/>
+  </g>
+  <text x="515" y="310" text-anchor="middle" font-size="12" class="muted">flow table inside the switch: one rule = one flow</text>
+</svg>
+<figcaption>The four OpenFlow messages Flow Meter Lite relies on, and a flow table whose per-rule counters stand in for packet capture.</figcaption>
+</figure>
+<h3>The three ingredients</h3>
+<ul>
+<li><b>Flow rules.</b> When a new flow's first packet causes a table-miss, the controller installs a rule whose <em>match</em> defines the flow: a 5-tuple for fine features, a 2-tuple for a cheaper "lite" view. The rule's <em>action</em> forwards the packet normally, so monitoring rides on forwarding for free.</li>
+<li><b>Counters.</b> OpenFlow requires every flow entry to keep a <b>packet count</b>, <b>byte count</b> and <b>duration</b> (<code>duration_sec</code> + <code>duration_nsec</code>). The switch ASIC updates them at line rate, with no copying and no extra traffic. The controller can poll them (message 3) to build a time series.</li>
+<li><b>Passive flow remove.</b> The rule is installed with an <code>idle_timeout</code> (remove after N s with no matching packet, meaning the flow has ended) and/or a <code>hard_timeout</code> (remove after N s regardless, which caps long flows), plus the <code>OFPFF_SEND_FLOW_REM</code> flag. On expiry the switch itself sends a <b>Flow-Removed</b> message carrying the match, the reason (idle / hard / delete), the duration and the final packet and byte counts. That is a complete flow record, delivered without any polling. This mirrors how NetFlow exports a record when a flow expires.</li>
+</ul>
+<h3>Features it can derive</h3>
+<p>From one Flow-Removed record with packet count \(P\), byte count \(B\) and duration \(D\):</p>
+\[ \text{bytes/s} = \frac{B}{D},\qquad \text{packets/s} = \frac{P}{D},\qquad \text{mean packet size} = \frac{B}{P},\qquad \text{mean IAT} \approx \frac{D}{P-1}. \]
+<p>With one rule per direction, the forward and backward rules give fwd/bwd counts, the down/up ratio, and byte asymmetry. Polling counters every few seconds adds burstiness and active/idle behaviour at that coarser time resolution.</p>
+<div class="box note"><span class="lbl">Subtlety: idle timeout inflates the duration</span>When a rule is removed for <code>IDLE_TIMEOUT</code>, its reported duration includes the final idle period. The flow's real active duration is about \(D - T_{\text{idle}}\). In the example table, the 5-tuple rule lives 70 ms + 5 s, so you subtract the 5 s before computing rates.</div>
+<p>What it <b>cannot</b> see: individual packet sizes (so no min/max/std of length), per-packet IATs, TCP flags, header fields or payload. Those exist only in packets, which the lite approach never touches. Other limits:</p>
+<ul>
+<li><b>Flow-table size.</b> 5-tuple rules can overflow it.</li>
+<li><b>Controller load.</b> There's one Packet-In per new flow.</li>
+<li><b>Short flows.</b> The first packet goes via the controller, so it may not be counted on the rule.</li>
+</ul>
+</section>
+
+<!-- ============ 41 ============ -->
+<section id="compare">
+<h2>41. Capture-based (CICFlowMeter) vs counter-based (Flow Meter Lite)</h2>
+<div class="tablewrap"><table>
+<tr><th>Aspect</th><th>CICFlowMeter (packet capture)</th><th>Flow Meter Lite (SDN counters)</th></tr>
+<tr><td>Data source</td><td>Every packet, copied by port mirroring / TAP</td><td>Per-rule counters inside the switches</td></tr>
+<tr><td>Extra network traffic</td><td>A full copy of the monitored traffic</td><td>Only small control messages (Packet-In, Flow-Mod, Flow-Removed, stats)</td></tr>
+<tr><td>Storage</td><td>pcap files: ~TB/day at high rates</td><td>One small record per flow</td></tr>
+<tr><td>Feature richness</td><td>~80 features incl. IAT stats, length distribution, flags, window sizes</td><td>Counts, bytes, duration and the rates/averages derived from them</td></tr>
+<tr><td>Timeliness</td><td>Usually offline, after capture</td><td>Near real time: records arrive as flows expire</td></tr>
+<tr><td>Scalability limits</td><td>Mirror-port bandwidth, capture-box CPU and disk</td><td>Flow-table (TCAM) size, controller Packet-In rate</td></tr>
+<tr><td>Granularity knob</td><td>Fixed: bidirectional 5-tuple</td><td>Chosen by the rule's match (5-tuple ↔ 2-tuple ↔ wildcards)</td></tr>
+<tr><td>Privacy</td><td>Payloads may be captured</td><td>No payload ever leaves the switch</td></tr>
+<tr><td>Requires</td><td>Any switch with SPAN, plus a capture server</td><td>OpenFlow/SDN switches and a controller</td></tr>
+<tr><td>Good for</td><td>Research datasets, ML-based IDS training, forensics</td><td>Continuous, network-wide, low-cost monitoring and coarse anomaly detection</td></tr>
+</table></div>
+<p>This is the slides' recurring <b>granularity vs cost</b> trade-off (sections 7, 10, 11, 14) made concrete:</p>
+<ul>
+<li>Use the <em>lite</em> counters everywhere, all the time, for the "broader overview".</li>
+<li>Switch on mirroring + CICFlowMeter only where and when the overview shows something worth "deep inspection".</li>
+</ul>
+</section>
+
+<h2 class="part-title">Wrap-up</h2>
+
+<section id="errata">
+<h2>Slide typos and inconsistencies (so they don't confuse you)</h2>
+<div class="tablewrap"><table>
+<tr><th>Page</th><th>Slide says</th><th>Correct / meaning</th></tr>
+<tr><td>6</td><td>"Can't access to Google" … "Can proxy reach Facebook?"</td><td>Same idea — whatever site is failing.</td></tr>
+<tr><td>18, 26</td><td>"glow"</td><td>"grow".</td></tr>
+<tr><td>12, 22, 24</td><td>"より引用", "より抜粋"</td><td>Japanese: "quoted from", "excerpted from" (image credits).</td></tr>
+<tr><td>23</td><td>Japanese bullets</td><td>"Required quality changes: Email/FTP/Web → downlink throughput first; P2P → uplink throughput also needed; Network game → low latency."</td></tr>
+<tr><td>34</td><td>OBJECT IDENTIFIED, Guage32, Time Ticks, IPaddress</td><td><code>OBJECT IDENTIFIER</code>, <code>Gauge32</code>, <code>TimeTicks</code>, <code>IpAddress</code>.</td></tr>
+<tr><td>36</td><td>OBJECT TYPE, ORGANZATION, "IETF SNPv2", dates "941101000Z"/"019331000Z"</td><td><code>OBJECT-TYPE</code>, <code>ORGANIZATION</code>, SNMPv2, <code>"9411010000Z"</code>.</td></tr>
+<tr><td>37</td><td>UDPInDatagrams, UDInErrors, "underliverable"</td><td><code>udpInDatagrams</code>, <code>udpInErrors</code>, "undeliverable".</td></tr>
+<tr><td>42</td><td>Trap Type (0–7)</td><td>SNMPv1 generic traps are 0–6.</td></tr>
+<tr><td>45</td><td><code>test.x = 256</code> drawn as 00000001 00000011</td><td>256 = 00000001 00000000; the drawn bytes are 259. The point (byte order) stands.</td></tr>
+</table></div>
+</section>
+
+<section id="selftest">
+<h2>Self-test questions</h2>
+<details><summary>1. Name the four key parts of the SNMP framework and say what each does.</summary>MIB (distributed store of managed-object values), SMI (data-definition language for MIB objects), SNMP protocol (moves info/commands between manager and agents), security &amp; administration (authentication, privacy, access control — the main addition of SNMPv3).</details>
+<details><summary>2. Decode the OID 1.3.6.1.2.1.7.4.</summary>iso(1).identified-organization(3).dod(6).internet(1).mgmt(2).mib-2(1).udp(7).udpOutDatagrams(4) — the number of UDP datagrams sent.</details>
+<details><summary>3. Why does SNMP have both polling and traps?</summary>Polling gives regular data but detects events only at the next poll and costs resources; traps give immediate notice of exceptional events but are unacknowledged UDP and can be lost, and a failed device may not send one. Together they give timely and reliable monitoring.</details>
+<details><summary>4. What is GetNextRequest for, and what property of OIDs makes it work?</summary>It returns the next object instance after a given OID, allowing a manager to traverse ("walk") a MIB or table without knowing which instances exist. It works because OIDs are totally ordered lexicographically.</details>
+<details><summary>5. BER-encode the INTEGER 259 and the OCTET STRING "smith".</summary><code>02 02 01 03</code> and <code>04 05 73 6D 69 74 68</code>.</details>
+<details><summary>6. Give the three solutions to the presentation problem and the main drawback of each.</summary>(1) Sender translates to receiver format — sender must know all receiver formats, can't multicast. (2) Receiver translates from sender format — receiver must know all sender formats. (3) Canonical intermediate format — two translations even between identical machines (but only 2N translators). The Internet uses (3), e.g. ASN.1/BER, network byte order.</details>
+<details><summary>7. How does SNMPv3 protect against (a) eavesdropping, (b) modification/impersonation, (c) replay?</summary>(a) DES/AES encryption of the PDU; (b) a MIC (HMAC) over the message with a shared secret key; (c) a nonce — in USM, engine boots/time with a time window.</details>
+<details><summary>8. Why does a Counter32 octet counter on a 10 Gb/s link make 5-minute polling useless?</summary>It wraps every \(2^{32}\cdot 8/10^{10} \approx 3.4\) s, so it wraps ~87 times between polls; the difference is meaningless. Use Counter64 (<code>ifHCInOctets</code>).</details>
+<details><summary>9. How much disk does a full dump of a 100 Mb/s link need per day? How can you avoid it?</summary>≈ 1.08 TB/day per direction at full load. Use interface counters for volume, 1-in-N sampling (sFlow/NetFlow) for trends, header-only (≈128 B) capture for protocol mix; keep full captures only for targeted R&amp;D/security/troubleshooting.</details>
+<details><summary>10. Why plan capacity for the peak, and why does a linear extrapolation underestimate when to upgrade?</summary>Users experience the busy hour — if the peak exceeds capacity they suffer even if the average is fine. Demand typically grows by a percentage per period (exponentially), so it accelerates and crosses the threshold sooner than a straight-line extrapolation predicts.</details>
+<details><summary>11. Contrast SNMP+MIB with NETCONF+YANG in three ways.</summary>Purpose: monitoring vs. configuration. Encoding/transport: ASN.1 BER over UDP with SNMPv3 security vs. XML over SSH. Transactions: per-object Set with limited atomicity vs. candidate datastore, validate and commit (all-or-nothing). Also OIDs vs. hierarchical paths, tables vs. trees.</details>
+<details><summary>12. In the lab, why does the switch have the IP 192.168.10.4 even though it's a layer-2 device?</summary>The address is on a switched virtual interface (<code>Vlan 10</code>), used only to manage the switch itself (SNMP, SSH); its ports forward frames at layer 2 regardless.</details>
+<details><summary>13. Why is port mirroring needed with a switch but not with a hub?</summary>A hub floods every frame to every port, so any port sees all traffic. A switch forwards a known-unicast frame only to the destination's port, so a monitor needs the switch to deliberately copy (mirror) the traffic to it.</details>
+<details><summary>14. When does a learning switch still flood?</summary>For broadcast frames, (most) multicast, and unknown-unicast frames whose destination MAC isn't yet in the MAC table (or after the table overflows).</details>
+<details><summary>15. 5-tuple vs 2-tuple flows: which gives more flows, and what do you lose with the 2-tuple?</summary>The 5-tuple gives more flows (one per connection). The 2-tuple merges every connection between a host pair, so you lose per-application and per-connection detail (ports, SYN/FIN patterns) but need far fewer table entries.</details>
+<details><summary>16. What does "passive flow remove" mean in Flow Meter Lite?</summary>Rules are installed with idle/hard timeouts and the SEND_FLOW_REM flag. When a rule expires, the switch itself sends a Flow-Removed message with the final packet/byte counts and duration, so the controller gets a complete flow record without polling.</details>
+<details><summary>17. Name two features CICFlowMeter can compute that counter-based Flow Meter Lite cannot.</summary>Any of: per-packet inter-arrival time statistics (min/max/std), packet-length min/max/std, TCP flag counts, initial window size, header lengths. These need individual packets.</details>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement, btn=document.getElementById('themebtn');
+  try{var saved=localStorage.getItem('ch9-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('ch9-theme',next);}catch(e){}
+  });
+
+  // KaTeX
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+    }
+  });
+
+  function fmtBytes(b){
+    var u=['B','kB','MB','GB','TB','PB'],i=0;
+    while(b>=1000&&i<u.length-1){b/=1000;i++;}
+    return (b>=100?b.toFixed(0):b>=10?b.toFixed(1):b.toFixed(2))+' '+u[i];
+  }
+  function fmtTime(s){
+    if(!isFinite(s)) return '∞';
+    if(s<120) return s.toFixed(2)+' s';
+    if(s<7200) return (s/60).toFixed(1)+' min';
+    if(s<172800) return (s/3600).toFixed(1)+' h';
+    if(s<3.156e7*2) return (s/86400).toFixed(1)+' days';
+    return (s/3.156e7).toFixed(1)+' years';
+  }
+
+  // dump calculator
+  function dump(){
+    var r=parseFloat(document.getElementById('dRate').value)||0,
+        u=(parseFloat(document.getElementById('dUtil').value)||0)/100,
+        d=parseFloat(document.getElementById('dDir').value)||1,
+        days=parseFloat(document.getElementById('dDays').value)||0;
+    var Bps=r*1e6/8*u*d;
+    document.getElementById('dOut').innerHTML='Data rate to disk: <b>'+fmtBytes(Bps)+'/s</b> · per hour: <b>'+fmtBytes(Bps*3600)+'</b> · per day: <b>'+fmtBytes(Bps*86400)+'</b> · for '+days+' day(s): <b>'+fmtBytes(Bps*86400*days)+'</b> <span class="cmt">(excluding pcap per-packet overhead)</span>';
+  }
+  ['dRate','dUtil','dDir','dDays'].forEach(function(id){document.getElementById(id).addEventListener('input',dump);});
+  dump();
+
+  // wrap calculator
+  function wrap(){
+    var g=parseFloat(document.getElementById('wRate').value)||0;
+    var Bps=g*1e9/8;
+    var t32=Bps>0?Math.pow(2,32)/Bps:Infinity, t64=Bps>0?Math.pow(2,64)/Bps:Infinity;
+    document.getElementById('wOut').innerHTML='Counter32 (octets) wraps every <b>'+fmtTime(t32)+'</b>; Counter64 every <b>'+fmtTime(t64)+'</b> (at full line rate).';
+  }
+  document.getElementById('wRate').addEventListener('input',wrap); wrap();
+
+  // BER encoder
+  var tagName={1:'BOOLEAN',2:'INTEGER',4:'OCTET STR',5:'NULL',6:'OID'};
+  function hex(b){return (b<16?'0':'')+b.toString(16).toUpperCase();}
+  function encLen(n){
+    if(n<128) return [n];
+    var out=[]; while(n>0){out.unshift(n&255); n=Math.floor(n/256);}
+    return [0x80|out.length].concat(out);
+  }
+  function encInt(s){
+    if(!/^\s*-?\d+\s*$/.test(s)) throw new Error('Enter a whole number, e.g. 259 or -1.');
+    var v=BigInt(s.trim()), bytes=[];
+    if(v>=0n){
+      do{bytes.unshift(Number(v&255n)); v>>=8n;}while(v>0n);
+      if(bytes[0]&0x80) bytes.unshift(0);
+    }else{
+      do{bytes.unshift(Number(v&255n)); v>>=8n;}while(v<-1n);
+      if(!(bytes[0]&0x80)) bytes.unshift(0xFF);
+    }
+    return bytes;
+  }
+  function encOid(s){
+    var p=s.trim().split('.');
+    if(p.length<2||p.some(function(x){return !/^\d+$/.test(x);})) throw new Error('Enter a dotted OID with at least two arcs, e.g. 1.3.6.1.2.1.7.1');
+    var a=p.map(function(x){return BigInt(x);});
+    if(a[0]>2n) throw new Error('First arc must be 0, 1 or 2.');
+    if(a[0]<2n&&a[1]>39n) throw new Error('Second arc must be < 40 when the first arc is 0 or 1.');
+    var arcs=[a[0]*40n+a[1]].concat(a.slice(2)), out=[];
+    arcs.forEach(function(v){
+      var grp=[Number(v&127n)]; v>>=7n;
+      while(v>0n){grp.unshift(Number(v&127n)|0x80); v>>=7n;}
+      out=out.concat(grp);
+    });
+    return out;
+  }
+  function ber(){
+    var t=document.getElementById('berType').value, s=document.getElementById('berVal').value,
+        out=document.getElementById('berOut'), note=document.getElementById('berNote'), tag, val, labels=[];
+    out.innerHTML=''; note.textContent=''; note.className='out';
+    try{
+      if(t==='int'){tag=2; val=encInt(s); labels=val.map(function(){return '';});}
+      else if(t==='str'){tag=4; val=Array.from(new TextEncoder().encode(s)); labels=val.map(function(b){return (b>=32&&b<127)?"'"+String.fromCharCode(b)+"'":'';});}
+      else if(t==='oid'){tag=6; val=encOid(s); labels=val.map(function(b){return b&0x80?'cont.':'';});}
+      else if(t==='bool'){tag=1; var x=s.trim().toLowerCase(); if(x!=='true'&&x!=='false') throw new Error('Enter true or false.'); val=[x==='true'?0xFF:0x00]; labels=[x];}
+      else {tag=5; val=[]; }
+    }catch(e){note.className='out err'; note.textContent=e.message; return;}
+    var L=encLen(val.length), html='';
+    html+='<div class="byte T">'+hex(tag)+'<small>'+tagName[tag]+'</small></div>';
+    L.forEach(function(b,i){html+='<div class="byte L">'+hex(b)+'<small>'+(L.length>1&&i===0?'long form':'len '+val.length)+'</small></div>';});
+    val.forEach(function(b,i){html+='<div class="byte V">'+hex(b)+'<small>'+(labels[i]||'&nbsp;')+'</small></div>';});
+    out.innerHTML=html;
+    note.textContent='Total '+(1+L.length+val.length)+' bytes on the wire: '+[tag].concat(L,val).map(hex).join(' ');
+  }
+  document.getElementById('berType').addEventListener('change',function(){
+    var d={int:'259',str:'smith',oid:'1.3.6.1.2.1.7.1',bool:'true',null:''};
+    document.getElementById('berVal').value=d[this.value]; ber();
+  });
+  document.getElementById('berVal').addEventListener('input',ber);
+  ber();
+})();
+</script>
+</body>
+</html>

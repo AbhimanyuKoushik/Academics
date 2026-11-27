@@ -1,0 +1,349 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Power &amp; Thermal Exam Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, sticky section nav, heat-ramp accent (cool blue → hot orange) as the subject's own scale */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2230; --muted:#5b6578; --line:#dde2ea;
+  --cool:#2f6fd6; --hot:#e0561b; --warm:#c98a00; --ok:#1f8a4c; --bad:#c53030;
+  --chip:#eaf0fa; --hotbg:#fdf0e9;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --surface:#181e28; --fg:#e4e8ef; --muted:#9aa4b6; --line:#2a3342;
+  --cool:#6ea2ff; --hot:#ff8a52; --warm:#e8b23a; --ok:#4cc985; --bad:#ff7a7a;
+  --chip:#1c2738; --hotbg:#2a1d16; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181e28; --fg:#e4e8ef; --muted:#9aa4b6; --line:#2a3342;
+  --cool:#6ea2ff; --hot:#ff8a52; --warm:#e8b23a; --ok:#4cc985; --bad:#ff7a7a;
+  --chip:#1c2738; --hotbg:#2a1d16; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top h1{font:800 clamp(28px,5vw,40px)/1.1 var(--display);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+header.top p{margin:0;color:var(--muted)}
+.ramp{height:4px;border-radius:2px;margin:14px 0 0;background:linear-gradient(90deg,var(--cool),var(--warm),var(--hot))}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+  display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
+nav.toc a{font:500 13px var(--body);color:var(--fg);text-decoration:none;background:var(--chip);padding:5px 10px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{outline:2px solid var(--cool);outline-offset:1px}
+
+section{padding-top:30px;scroll-margin-top:56px}
+h2{font:800 22px/1.2 var(--display);margin:0 0 4px;display:flex;gap:10px;align-items:baseline;text-wrap:balance}
+h2 .n{font:600 13px var(--mono);color:var(--hot)}
+h3{font:600 14px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:20px 0 8px}
+.lede{color:var(--muted);margin:0 0 6px}
+ul{margin:0;padding-left:20px;display:grid;gap:4px}
+li::marker{color:var(--muted)}
+b{font-weight:600}
+code,.eq{font-family:var(--mono);font-size:13.5px}
+.eqs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0}
+.eq{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.eq .f{font-weight:600;font-size:15px;display:block;margin-bottom:2px;overflow-wrap:anywhere}
+.eq small{font-family:var(--body);color:var(--muted);font-size:12.5px}
+
+.tbl{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+.key{background:var(--hotbg);border-left:3px solid var(--hot);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0}
+.key b:first-child{color:var(--hot)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two > div{min-width:0}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.src{font-size:12.5px;color:var(--muted);margin-top:8px}
+figure{margin:12px 0;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--muted)}
+
+/* quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+.q p.qt{margin:0 0 10px;font-weight:500}
+.q p.qt span{font:600 12px var(--mono);color:var(--muted);margin-right:6px}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;font-size:14px;text-align:left;color:var(--fg);background:var(--bg);border:1px solid var(--line);
+  border-radius:6px;padding:8px 10px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--cool)}
+.opts button:focus-visible{outline:2px solid var(--cool);outline-offset:1px}
+.opts button:disabled{cursor:default}
+.opts button.right{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.opts button.wrong{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.why{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:600 14px var(--body);margin-top:6px}
+.score button{font:inherit;font-size:13px;background:var(--chip);color:var(--fg);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.score output{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>Power &amp; Thermal Management</h1>
+  <p>Exam sheet · Mudge (2001), Le Sueur &amp; Heiser (DVFS), Kumar et al. (2003, 2004), Venkat &amp; Tullsen, H&amp;P Ch.1, <i>Energy Efficient Servers</i> Ch.2</p>
+  <div class="ramp"></div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#power">1 · Power &amp; DVFS</a>
+  <a href="#energy">2 · Power vs Energy</a>
+  <a href="#temp">3 · Temperature</a>
+  <a href="#hetero">4 · big.LITTLE</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- 1 -->
+<section id="power">
+  <h2><span class="n">01</span>Power dissipation</h2>
+  <p class="lede">Total CMOS power = dynamic (switching) + short-circuit + static (leakage).</p>
+  <div class="eqs">
+    <div class="eq"><span class="f">P<sub>dyn</sub> = α·C·V²·f</span><small>α activity, C switched capacitance. H&amp;P writes ½·C·V²·f.</small></div>
+    <div class="eq"><span class="f">P<sub>static</sub> = I<sub>leak</sub>·V</span><small>Burns power even when nothing switches.</small></div>
+    <div class="eq"><span class="f">f<sub>max</sub> ∝ (V − V<sub>th</sub>)² / V</span><small>Lower V forces lower f (Mudge).</small></div>
+    <div class="eq"><span class="f">I<sub>leak</sub> ∝ e<sup>−qV<sub>th</sub>/kT</sup></span><small>Leakage rises exponentially as V<sub>th</sub> drops or T rises.</small></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Dynamic</h3>
+      <ul>
+        <li>Caused by charging/discharging gate capacitance.</li>
+        <li>Quadratic in V, linear in f.</li>
+        <li>Energy per transition ∝ C·V² (independent of f).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Leakage (static)</h3>
+      <ul>
+        <li>Subthreshold + gate-oxide leakage.</li>
+        <li>Grows as V<sub>th</sub> scales down with each node.</li>
+        <li>Grows with temperature, so heat makes it worse.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Reduction techniques</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Technique</th><th>What it does</th><th>Cuts</th><th>Cost / catch</th></tr></thead>
+    <tbody>
+      <tr><td>Clock gating</td><td>Stop clock to idle units</td><td>Dynamic</td><td>Leakage remains</td></tr>
+      <tr><td>Power gating</td><td>Cut supply to idle blocks/cores (C-states)</td><td>Leakage + dynamic</td><td>Wake-up latency, state loss</td></tr>
+      <tr><td>DFS</td><td>Lower f only</td><td>Power ∝ f</td><td>Same dynamic energy, longer runtime → more leakage energy</td></tr>
+      <tr><td>DVFS</td><td>Lower V and f together (P-states)</td><td>Power ∝ V²f ≈ f³; energy ∝ V²</td><td>Slower; V floor limits range</td></tr>
+      <tr><td>Race-to-halt</td><td>Run fast, then deep sleep</td><td>Static energy</td><td>Needs good idle states</td></tr>
+      <tr><td>Turbo boost</td><td>Raise f when thermal headroom exists</td><td>(uses spare budget)</td><td>Bounded by TDP</td></tr>
+      <tr><td>Multi-V<sub>th</sub>, body bias</td><td>High-V<sub>th</sub> on non-critical paths</td><td>Leakage</td><td>Slower transistors</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>DVFS and performance</h3>
+  <ul>
+    <li><b>CPU-bound:</b> runtime ∝ 1/f. Power drops a lot, but performance drops in proportion.</li>
+    <li><b>Memory-bound:</b> CPU stalls on DRAM, so runtime barely changes. This is the best case for DVFS.</li>
+    <li>Example (H&amp;P): cut V and f by 15% → dynamic power × 0.85³ ≈ <b>0.61</b> (≈39% less).</li>
+  </ul>
+  <div class="key"><b>Le Sueur &amp; Heiser: diminishing returns.</b> DVFS saves less on newer chips because (1) V range has shrunk, so lowering f no longer lowers V much; (2) static power is a larger share; (3) faster memory makes workloads less stall-bound; (4) good idle/sleep modes make race-to-idle win. On their newest AMD platform, DVFS <b>increased</b> energy even for memory-bound work. Always count idle energy.</div>
+  <p class="src">Mudge: power must be a first-class design constraint, on par with performance. Power density had already reached ~3× a hot plate.</p>
+</section>
+
+<!-- 2 -->
+<section id="energy">
+  <h2><span class="n">02</span>Power vs energy</h2>
+  <div class="eqs">
+    <div class="eq"><span class="f">Power = Watts (J/s)</span><small>A rate. Sets heat, cooling, TDP, supply current.</small></div>
+    <div class="eq"><span class="f">Energy = P × t (Joules)</span><small>Total work cost. Sets battery life, electricity bill.</small></div>
+  </div>
+  <ul>
+    <li>Lower power ≠ lower energy. Halving f halves power but doubles time → same dynamic energy, more leakage energy.</li>
+    <li>Energy is the right metric to compare efficiency on a <b>fixed task</b> (H&amp;P).</li>
+    <li>Example (H&amp;P-style): A draws 20% more power but finishes in 70% of the time → E = 1.2 × 0.7 = <b>0.84</b>. A is more energy-efficient.</li>
+    <li><b>TDP</b> = sustained heat the cooling must remove. It is not peak power. Exceeding it causes thermal throttling.</li>
+    <li>Combined metrics: <b>EDP</b> = E·t, <b>ED²P</b> = E·t² (V-independent for DVFS), perf/W.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section id="temp">
+  <h2><span class="n">03</span>Temperature</h2>
+  <div class="two">
+    <div>
+      <h3>Why it matters</h3>
+      <ul>
+        <li>Leakage ∝ e<sup>T</sup>, so heat raises power, which raises heat (thermal runaway).</li>
+        <li>Reliability: electromigration and aging accelerate with T.</li>
+        <li>Cooling cost, fan noise, throttling.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What sets temperature</h3>
+      <ul>
+        <li><b>Power density</b> (W/mm²), not total power → hotspots.</li>
+        <li>Location on die: neighbours, edges, distance to heat sink.</li>
+        <li>Time: thermal RC lag (ms), so short bursts don't heat much.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Lower temperature without reducing power</h3>
+  <p class="lede">Same total watts, lower peak temperature: redistribute heat in space and time.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Approach</th><th>Idea</th></tr></thead>
+    <tbody>
+      <tr><td>Thermal-aware mapping</td><td>Put hot (CPU-intensive) threads on cores at die edges/corners or with cool neighbours; avoid adjacent hot cores (checkerboard).</td></tr>
+      <tr><td>Activity migration</td><td>Move a hot thread to a cooler core before it hits the limit (core hopping).</td></tr>
+      <tr><td>Hot/cold interleaving</td><td>Alternate compute-bound and memory-bound jobs on a core so it cools between bursts.</td></tr>
+      <tr><td>Thermal load balancing</td><td>Balance by temperature, not just utilisation; use idle (dark) cores as heat spreaders.</td></tr>
+      <tr><td>Proactive scheduling</td><td>Predict temperature from power/activity and schedule before a hotspot forms.</td></tr>
+      <tr><td>Floorplanning</td><td>Design time: separate hot units (e.g. register file, ALUs) physically.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Contrast: DTM that <i>does</i> cut power = DVFS throttling, clock gating, fetch toggling. These cost performance.</p>
+
+  <h3>3D vs 2D</h3>
+  <figure>
+    <svg viewBox="0 0 560 170" role="img" aria-label="2D chip with one die next to heat sink compared to 3D stack where upper dies are far from the heat sink">
+      <style>
+        .t{font:12px var(--body);fill:var(--fg)} .m{font:11px var(--body);fill:var(--muted)}
+        .hs{fill:var(--line)} .d1{fill:var(--hot)} .d2{fill:var(--warm)} .d3{fill:var(--cool)} .bd{fill:var(--muted)}
+        .ar{stroke:var(--fg);stroke-width:1.5;fill:none}
+      </style>
+      <text class="t" x="20" y="18">2D</text>
+      <rect class="hs" x="20" y="30" width="200" height="22" rx="2"/><text class="m" x="120" y="45" text-anchor="middle">heat sink</text>
+      <rect class="d3" x="20" y="56" width="200" height="20"/><text class="m" x="120" y="96" text-anchor="middle">one die, short heat path</text>
+      <path class="ar" d="M120 72 V58"/><path class="ar" d="M115 63 L120 57 L125 63"/>
+
+      <text class="t" x="300" y="18">3D stack</text>
+      <rect class="hs" x="300" y="30" width="200" height="22" rx="2"/><text class="m" x="400" y="45" text-anchor="middle">heat sink</text>
+      <rect class="d2" x="300" y="56" width="200" height="18"/>
+      <rect class="bd" x="300" y="74" width="200" height="4"/>
+      <rect class="d1" x="300" y="78" width="200" height="18"/>
+      <rect class="bd" x="300" y="96" width="200" height="4"/>
+      <rect class="d1" x="300" y="100" width="200" height="18"/>
+      <path class="ar" d="M400 114 V58"/><path class="ar" d="M395 63 L400 57 L405 63"/>
+      <text class="m" x="508" y="70">near sink</text>
+      <text class="m" x="508" y="114">hottest</text>
+      <text class="m" x="400" y="138" text-anchor="middle">same footprint, ~N× power; heat crosses bond layers</text>
+    </svg>
+  </figure>
+  <ul>
+    <li><b>Higher power density:</b> N dies of power through one footprint and one heat sink.</li>
+    <li><b>Long, resistive heat path:</b> dies far from the sink must push heat through bonding/dielectric layers with poor conductivity.</li>
+    <li><b>Vertical coupling:</b> a core heats the cores above/below it. Stacked hotspots add up.</li>
+    <li><b>Memory-on-logic:</b> DRAM above hot logic needs faster refresh and loses reliability.</li>
+    <li><b>Mapping must be 3D-aware:</b> hottest tasks on the layer nearest the sink; never stack hot cores vertically; balance across layers, not just within one.</li>
+    <li><b>Fixes:</b> thermal TSVs, microfluidic/interlayer cooling, high-power die next to the sink.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section id="hetero">
+  <h2><span class="n">04</span>big.LITTLE / P-cores + E-cores</h2>
+  <p class="lede">Same ISA, different microarchitectures on one chip. Run each thread (or phase) on the core that best fits it.</p>
+  <div class="two">
+    <div>
+      <h3>Big / P-core</h3>
+      <ul>
+        <li>Wide, out-of-order, high f.</li>
+        <li>Fast single thread, high power.</li>
+        <li>Latency-critical, high-ILP, foreground work.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Little / E-core</h3>
+      <ul>
+        <li>Narrow, often in-order, small caches.</li>
+        <li>Much lower energy per instruction.</li>
+        <li>Background, memory-bound, low-ILP work.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Why it helps power</h3>
+  <ul>
+    <li>DVFS scales only V/f on one design. Heterogeneity changes the <b>whole microarchitecture</b>, giving a wider power/performance range.</li>
+    <li>Memory-bound phases waste a big core's power; moving them to a little core loses little performance.</li>
+    <li>Kumar 2003 (Alpha EV4–EV8 cores): <b>39%</b> energy saved for <b>3%</b> perf loss; ~3× better EDP. Beats chip-wide DVFS.</li>
+    <li>Kumar 2004 (multithreaded): up to <b>63%</b> higher throughput than a same-area homogeneous CMP. Covers both low TLP (use big core) and high TLP (many small cores). Dynamic assignment beats static.</li>
+    <li>Little cores also run cooler, which helps temperature and dark-silicon limits.</li>
+  </ul>
+  <h3>How it is managed</h3>
+  <ul>
+    <li>ARM: cluster switching → in-kernel switcher (pairs) → global task scheduling (all cores visible to OS).</li>
+    <li>Intel P/E-cores: Thread Director gives the OS hardware hints on which class a thread suits.</li>
+    <li>Migration cost: state transfer and cold caches. A shared ISA keeps it cheap.</li>
+  </ul>
+  <div class="key"><b>Heterogeneous-ISA (Venkat &amp; Tullsen).</b> Mix ISAs too (Thumb, x86-64, Alpha). Up to 21% more performance, 23% energy savings and 32% lower EDP than the best single-ISA heterogeneous design. Catch: migration needs binary translation and program-state transformation.</div>
+</section>
+
+<!-- Quiz -->
+<section id="quiz">
+  <h2><span class="n">Q</span>Quick quiz</h2>
+  <p class="lede">Pick an answer to see the explanation.</p>
+  <div id="quizbox"></div>
+  <div class="score">Score <output id="score">0 / 0</output><button id="reset" type="button">Reset quiz</button></div>
+</section>
+</div>
+
+<script>
+const Q=[
+ ["V and f are both reduced by 15%. New dynamic power ≈ ?",
+  ["0.85×","0.72×","0.61×","0.50×"],2,"P ∝ V²f → 0.85³ ≈ 0.61."],
+ ["Lowering only frequency (V fixed) for a CPU-bound task. Total energy…",
+  ["Halves","Stays the same or rises","Drops by f³","Drops by V²"],1,"Dynamic energy per op is unchanged (C·V²); runtime grows, so leakage energy grows."],
+ ["Which workload gains most from DVFS?",
+  ["Compute-bound","Memory-bound","Branch-heavy","Vector/FP-heavy"],1,"CPU stalls on memory, so lower f barely stretches runtime."],
+ ["Le Sueur & Heiser: why is DVFS less effective on newer CPUs?",
+  ["Clock frequencies keep rising fast","Narrow V range, higher static share, better idle states, faster memory","Dynamic power now dominates","Caches got smaller"],1,"All four trends shrink DVFS savings; race-to-idle often wins."],
+ ["Chip A uses 20% more power than B but finishes in 70% of B's time. A's energy relative to B?",
+  ["1.20","0.84","0.70","1.43"],1,"E = P·t = 1.2 × 0.7 = 0.84."],
+ ["Which quantity sizes the heat sink?",
+  ["Energy per task","Peak instantaneous power","TDP (sustained power)","EDP"],2,"TDP is the sustained heat the cooling must remove."],
+ ["Which technique cuts leakage power?",
+  ["Clock gating","Power gating","Frequency scaling alone","Pipelining"],1,"Only removing supply (or raising Vth) stops leakage; clock gating stops switching only."],
+ ["Leakage and temperature are related…",
+  ["Linearly, negative","Exponentially, positive feedback","Not at all","Only in 3D chips"],1,"Higher T → more leakage → more heat → higher T."],
+ ["Which lowers peak temperature without lowering total power?",
+  ["DVFS throttling","Fetch toggling","Spreading hot threads to non-adjacent cores","Clock gating"],2,"Spatial redistribution keeps watts but removes hotspots."],
+ ["In a 3D stack, where should the hottest task run?",
+  ["Top layer, farthest from sink","Layer nearest the heat sink","Directly above another hot core","Anywhere; layers are equal"],1,"Shortest, least resistive heat path; avoid vertical hotspot stacking."],
+ ["What does big.LITTLE give that DVFS alone cannot?",
+  ["Higher peak frequency","Different microarchitectures → wider power/perf range","Lower DRAM latency","No migration cost"],1,"DVFS scales V/f of one design; heterogeneity changes the core itself."],
+ ["Main extra cost of a heterogeneous-ISA CMP vs single-ISA?",
+  ["More leakage","Thread migration needs binary translation / state transformation","Cannot use DVFS","Needs 3D stacking"],1,"Different ISAs mean program state must be translated on migration."]
+];
+const box=document.getElementById('quizbox'),out=document.getElementById('score');
+let right=0,done=0;
+function render(){
+  right=0;done=0;out.textContent='0 / '+Q.length;box.innerHTML='';
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p class="qt"><span>Q'+(i+1)+'</span></p><div class="opts"></div><p class="why" hidden></p>';
+    d.querySelector('.qt').append(q[0]);
+    const o=d.querySelector('.opts'),w=d.querySelector('.why');
+    q[1].forEach((t,j)=>{
+      const b=document.createElement('button');b.type='button';b.id='q'+i+'o'+j;b.textContent=t;
+      b.onclick=()=>{
+        o.querySelectorAll('button').forEach(x=>x.disabled=true);
+        o.children[q[2]].classList.add('right');
+        if(j===q[2])right++;else b.classList.add('wrong');
+        done++;out.textContent=right+' / '+Q.length;
+        w.textContent=(j===q[2]?'Correct. ':'Answer: '+q[1][q[2]]+'. ')+q[3];w.hidden=false;
+      };
+      o.append(b);
+    });
+    box.append(d);
+  });
+}
+document.getElementById('reset').onclick=render;
+render();
+</script>
+
+</body></html>

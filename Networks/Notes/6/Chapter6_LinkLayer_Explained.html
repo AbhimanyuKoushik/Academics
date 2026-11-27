@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Layer and LANs</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --surface2:#f3f1ec; --text:#1d1d1f; --muted:#5d5d66;
+  --border:#dedad2; --accent:#2b5fb4; --accent-soft:#e6eefb; --warn:#a4501b; --warn-soft:#fbefe6;
+  --good:#2c7a4b; --good-soft:#e5f4ea; --bad:#b03a3a; --bad-soft:#fae9e9; --purple:#6b47b8; --purple-soft:#efe9fb;
+  --code:#f1efe9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --surface:#1e2026; --surface2:#262931; --text:#e8e8ea; --muted:#a3a5ad;
+    --border:#363a44; --accent:#7ea7ef; --accent-soft:#1f2c45; --warn:#e8a06d; --warn-soft:#3a2a1d;
+    --good:#6fcf97; --good-soft:#1b3326; --bad:#ef8a8a; --bad-soft:#3d2224; --purple:#b49cf0; --purple-soft:#2c2442;
+    --code:#262931;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#16171b; --surface:#1e2026; --surface2:#262931; --text:#e8e8ea; --muted:#a3a5ad;
+    --border:#363a44; --accent:#7ea7ef; --accent-soft:#1f2c45; --warn:#e8a06d; --warn-soft:#3a2a1d;
+    --good:#6fcf97; --good-soft:#1b3326; --bad:#ef8a8a; --bad-soft:#3d2224; --purple:#b49cf0; --purple-soft:#2c2442;
+    --code:#262931;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 "Charter","Iowan Old Style","Georgia",serif;}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 18px;border-right:1px solid var(--border);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.toc h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav.toc a{display:block;color:var(--text);text-decoration:none;padding:3px 6px;border-radius:5px}
+nav.toc a:hover{background:var(--accent-soft)}
+nav.toc a.sub{padding-left:20px;color:var(--muted);font-size:13px}
+main{padding:36px 48px 80px;min-width:0}
+h1{font:700 2.3rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 6px}
+h2{font:700 1.65rem/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;margin:56px 0 12px;padding-top:12px;border-top:2px solid var(--border)}
+h3{font:650 1.25rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:34px 0 8px}
+h4{font:650 1.05rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 6px}
+.lede{color:var(--muted);font-size:1.05rem;margin:0 0 20px}
+.slide{display:inline-block;font:600 11.5px/1 system-ui,sans-serif;color:var(--accent);background:var(--accent-soft);padding:4px 7px;border-radius:4px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
+code,.mono{font-family:"JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.45}
+.box{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:6px;margin:16px 0}
+.box.key{border-left-color:var(--accent);background:var(--accent-soft)}
+.box.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.box.good{border-left-color:var(--good);background:var(--good-soft)}
+.box.extra{border-left-color:var(--purple);background:var(--purple-soft)}
+.box .t{font:700 13px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:block}
+.box.key .t{color:var(--accent)} .box.warn .t{color:var(--warn)} .box.good .t{color:var(--good)} .box.extra .t{color:var(--purple)}
+table{border-collapse:collapse;margin:14px 0;font-size:15px;width:100%}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-family:system-ui,sans-serif;font-size:14px}
+.tw{overflow-x:auto}
+figure{margin:20px 0;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto}
+figcaption{font:13.5px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:8px}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--text)}
+svg .muted{fill:var(--muted)}
+svg .ln{stroke:var(--text);fill:none;stroke-width:1.5}
+svg .lnm{stroke:var(--muted);fill:none;stroke-width:1.2}
+svg .acc{stroke:var(--accent);fill:none;stroke-width:2.5}
+svg .badl{stroke:var(--bad);fill:none;stroke-width:2.5}
+svg .goodl{stroke:var(--good);fill:none;stroke-width:2.5}
+svg .node{fill:var(--surface2);stroke:var(--text);stroke-width:1.3}
+svg .sw{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+svg .rt{fill:var(--purple-soft);stroke:var(--purple);stroke-width:1.6}
+svg .fA{fill:var(--accent-soft);stroke:var(--accent)}
+svg .fG{fill:var(--good-soft);stroke:var(--good)}
+svg .fB{fill:var(--bad-soft);stroke:var(--bad)}
+svg .fW{fill:var(--warn-soft);stroke:var(--warn)}
+svg .fP{fill:var(--purple-soft);stroke:var(--purple)}
+svg .fS{fill:var(--surface2);stroke:var(--border)}
+.frame{display:flex;flex-wrap:nowrap;min-width:640px;font:13px/1.25 system-ui,sans-serif;text-align:center}
+.frame div{border:1.5px solid var(--text);margin-left:-1.5px;padding:10px 6px}
+.frame div small{display:block;color:var(--muted);margin-top:4px}
+.frame .new{background:var(--warn-soft);border-color:var(--warn)}
+.bits{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.parity td{white-space:nowrap;font-family:ui-monospace,Menlo,monospace;text-align:center;width:2.2em;padding:4px}
+.parity{width:auto;display:inline-table;margin-right:30px}
+.parity .p{background:var(--surface2)}
+.parity .err{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 14px/28px system-ui,sans-serif;text-align:center}
+.q{font-weight:650;color:var(--accent)}
+ul li,ol li{margin:4px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.theme-btn{position:fixed;top:12px;right:14px;z-index:9;font:13px system-ui,sans-serif;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+  main{padding:24px 16px 60px}
+  .grid2{grid-template-columns:1fr}
+  h1{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<button class="theme-btn" onclick="(function(){var r=document.documentElement;var d=r.getAttribute('data-theme');var dark=d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.setAttribute('data-theme',dark?'light':'dark');})()">◐ theme</button>
+<div class="layout">
+<nav class="toc">
+  <h2>Chapter 6 — Contents</h2>
+  <a href="#goals">0. Goals &amp; roadmap</a>
+  <a href="#intro">1. Introduction</a>
+  <a class="sub" href="#terms">Terminology &amp; context</a>
+  <a class="sub" href="#services">Link-layer services</a>
+  <a class="sub" href="#impl">Where it is implemented</a>
+  <a href="#errors">2. Error detection &amp; correction</a>
+  <a class="sub" href="#parity">Parity (1-D, 2-D)</a>
+  <a class="sub" href="#checksum">Internet checksum</a>
+  <a class="sub" href="#crc">CRC</a>
+  <a href="#mac">3. Multiple access protocols</a>
+  <a class="sub" href="#ideal">Ideal protocol &amp; taxonomy</a>
+  <a class="sub" href="#partition">TDMA, FDMA</a>
+  <a class="sub" href="#aloha">Slotted &amp; pure ALOHA</a>
+  <a class="sub" href="#csma">CSMA, CSMA/CD</a>
+  <a class="sub" href="#turns">Taking turns</a>
+  <a class="sub" href="#cable">Cable access (DOCSIS)</a>
+  <a class="sub" href="#macsum">Summary of MAC protocols</a>
+  <a href="#addr">4. MAC addresses &amp; ARP</a>
+  <a class="sub" href="#arp">ARP</a>
+  <a class="sub" href="#subnet">Routing to another subnet</a>
+  <a href="#ethernet">5. Ethernet</a>
+  <a href="#switches">6. Switches</a>
+  <a class="sub" href="#selflearn">Self-learning</a>
+  <a class="sub" href="#multiswitch">Multi-switch example</a>
+  <a class="sub" href="#umass">Campus network</a>
+  <a class="sub" href="#swvsrt">Switches vs routers</a>
+  <a href="#vlan">7. VLANs</a>
+  <a href="#mpls">8. MPLS</a>
+  <a href="#dc">9. Datacenter networks</a>
+  <a href="#day">10. A day in the life of a web request</a>
+  <a href="#summary">11. Summary</a>
+</nav>
+
+<main>
+<h1>Chapter 6 — The Link Layer and LANs</h1>
+<p class="lede">A detailed, slide-by-slide explanation of Kurose &amp; Ross, <i>Computer Networking: A Top-Down Approach</i> (8th ed.), Chapter 6 slides (v8.2). Every slide in the deck is covered. Tags like <span class="slide">6-27</span> point back to the slide numbers. Boxes marked <b>“Beyond the slides”</b> add textbook context that helps the slide make sense but isn't printed on it.</p>
+
+<!-- ============================ 0 ============================ -->
+<h2 id="goals">0. Goals and roadmap <span class="slide">6-1 … 6-3</span></h2>
+<p>The chapter has two halves:</p>
+<ul>
+  <li><b>Principles behind link-layer services.</b> These are:
+    <ul>
+      <li><b>error detection and correction</b>: how a receiver can tell that bits were flipped on the wire, and sometimes fix them;</li>
+      <li><b>sharing a broadcast channel (multiple access)</b>: how many nodes on one shared medium decide who transmits when;</li>
+      <li><b>link-layer addressing</b>: MAC addresses, and how they are tied to IP addresses (ARP);</li>
+      <li><b>local area networks</b>: Ethernet and VLANs.</li>
+    </ul></li>
+  <li><b>Instantiation and implementation</b> of real link-layer technologies (Ethernet, switches, VLANs, MPLS) and <b>datacenter networks</b>.</li>
+</ul>
+<p>Roadmap (the deck repeats this slide before each section): introduction → error detection/correction → multiple access protocols → LANs (addressing &amp; ARP, Ethernet, switches, VLANs) → link virtualization: MPLS → data center networking → a day in the life of a web request.</p>
+
+<!-- ============================ 1 ============================ -->
+<h2 id="intro">1. Introduction</h2>
+
+<h3 id="terms">1.1 Terminology <span class="slide">6-4</span></h3>
+<ul>
+  <li><b>Nodes</b>: any device that runs the link layer, i.e. hosts <i>and</i> routers (and, later, switches and access points). The link layer does not care whether the box is an end system or a router.</li>
+  <li><b>Links</b>: the communication channels that connect <i>adjacent</i> nodes along the communication path. They can be <b>wired</b> (copper, fiber) or <b>wireless</b> (WiFi, cellular), and they can be <b>LANs</b> (a shared local network with many nodes).</li>
+  <li><b>Frame</b>: the layer-2 packet. A frame <b>encapsulates</b> a network-layer datagram (it adds a header and usually a trailer around it).</li>
+</ul>
+<div class="box key"><span class="t">Core responsibility</span>
+The link layer is responsible for transferring a datagram from one node to a <b>physically adjacent</b> node over a <b>single link</b>. It is a hop-by-hop service. End-to-end delivery across many hops is the network layer's job; the link layer only handles one hop at a time.</div>
+<p>The slide's picture shows a path crossing a mobile network, a national/global ISP, a datacenter network and an enterprise network. Every arrow between two neighbouring boxes is one link, and each link is handled by the link layer separately.</p>
+
+<h3>1.2 Context: different links, different protocols <span class="slide">6-5</span></h3>
+<ul>
+  <li>A datagram travelling end-to-end is carried by <b>different link protocols over different links</b>. Example: WiFi on the first link (laptop → access point), Ethernet on the next link (access point → router), maybe a fiber link after that.</li>
+  <li><b>Each link protocol provides different services.</b> Example: one link protocol <i>may</i> provide reliable data transfer over the link (WiFi does, with ACKs), while another may <i>not</i> (Ethernet does not).</li>
+</ul>
+<p>So the network layer cannot assume any particular service from the link below it. It only assumes "a frame might get to the neighbour".</p>
+
+<h3>1.3 Transportation analogy <span class="slide">6-6</span></h3>
+<div class="tw"><table>
+<tr><th>Trip from Princeton to Lausanne</th><th>Networking equivalent</th></tr>
+<tr><td>The tourist</td><td>The <b>datagram</b></td></tr>
+<tr><td>Each transport segment (Princeton→JFK, JFK→Geneva, Geneva→Lausanne)</td><td>A <b>communication link</b></td></tr>
+<tr><td>Transportation mode (limo, plane, train)</td><td>The <b>link-layer protocol</b> used on that link</td></tr>
+<tr><td>Travel agent who plans the whole route</td><td>The <b>routing algorithm</b></td></tr>
+</table></div>
+<p>The point: each leg uses a different "protocol" with different properties (a limo and a plane are very different), but the tourist doesn't care as long as each leg gets them to the next point. The travel agent (routing) chooses the legs; each mode (link protocol) just executes one leg.</p>
+
+<h3 id="services">1.4 Link-layer services <span class="slide">6-7, 6-8</span></h3>
+<h4>Framing and link access</h4>
+<ul>
+  <li><b>Framing</b>: encapsulate the datagram into a frame, adding a <b>header</b> and a <b>trailer</b>.</li>
+  <li><b>Channel access</b> if the medium is shared: a <b>MAC (medium access control)</b> protocol decides when a node may transmit (Section 3).</li>
+  <li><b>"MAC" addresses</b> in frame headers identify the source and destination <i>on this link</i>. These are <b>different from IP addresses</b> (Section 4).</li>
+</ul>
+<h4>Reliable delivery between adjacent nodes</h4>
+<ul>
+  <li>"We already know how to do this!": the same mechanisms as TCP's reliable data transfer from Chapter 3 (ACKs, sequence numbers, timeouts, retransmissions), applied over one link.</li>
+  <li><b>Seldom used on low bit-error links</b> such as fiber and twisted-pair copper: errors are so rare that per-hop ACKs are just overhead.</li>
+  <li><b>Wireless links have high error rates</b>, so wireless link protocols (e.g. 802.11) <i>do</i> use link-level reliability.</li>
+</ul>
+<div class="box good"><span class="t">Slide question: why both link-level and end-to-end reliability?</span>
+<ul style="margin:4px 0">
+<li><b>Link-level reliability is an optimisation.</b> On a lossy wireless hop, fixing an error locally takes one short retransmission over a link with a tiny RTT. If we left it to TCP, the loss would only be noticed end-to-end after a timeout or 3 duplicate ACKs across the whole path. TCP would also read the loss as <i>congestion</i> and cut its window, even though the cause was noise.</li>
+<li><b>End-to-end reliability is still required.</b> Link-level reliability only protects bits <i>on the link</i>. Packets can still be lost inside a router (buffer overflow), corrupted in router memory, or lost on another link that has no link-level reliability. Only the end hosts can guarantee that all the data arrived (the <i>end-to-end argument</i>).</li>
+</ul></div>
+<h4>Flow control</h4>
+<ul><li>Pacing between adjacent sending and receiving nodes, so a fast sender doesn't overflow a slow receiver's buffers. This is per link, not end-to-end.</li></ul>
+<h4>Error detection</h4>
+<ul>
+  <li>Errors are caused by <b>signal attenuation</b> (the signal weakens with distance) and <b>noise</b> (electromagnetic interference).</li>
+  <li>The receiver <b>detects</b> errors and then either <b>signals the sender to retransmit</b> or simply <b>drops the frame</b>.</li>
+</ul>
+<h4>Error correction</h4>
+<ul><li>The receiver identifies <i>and corrects</i> bit error(s) <b>without retransmission</b> (forward error correction, FEC).</li></ul>
+<h4>Half-duplex and full-duplex</h4>
+<ul>
+  <li><b>Half-duplex</b>: nodes at both ends of the link can transmit, but <b>not at the same time</b> (like a walkie-talkie).</li>
+  <li><b>Full-duplex</b>: both ends can transmit simultaneously (like a phone call). Switched Ethernet is full-duplex.</li>
+</ul>
+<p>The slide shows these services over several access technologies (cable access, cellular, Ethernet LANs, WiFi). Each one implements a different subset.</p>
+
+<h3 id="impl">1.5 Where is the link layer implemented? <span class="slide">6-9</span></h3>
+<ul>
+  <li>In <b>each and every host</b> (and router), not only in the core.</li>
+  <li>Implemented <b>on-chip</b> or in a <b>network interface card (NIC)</b>, also called a network adapter. The NIC implements <b>both the link and the physical layer</b>.</li>
+  <li>The NIC <b>attaches to the host's system buses</b> (e.g. PCI), just like other I/O devices. The CPU and memory talk to the NIC's <b>controller</b> over the host bus.</li>
+  <li>It is a <b>combination of hardware, software and firmware</b>. Most link-layer work (framing, CRC computation, MAC) is done in the NIC's controller hardware, while the upper part (handing datagrams to/from the network layer, interrupts, assembling addressing info) runs as driver software on the host CPU.</li>
+</ul>
+<p>The link layer is where software (the protocol stack in the OS) meets hardware.</p>
+
+<h3>1.6 Interfaces communicating <span class="slide">6-10</span></h3>
+<div class="grid2">
+<div class="box"><span class="t">Sending side</span>
+<ul style="margin:4px 0">
+<li>Encapsulates the datagram in a frame (adds link header <code>linkh</code>).</li>
+<li>Adds error-checking bits, and (if the protocol provides them) reliable data transfer, flow control, etc.</li>
+</ul></div>
+<div class="box"><span class="t">Receiving side</span>
+<ul style="margin:4px 0">
+<li>Looks for errors, and does reliable data transfer, flow control, etc.</li>
+<li>Extracts the datagram and passes it to the upper layer (network layer).</li>
+</ul></div>
+</div>
+<p>The two controllers communicate directly over the physical link. The datagram passes <i>down</i> the stack on the sender (network → link → physical) and <i>up</i> the stack on the receiver.</p>
+
+<!-- ============================ 2 ============================ -->
+<h2 id="errors">2. Error detection and correction</h2>
+
+<h3>2.1 The general model <span class="slide">6-12</span></h3>
+<ul>
+  <li><b>D</b>: the data being protected. This may include header fields, not only the payload.</li>
+  <li><b>EDC</b>: Error Detection and Correction bits, i.e. redundancy computed from D.</li>
+  <li>The sender sends <code>D, EDC</code> over a bit-error-prone link. The receiver gets <code>D′, EDC′</code>, which may differ from what was sent.</li>
+  <li>The receiver checks whether "all bits in D′ OK?". If yes, it accepts the datagram. Otherwise it reports a <b>detected error</b>.</li>
+</ul>
+<div class="box warn"><span class="t">Error detection is not 100% reliable</span>
+<ul style="margin:4px 0">
+<li>The protocol <b>may miss some errors, but rarely</b>. If enough bits flip in the right pattern, D′ and EDC′ can be consistent with each other even though they are wrong ("undetected bit errors").</li>
+<li>A <b>larger EDC field yields better detection and correction</b>, at the cost of more overhead bits.</li>
+</ul></div>
+
+<h3 id="parity">2.2 Parity checking <span class="slide">6-13</span></h3>
+<h4>Single-bit parity: detect single-bit errors</h4>
+<p>Append one parity bit to the \(d\) data bits:</p>
+<ul>
+  <li><b>Even parity</b>: choose the parity bit so the total number of 1s (data + parity) is <b>even</b>.</li>
+  <li><b>Odd parity</b>: choose it so the total number of 1s is <b>odd</b>.</li>
+</ul>
+<p>Slide example: data <span class="bits">0111000110101011</span> has nine 1s. With even parity the parity bit is <b>1</b> (making ten 1s), which is what the slide shows.</p>
+<p><b>At the receiver:</b> compute the parity of the \(d\) received bits and compare it with the received parity bit. If they differ, an error was detected.</p>
+<div class="box warn"><span class="t">Limitation</span>
+Single parity detects any <b>odd</b> number of bit flips, but misses any <b>even</b> number (two flips cancel out). Errors often come in <b>bursts</b> (several neighbouring bits), so with burst errors the chance of missing an error can approach 50%.</div>
+
+<h4>Two-dimensional parity: detect <i>and correct</i> single-bit errors</h4>
+<p>Arrange the data bits in a matrix of \(i\) rows and \(j\) columns, \(d_{1,1}\ldots d_{i,j}\). Compute a <b>parity bit for every row</b> (column \(j+1\)) and a <b>parity bit for every column</b> (row \(i+1\)), plus a corner bit \(d_{i+1,j+1}\) that is the parity of the parity bits.</p>
+<p>If exactly one bit flips, then exactly <b>one row parity</b> and <b>one column parity</b> fail. Their intersection is the bad bit, so the receiver can <b>flip it back</b>. This corrects the error <i>without retransmission</i>.</p>
+<div class="tw">
+<table class="parity"><caption style="font:13px system-ui;color:var(--muted);caption-side:bottom;padding-top:6px">No errors (even parity)</caption>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="p">1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="p">0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="p">1</td></tr>
+<tr><td class="p">1</td><td class="p">0</td><td class="p">1</td><td class="p">0</td><td class="p">1</td><td class="p">0</td></tr>
+</table>
+<table class="parity"><caption style="font:13px system-ui;color:var(--muted);caption-side:bottom;padding-top:6px">Single-bit error: row 2, column 2 flipped 1→0</caption>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="p">1</td></tr>
+<tr><td>1</td><td class="err">0</td><td>1</td><td>1</td><td>0</td><td class="p err">0 ✗</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="p">1</td></tr>
+<tr><td class="p">1</td><td class="p err">0 ✗</td><td class="p">1</td><td class="p">0</td><td class="p">1</td><td class="p">0</td></tr>
+</table>
+</div>
+<p>In the error case, row 2 is now <span class="bits">1 0 1 1 0</span> (three 1s, odd) but its parity bit says 0 → <b>row parity error</b>. Column 2 is now <span class="bits">0 0 1</span> (one 1, odd) but its parity bit says 0 → <b>column parity error</b>. Row 2 ∩ column 2 locates the flipped bit, so the error is <b>detected and correctable</b>.</p>
+<p>2-D parity can also <b>detect</b> (but not correct) any combination of <b>two</b> bit errors. The slide points to the online interactive exercises at <span class="mono">gaia.cs.umass.edu/kurose_ross/interactive/</span> for more practice.</p>
+
+<h3 id="checksum">2.3 Internet checksum (review of §3.3) <span class="slide">6-14</span></h3>
+<p><b>Goal:</b> detect errors (flipped bits) in a transmitted segment.</p>
+<div class="grid2">
+<div class="box"><span class="t">Sender</span>
+<ul style="margin:4px 0">
+<li>Treat the segment contents (for UDP: including header fields and the IP addresses) as a sequence of <b>16-bit integers</b>.</li>
+<li>Checksum = <b>one's-complement sum</b> of these integers, then complemented.</li>
+<li>Put the checksum value into the UDP checksum field.</li>
+</ul></div>
+<div class="box"><span class="t">Receiver</span>
+<ul style="margin:4px 0">
+<li>Compute the checksum of the received segment.</li>
+<li>Check whether it equals the checksum field value:
+<ul><li>not equal → <b>error detected</b>;</li><li>equal → <b>no error detected</b>. There may still be errors (e.g. two flips that cancel in the sum).</li></ul></li>
+</ul></div>
+</div>
+<p><b>Worked example.</b> Two 16-bit words:</p>
+<pre>  1110 0110 0110 0110
++ 1101 0101 0101 0101
+---------------------
+1 1011 1011 1011 1011     ← carry out of the top bit
+  1011 1011 1011 1100     ← wraparound: add the carry back in (one's-complement sum)
+  0100 0100 0100 0011     ← checksum = bitwise complement</pre>
+<p>At the receiver, summing all words <i>including</i> the checksum gives <span class="bits">1111 1111 1111 1111</span> if there are no errors.</p>
+<div class="box key"><span class="t">Why the link layer uses CRC instead</span>
+The checksum is cheap to compute in software, which suits transport-layer code running on the CPU. It is weak, though. Link-layer error detection runs in NIC <b>hardware</b>, where the stronger CRC is just as fast, so links use CRC.</div>
+
+<h3 id="crc">2.4 Cyclic Redundancy Check (CRC) <span class="slide">6-15, 6-16</span></h3>
+<p>A <b>more powerful</b> error-detection code.</p>
+<ul>
+  <li><b>D</b>: the \(d\) data bits (treat them as a binary number).</li>
+  <li><b>G</b>: the <b>generator</b>, an agreed-upon bit pattern of \(r+1\) bits, specified in the CRC standard. Its leftmost bit is 1.</li>
+  <li><b>R</b>: the \(r\) CRC bits that the sender appends.</li>
+</ul>
+<p>The bits sent are \(\langle D,R\rangle\), i.e. D followed by R:</p>
+\[ \langle D,R\rangle \;=\; D\cdot 2^{r} \;\oplus\; R \]
+<p>(Multiplying by \(2^r\) shifts D left by \(r\) places, leaving \(r\) zero bits at the end; XOR-ing R fills those zeros.)</p>
+<div class="box key"><span class="t">The rule</span>
+The sender computes R so that \(\langle D,R\rangle\) is <b>exactly divisible by G (mod 2)</b>. The receiver knows G and divides the received \(\langle D,R\rangle\) by G. <b>If the remainder is non-zero, an error is detected.</b></div>
+<p>All arithmetic is <b>modulo-2</b>: addition and subtraction are both XOR, with no carries or borrows.</p>
+
+<h4>Deriving the formula for R <span class="slide">6-16</span></h4>
+<p>We want</p>
+\[ D\cdot 2^r \oplus R = nG \quad\text{for some } n. \]
+<p>XOR both sides with R (in mod-2 arithmetic \(R\oplus R = 0\)):</p>
+\[ D\cdot 2^r = nG \oplus R. \]
+<p>This says: if we divide \(D\cdot 2^r\) by G, the remainder is exactly R. So the algorithm for computing R is</p>
+\[ R = \operatorname{remainder}\!\left[\frac{D\cdot 2^r}{G}\right]. \]
+
+<h4>Worked example (from the slide): \(D = 101110\), \(G = 1001\), \(r = 3\)</h4>
+<p>Append \(r=3\) zeros: \(D\cdot 2^3 = 101110\,000\). Long-divide by 1001 using XOR:</p>
+<pre>              1 0 1 0 1 1        ← quotient n
+          ________________
+ 1 0 0 1 ) 1 0 1 1 1 0 0 0 0
+           1 0 0 1                ← leading bit 1: XOR with G
+           -------
+             0 1 0 1              ← bring down next bit
+             0 0 0 0              ← leading bit 0: XOR with 0000
+             -------
+               1 0 1 0
+               1 0 0 1
+               -------
+                 0 1 1 0
+                 0 0 0 0
+                 -------
+                   1 1 0 0
+                   1 0 0 1
+                   -------
+                     1 0 1 0
+                     1 0 0 1
+                     -------
+                       0 1 1      ← remainder R = 011</pre>
+<p>So <b>R = 011</b>, and the transmitted bits are <span class="bits">101110 011</span>. Check: \(101110011 \bmod 1001 = 0\) ✓. If any bit flips in transit, the remainder at the receiver is (almost always) non-zero.</p>
+
+<h4>Properties stated on the slide</h4>
+<ul>
+  <li><b>Detects all burst errors of fewer than \(r+1\) bits</b> (i.e. any burst of length ≤ \(r\)).</li>
+  <li><b>Widely used in practice</b>: Ethernet, 802.11 WiFi (both use CRC-32, \(r = 32\)).</li>
+</ul>
+<div class="box extra"><span class="t">Beyond the slides</span>
+<ul style="margin:4px 0">
+<li>CRCs are also called <b>polynomial codes</b>: the bit string \(101110\) is the polynomial \(x^5+x^3+x^2+x\), and G is a generator polynomial.</li>
+<li>A burst longer than \(r+1\) bits is detected with probability \(1-0.5^{r}\).</li>
+<li>With a suitable G (one with \(x+1\) as a factor), CRC also detects any odd number of bit errors.</li>
+<li>CRC is easy to build in hardware with a shift register and XOR gates, which is why NICs use it.</li>
+</ul></div>
+
+<!-- ============================ 3 ============================ -->
+<h2 id="mac">3. Multiple access protocols</h2>
+
+<h3>3.1 Two types of links <span class="slide">6-18</span></h3>
+<ul>
+  <li><b>Point-to-point</b>: one sender at one end, one receiver at the other. Examples: the link between an Ethernet switch and a host; PPP for dial-up access. No access problem, since nobody else shares the wire.</li>
+  <li><b>Broadcast</b> (shared wire or medium): many nodes connected to the same channel, so every transmission is heard by all. Examples:
+    <ul>
+      <li>old-school Ethernet (shared coaxial bus);</li>
+      <li>upstream HFC in a cable-based access network;</li>
+      <li>802.11 wireless LAN, 4G/5G, satellite. <span class="muted">(The slide says "4G/4G", a typo for 4G/5G.)</span></li>
+    </ul></li>
+</ul>
+<p>The slide's pictures: a shared wire (cabled Ethernet), shared radio (4G/5G, WiFi, satellite), and humans at a cocktail party (shared air, acoustic). The cocktail party is the running analogy: if two people talk at once, nobody understands either.</p>
+
+<h3>3.2 The multiple access problem <span class="slide">6-19</span></h3>
+<ul>
+  <li>There is a <b>single shared broadcast channel</b>.</li>
+  <li>Two or more simultaneous transmissions by nodes cause <b>interference</b>.
+    <ul><li><b>Collision</b>: a node receives two or more signals at the same time. Usually none of them can be decoded.</li></ul></li>
+</ul>
+<div class="box key"><span class="t">Multiple access protocol</span>
+<ul style="margin:4px 0">
+<li>A <b>distributed algorithm</b> that determines how nodes share the channel, i.e. <b>when a node can transmit</b>.</li>
+<li>Communication about channel sharing <b>must use the channel itself</b>. There is <b>no out-of-band channel</b> for coordination, so the coordination messages compete for the same channel as the data.</li>
+</ul></div>
+
+<h3 id="ideal">3.3 An ideal multiple access protocol <span class="slide">6-20</span></h3>
+<p>Given a multiple access channel (MAC) of rate \(R\) bps, the wish list is:</p>
+<ol>
+  <li>When <b>one</b> node wants to transmit, it can send at the full rate \(R\).</li>
+  <li>When \(M\) nodes want to transmit, each can send at an average rate of \(R/M\) (fair sharing).</li>
+  <li><b>Fully decentralized</b>:
+    <ul><li>no special node to coordinate transmissions (no single point of failure);</li>
+    <li>no synchronization of clocks or slots.</li></ul></li>
+  <li><b>Simple</b> (cheap to implement).</li>
+</ol>
+<p>No real protocol meets all four. Each class below gives up something.</p>
+
+<h3>3.4 Taxonomy of MAC protocols <span class="slide">6-21</span></h3>
+<div class="tw"><table>
+<tr><th>Class</th><th>Idea</th><th>Examples</th></tr>
+<tr><td><b>Channel partitioning</b></td><td>Divide the channel into smaller "pieces" (time slots, frequency bands, codes) and give each piece to one node for <b>exclusive use</b>.</td><td>TDMA, FDMA, CDMA</td></tr>
+<tr><td><b>Random access</b></td><td>The channel is <b>not divided</b>. Collisions are allowed, and the protocol <b>"recovers"</b> from them.</td><td>ALOHA, slotted ALOHA, CSMA, CSMA/CD, CSMA/CA</td></tr>
+<tr><td><b>"Taking turns"</b></td><td>Nodes take turns, but nodes with more to send can take <b>longer turns</b>.</td><td>Polling, token passing</td></tr>
+</table></div>
+
+<h3 id="partition">3.5 Channel partitioning: TDMA <span class="slide">6-22</span></h3>
+<p><b>TDMA: Time Division Multiple Access</b></p>
+<ul>
+  <li>Access to the channel happens in <b>"rounds"</b> (frames).</li>
+  <li>Each station gets a <b>fixed-length slot</b> in each round. Slot length = the time to transmit one packet.</li>
+  <li><b>Unused slots go idle</b>: if a station has nothing to send, nobody else can use its slot.</li>
+  <li>Example: a 6-station LAN where stations 1, 3, 4 have packets to send, so slots 2, 5, 6 are idle.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 110" width="640">
+  <g font-size="13">
+  <text x="10" y="18" class="muted">6-slot frame</text><text x="330" y="18" class="muted">6-slot frame</text>
+  <g transform="translate(10,28)">
+    <rect x="0" y="0" width="50" height="40" class="fA"/><text x="20" y="25">1</text>
+    <rect x="50" y="0" width="50" height="40" class="fS"/>
+    <rect x="100" y="0" width="50" height="40" class="fG"/><text x="120" y="25">3</text>
+    <rect x="150" y="0" width="50" height="40" class="fW"/><text x="170" y="25">4</text>
+    <rect x="200" y="0" width="50" height="40" class="fS"/>
+    <rect x="250" y="0" width="50" height="40" class="fS"/>
+  </g>
+  <g transform="translate(330,28)">
+    <rect x="0" y="0" width="50" height="40" class="fA"/><text x="20" y="25">1</text>
+    <rect x="50" y="0" width="50" height="40" class="fS"/>
+    <rect x="100" y="0" width="50" height="40" class="fG"/><text x="120" y="25">3</text>
+    <rect x="150" y="0" width="50" height="40" class="fW"/><text x="170" y="25">4</text>
+    <rect x="200" y="0" width="50" height="40" class="fS"/>
+    <rect x="250" y="0" width="50" height="40" class="fS"/>
+  </g>
+  <line x1="10" y1="88" x2="630" y2="88" class="lnm"/><text x="595" y="104" class="muted">time →</text>
+  <text x="10" y="104" class="muted">grey = idle slots 2, 5, 6</text>
+  </g>
+</svg>
+<figcaption>TDMA: each station owns one slot per round, used or not.</figcaption>
+</figure>
+<p><b>Pros:</b> no collisions, perfectly fair (each node gets \(R/N\)). <b>Cons:</b> a node can never exceed \(R/N\) even when it is the only active node, and it has to wait for its turn even if the channel is idle.</p>
+
+<h3>3.6 Channel partitioning: FDMA <span class="slide">6-23</span></h3>
+<p><b>FDMA: Frequency Division Multiple Access</b></p>
+<ul>
+  <li>The channel spectrum is divided into <b>frequency bands</b>.</li>
+  <li>Each station is assigned a <b>fixed frequency band</b>.</li>
+  <li><b>Unused transmission time in a band goes idle.</b></li>
+  <li>Example: a 6-station LAN where 1, 3, 4 have packets to send, so bands 2, 5, 6 are idle. (The slide's picture is an FDM cable, with the frequency axis vertical and time horizontal.)</li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 190" width="640">
+  <g font-size="13">
+  <text x="6" y="14" class="muted">frequency ↑</text>
+  <rect x="70" y="20"  width="520" height="24" class="fA"/><text x="80" y="37">band 1 — station 1 (busy)</text>
+  <rect x="70" y="46"  width="520" height="24" class="fS"/><text x="80" y="63" class="muted">band 2 — idle</text>
+  <rect x="70" y="72"  width="520" height="24" class="fG"/><text x="80" y="89">band 3 — station 3 (busy)</text>
+  <rect x="70" y="98"  width="520" height="24" class="fW"/><text x="80" y="115">band 4 — station 4 (busy)</text>
+  <rect x="70" y="124" width="520" height="24" class="fS"/><text x="80" y="141" class="muted">band 5 — idle</text>
+  <rect x="70" y="150" width="520" height="24" class="fS"/><text x="80" y="167" class="muted">band 6 — idle</text>
+  <text x="540" y="188" class="muted">time →</text>
+  </g>
+</svg>
+<figcaption>FDMA: each station owns a slice of bandwidth all the time, at rate R/N.</figcaption>
+</figure>
+<p>FDMA has the same pros and cons as TDMA: collision-free and fair, but each node is limited to \(R/N\) even when alone.</p>
+
+<h3 id="aloha">3.7 Random access protocols <span class="slide">6-24</span></h3>
+<ul>
+  <li>When a node has a packet to send, it <b>transmits at the full channel data rate \(R\)</b>, with <b>no a priori coordination</b> among nodes.</li>
+  <li>Two or more transmitting nodes at once cause a <b>"collision"</b>.</li>
+  <li>A random access protocol specifies:
+    <ul><li><b>how to detect collisions</b>;</li><li><b>how to recover from collisions</b> (e.g. via delayed retransmissions).</li></ul></li>
+  <li>Examples: <b>ALOHA, slotted ALOHA</b>; <b>CSMA, CSMA/CD, CSMA/CA</b>.</li>
+</ul>
+
+<h3>3.8 Slotted ALOHA <span class="slide">6-25 … 6-27</span></h3>
+<div class="grid2">
+<div class="box"><span class="t">Assumptions</span>
+<ul style="margin:4px 0">
+<li>All frames are the <b>same size</b>.</li>
+<li>Time is divided into <b>equal-size slots</b>, each equal to the time to transmit 1 frame.</li>
+<li>Nodes start to transmit <b>only at the beginning of a slot</b>.</li>
+<li>Nodes are <b>synchronized</b> (they agree on where slots begin).</li>
+<li>If 2 or more nodes transmit in a slot, <b>all nodes detect the collision</b> (before the slot ends).</li>
+</ul></div>
+<div class="box"><span class="t">Operation</span>
+<ul style="margin:4px 0">
+<li>When a node gets a fresh frame, it transmits in the <b>next slot</b>.
+<ul><li><b>No collision</b>: the node can send a new frame in the next slot.</li>
+<li><b>Collision</b>: the node retransmits the frame in <b>each subsequent slot with probability \(p\)</b> until it succeeds.</li></ul></li>
+</ul></div>
+</div>
+<div class="box good"><span class="t">Slide question: why randomization?</span>
+If the colliding nodes retransmitted deterministically (e.g. "always in the next slot"), they would <b>collide again in every slot, forever</b>, because they are all running the same algorithm. Flipping a biased coin (probability \(p\)) makes their choices independent, so eventually one node transmits while the others stay silent.</div>
+
+<h4>Example timeline <span class="slide">6-26</span></h4>
+<figure>
+<svg viewBox="0 0 660 200" width="660">
+  <g font-size="13">
+  <text x="4" y="40">node 1</text><text x="4" y="85">node 2</text><text x="4" y="130">node 3</text>
+  <!-- slots: 9 slots width 60 starting x=70 -->
+  <g class="lnm">
+    <line x1="70" y1="20" x2="70" y2="150"/><line x1="130" y1="20" x2="130" y2="150"/><line x1="190" y1="20" x2="190" y2="150"/>
+    <line x1="250" y1="20" x2="250" y2="150"/><line x1="310" y1="20" x2="310" y2="150"/><line x1="370" y1="20" x2="370" y2="150"/>
+    <line x1="430" y1="20" x2="430" y2="150"/><line x1="490" y1="20" x2="490" y2="150"/><line x1="550" y1="20" x2="550" y2="150"/>
+    <line x1="610" y1="20" x2="610" y2="150"/>
+  </g>
+  <!-- node1 slots 1,3,6,8 -->
+  <rect x="74" y="25" width="52" height="25" class="fA"/><text x="96" y="42">1</text>
+  <rect x="194" y="25" width="52" height="25" class="fA"/><text x="216" y="42">1</text>
+  <rect x="374" y="25" width="52" height="25" class="fA"/><text x="396" y="42">1</text>
+  <rect x="494" y="25" width="52" height="25" class="fA"/><text x="516" y="42">1</text>
+  <!-- node2 slots 1,3,4 -->
+  <rect x="74" y="70" width="52" height="25" class="fG"/><text x="96" y="87">2</text>
+  <rect x="194" y="70" width="52" height="25" class="fG"/><text x="216" y="87">2</text>
+  <rect x="254" y="70" width="52" height="25" class="fG"/><text x="276" y="87">2</text>
+  <!-- node3 slots 1,6,9 -->
+  <rect x="74" y="115" width="52" height="25" class="fW"/><text x="96" y="132">3</text>
+  <rect x="374" y="115" width="52" height="25" class="fW"/><text x="396" y="132">3</text>
+  <rect x="554" y="115" width="52" height="25" class="fW"/><text x="576" y="132">3</text>
+  <!-- outcomes -->
+  <g font-weight="700">
+  <text x="94" y="175" style="fill:var(--bad)">C</text><text x="154" y="175" class="muted">E</text>
+  <text x="214" y="175" style="fill:var(--bad)">C</text><text x="274" y="175" style="fill:var(--good)">S</text>
+  <text x="334" y="175" class="muted">E</text><text x="394" y="175" style="fill:var(--bad)">C</text>
+  <text x="454" y="175" class="muted">E</text><text x="514" y="175" style="fill:var(--good)">S</text>
+  <text x="574" y="175" style="fill:var(--good)">S</text>
+  </g>
+  <text x="70" y="196" class="muted">C = collision, S = success, E = empty</text>
+  </g>
+</svg>
+<figcaption>All 3 nodes collide in slot 1. Each then retransmits with probability p. Node 2 alone in slot 4 → success; node 1 in slot 8, node 3 in slot 9.</figcaption>
+</figure>
+<div class="grid2">
+<div class="box good"><span class="t">Pros</span>
+<ul style="margin:4px 0">
+<li>A <b>single active node can continuously transmit at the full rate</b> of the channel.</li>
+<li><b>Highly decentralized</b>: only the slot boundaries need to be in sync.</li>
+<li><b>Simple.</b></li>
+</ul></div>
+<div class="box warn"><span class="t">Cons</span>
+<ul style="margin:4px 0">
+<li><b>Collisions</b>, wasting slots.</li>
+<li><b>Idle slots</b> (everyone backs off at once).</li>
+<li>Nodes may be able to detect a collision in less than the time to transmit a packet, but slotted ALOHA still finishes the whole slot (CSMA/CD fixes this).</li>
+<li><b>Clock synchronization</b> is needed.</li>
+</ul></div>
+</div>
+
+<h4>Slotted ALOHA efficiency <span class="slide">6-27</span></h4>
+<p><b>Efficiency</b> = the long-run fraction of <b>successful</b> slots, when there are many nodes and all of them have many frames to send.</p>
+<p>Suppose \(N\) nodes each transmit in a slot with probability \(p\).</p>
+<ul>
+  <li>A <b>given</b> node succeeds in a slot if it transmits (prob. \(p\)) and the other \(N-1\) don't (prob. \((1-p)^{N-1}\)):
+  \[ P(\text{given node succeeds}) = p(1-p)^{N-1}. \]</li>
+  <li><b>Any</b> node succeeds: these \(N\) events are disjoint (only one node can succeed in a slot), so
+  \[ P(\text{some node succeeds}) = Np(1-p)^{N-1}. \]</li>
+  <li><b>Max efficiency</b>: find \(p^*\) that maximizes \(f(p)=Np(1-p)^{N-1}\). Differentiate:
+  \[ f'(p) = N(1-p)^{N-2}\big[(1-p) - (N-1)p\big] = 0 \;\Longrightarrow\; p^* = \frac{1}{N}. \]
+  Substituting,
+  \[ f(p^*) = \left(1-\frac{1}{N}\right)^{N-1}. \]</li>
+  <li>For many nodes, take the limit as \(N\to\infty\). Using \(\left(1-\tfrac1N\right)^N\to \tfrac1e\) and \(\left(1-\tfrac1N\right)^{-1}\to 1\):
+  \[ \lim_{N\to\infty} Np^*(1-p^*)^{N-1} = \frac{1}{e} \approx 0.37. \]</li>
+</ul>
+<div class="tw"><table style="width:auto">
+<tr><th>N</th><td>2</td><td>3</td><td>5</td><td>10</td><td>100</td><td>∞</td></tr>
+<tr><th>max efficiency \((1-1/N)^{N-1}\)</th><td>0.500</td><td>0.444</td><td>0.410</td><td>0.387</td><td>0.370</td><td>0.368</td></tr>
+</table></div>
+<div class="box key"><span class="t">Takeaway</span>
+<b>At best, the channel is used for useful transmissions only 37% of the time.</b> The remaining 63% is split between empty slots (≈ 37%) and collisions (≈ 26%). A 100 Mbps channel with many busy nodes delivers under 37 Mbps of useful throughput.</div>
+
+<h4>Pure (unslotted) ALOHA efficiency <span class="slide">6-109 (additional slide)</span></h4>
+<p>In pure ALOHA there are no slots: a node transmits immediately when a frame arrives. A frame sent at time \(t_0\) (taking 1 frame-time) collides with any other frame that <b>started</b> anywhere in \([t_0-1,\,t_0+1]\). The vulnerable window is two frame-times wide.</p>
+\[
+\begin{aligned}
+P(\text{success by given node}) &= P(\text{node transmits})\cdot P(\text{no other node transmits in }[t_0-1,t_0])\\
+&\quad\cdot P(\text{no other node transmits in }[t_0,t_0+1])\\
+&= p\,(1-p)^{N-1}(1-p)^{N-1} = p\,(1-p)^{2(N-1)}.
+\end{aligned}
+\]
+<p class="muted">(The slide prints the interval \([t_0-1,t_0]\) twice. The second one should be \([t_0,t_0+1]\).)</p>
+<p>Choosing the optimum \(p^*=\frac{1}{2N-1}\) and letting \(N\to\infty\):</p>
+\[ N p^*(1-p^*)^{2(N-1)} \;\longrightarrow\; \frac{1}{2e} \approx 0.18. \]
+<p><b>Even worse than slotted ALOHA</b> (half as efficient), because the collision window is twice as long. Slots buy a factor of 2, at the cost of synchronization.</p>
+
+<h3 id="csma">3.9 CSMA: Carrier Sense Multiple Access <span class="slide">6-29</span></h3>
+<p><b>Simple CSMA: listen before transmit.</b></p>
+<ul>
+  <li>If the channel is sensed <b>idle</b>: transmit the entire frame.</li>
+  <li>If the channel is sensed <b>busy</b>: <b>defer</b> transmission.</li>
+  <li>Human analogy: <b>don't interrupt others!</b></li>
+</ul>
+<p><b>CSMA/CD: CSMA with Collision Detection.</b></p>
+<ul>
+  <li>Collisions are <b>detected within a short time</b>.</li>
+  <li>Colliding transmissions are <b>aborted</b>, which reduces channel wastage.</li>
+  <li>Collision detection is <b>easy in wired</b> LANs (measure signal strength on the wire and compare it with what you are sending) but <b>difficult in wireless</b> (your own transmission drowns out the weak incoming signal, and with hidden terminals you may not hear the other sender at all). That is why WiFi uses CSMA/<b>CA</b> (collision <i>avoidance</i>) instead.</li>
+  <li>Human analogy: <b>the polite conversationalist</b>, who stops talking as soon as someone else starts.</li>
+</ul>
+
+<h3>3.10 CSMA: collisions can still occur <span class="slide">6-30</span></h3>
+<ul>
+  <li><b>Collisions can still occur with carrier sensing</b>, because of <b>propagation delay</b>: two nodes may not hear each other's <i>just-started</i> transmission. Node B senses idle at time \(t_0\) and starts; node D, far away, senses at \(t_1 &gt; t_0\). B's signal hasn't reached D yet, so D also sees idle and starts.</li>
+  <li><b>Collision: the entire packet transmission time is wasted</b> (plain CSMA keeps transmitting until the frame ends).</li>
+  <li><b>Distance and propagation delay</b> play a role in determining collision probability. The longer the signal takes to reach other nodes, the larger the window in which a collision can happen.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 560 300" width="560">
+  <g font-size="13">
+  <text x="200" y="14" class="muted">spatial layout of nodes</text>
+  <line x1="60" y1="30" x2="520" y2="30" class="ln"/>
+  <circle cx="80" cy="30" r="7" class="node"/><text x="73" y="52">A</text>
+  <circle cx="200" cy="30" r="7" class="node"/><text x="193" y="52">B</text>
+  <circle cx="340" cy="30" r="7" class="node"/><text x="333" y="52">C</text>
+  <circle cx="480" cy="30" r="7" class="node"/><text x="473" y="52">D</text>
+  <!-- time axis -->
+  <line x1="30" y1="60" x2="30" y2="290" class="lnm"/><text x="6" y="290" class="muted">time ↓</text>
+  <text x="35" y="78" class="muted">t₀</text><text x="35" y="128" class="muted">t₁</text>
+  <!-- B's transmission spreads both ways from (200,72) -->
+  <polygon points="200,72 60,240 60,290 200,290 340,290 520,290 520,272" style="fill:var(--accent);opacity:.18"/>
+  <line x1="200" y1="72" x2="60" y2="240" class="acc"/><line x1="200" y1="72" x2="520" y2="272" class="acc"/>
+  <!-- D's transmission from (480,122) -->
+  <polygon points="480,122 60,290 480,290 520,138" style="fill:var(--bad);opacity:.18"/>
+  <line x1="480" y1="122" x2="60" y2="290" class="badl"/><line x1="480" y1="122" x2="520" y2="138" class="badl"/>
+  <text x="208" y="86" style="fill:var(--accent)">B starts at t₀</text>
+  <text x="372" y="118" style="fill:var(--bad)">D senses idle at t₁, starts</text>
+  <text x="300" y="215" font-weight="700">collision region</text>
+  </g>
+</svg>
+<figcaption>Space–time diagram. B's signal (blue) spreads out at a finite speed. At t₁ it hasn't reached D, so D senses an idle channel and transmits (red). Where the regions overlap, the signals collide.</figcaption>
+</figure>
+
+<h3>3.11 CSMA/CD <span class="slide">6-31</span></h3>
+<p>CSMA/CD <b>reduces the amount of time wasted in collisions</b>: transmission is <b>aborted as soon as a collision is detected</b>. In the space–time picture, B and D each stop transmitting shortly after the other's signal reaches them, instead of sending their whole frames. Only a small triangle of channel time is wasted instead of two full frame-times.</p>
+
+<h3>3.12 Ethernet CSMA/CD algorithm <span class="slide">6-32</span></h3>
+<ol class="steps">
+  <li>The Ethernet NIC receives a datagram from the network layer and creates a frame.</li>
+  <li>The NIC senses the channel:
+    <ul><li>if <b>idle</b>: start frame transmission;</li>
+    <li>if <b>busy</b>: wait until the channel is idle, then transmit.</li></ul></li>
+  <li>If the entire frame is transmitted without detecting another transmission: <b>done!</b></li>
+  <li>If another transmission is detected while sending: <b>abort, send a jam signal</b>. The jam signal (48 bits) makes sure every other transmitter notices the collision too.</li>
+  <li>After aborting, enter <b>binary (exponential) backoff</b>:
+    <ul>
+      <li>after the \(m\)-th collision, choose \(K\) at random from \(\{0,1,2,\ldots,2^m-1\}\);</li>
+      <li>wait \(K\cdot 512\) bit times, then <b>return to Step 2</b>;</li>
+      <li><b>more collisions → longer backoff interval</b>.</li>
+    </ul></li>
+</ol>
+<div class="tw"><table>
+<tr><th>Collision #m</th><th>K chosen from</th><th>Max wait (bit times)</th><th>Max wait at 10 Mbps</th></tr>
+<tr><td>1</td><td>{0, 1}</td><td>512</td><td>51.2 μs</td></tr>
+<tr><td>2</td><td>{0, 1, 2, 3}</td><td>1536</td><td>153.6 μs</td></tr>
+<tr><td>3</td><td>{0, …, 7}</td><td>3584</td><td>358.4 μs</td></tr>
+<tr><td>10</td><td>{0, …, 1023}</td><td>523 776</td><td>≈ 52 ms</td></tr>
+</table></div>
+<div class="box key"><span class="t">Why exponential?</span>
+Ethernet doesn't know how many nodes are competing. Each collision is evidence that there are many, so the range of choices doubles. With few contenders the range stays small (short delay). With many it grows until collisions become unlikely. The backoff adapts to the load without anyone counting the nodes.</div>
+<div class="box extra"><span class="t">Beyond the slides</span>
+<ul style="margin:4px 0">
+<li>512 bit times = the transmission time of the <b>minimum Ethernet frame (64 bytes)</b>. It is tied to the maximum round-trip propagation delay, so a sender is still transmitting when news of any collision reaches it.</li>
+<li>In real 802.3, \(m\) is capped at 10 (K ≤ 1023), and the NIC gives up after 16 attempts.</li>
+<li>Hidden slide 6-33 in the full deck gives the CSMA/CD efficiency: \(\text{eff} = \dfrac{1}{1+5\,t_{prop}/t_{trans}}\). It goes to 1 as \(t_{prop}\to 0\) or \(t_{trans}\to\infty\), which is much better than ALOHA.</li>
+</ul></div>
+
+<h3 id="turns">3.13 "Taking turns" MAC protocols <span class="slide">6-34 … 6-36</span></h3>
+<p>Motivation, comparing the two classes so far:</p>
+<div class="tw"><table>
+<tr><th></th><th>Low load</th><th>High load</th></tr>
+<tr><td><b>Channel partitioning</b></td><td><b>Inefficient</b>: delay in channel access, and only 1/N of the bandwidth is allocated even if only 1 node is active.</td><td>Shares the channel <b>efficiently and fairly</b>.</td></tr>
+<tr><td><b>Random access</b></td><td><b>Efficient</b>: a single node can fully use the channel.</td><td><b>Collision overhead</b> wastes capacity.</td></tr>
+</table></div>
+<p>"Taking turns" protocols look for the <b>best of both worlds</b>.</p>
+
+<h4>Polling <span class="slide">6-35</span></h4>
+<ul>
+  <li>A <b>centralized controller "invites"</b> the other nodes to transmit in turn: it sends a "poll" to node 1, node 1 sends its data (up to some maximum), then the controller polls node 2, and so on.</li>
+  <li>Typically used with <b>"dumb" devices</b> (client devices with little intelligence).</li>
+  <li>Concerns:
+    <ul>
+      <li><b>polling overhead</b>: the poll messages use channel capacity;</li>
+      <li><b>latency</b>: a node must wait to be polled even if the channel is idle;</li>
+      <li><b>single point of failure</b>: if the master fails, the whole channel stops.</li>
+    </ul></li>
+  <li><b>Bluetooth uses polling.</b></li>
+</ul>
+<h4>Token passing <span class="slide">6-36</span></h4>
+<ul>
+  <li>A special <b>control token</b> message is <b>explicitly passed from one node to the next, sequentially</b> (around a logical ring).</li>
+  <li>A node may <b>transmit only while holding the token</b>. If it has nothing to send, it passes the token on immediately.</li>
+  <li>Concerns:
+    <ul>
+      <li><b>token overhead</b>;</li>
+      <li><b>latency</b>: you must wait for the token to come around;</li>
+      <li><b>single point of failure (the token)</b>: if a node crashes while holding it, or the token is lost, recovery procedures are needed.</li>
+    </ul></li>
+</ul>
+
+<h3 id="cable">3.14 Cable access network: FDM, TDM and random access! <span class="slide">6-37, 6-38</span></h3>
+<p>The cable network uses <b>all three</b> MAC classes at once.</p>
+<ul>
+  <li>At the <b>cable headend</b>, the <b>CMTS (Cable Modem Termination System)</b> connects to the ISP. Through a tree of splitters it reaches the cable modems in residences.</li>
+  <li>Internet frames, TV channels and control are transmitted <b>downstream at different frequencies</b> (FDM).</li>
+  <li><b>Multiple downstream (broadcast) FDM channels</b>, up to 1.6 Gbps per channel.
+    <ul><li>A <b>single CMTS transmits</b> into the downstream channels, so there is no multiple-access problem downstream (only one sender).</li></ul></li>
+  <li><b>Multiple upstream channels</b>, up to 1 Gbps per channel.
+    <ul><li><b>Multiple access is needed here</b>: all users <b>contend (random access)</b> for certain upstream time slots, and other slots are <b>assigned (TDM)</b>.</li></ul></li>
+</ul>
+<h4>DOCSIS: Data Over Cable Service Interface Specification</h4>
+<ul>
+  <li><b>FDM</b> over upstream and downstream frequency channels.</li>
+  <li><b>TDM upstream</b>: some slots are assigned, some have contention.
+    <ul>
+      <li>A downstream <b>MAP frame</b> (for an interval \([t_1,t_2]\)) <b>assigns upstream slots (minislots)</b> to specific cable modems.</li>
+      <li><b>Requests for upstream slots</b> (and small data) are transmitted using <b>random access with binary backoff</b> in selected contention minislots.</li>
+    </ul></li>
+</ul>
+<p>So a modem first <i>asks</i> for capacity in a contention minislot (random access). If its request gets through, a later MAP frame <i>grants</i> it dedicated minislots (TDM), in which it sends its data collision-free. A modem learns that its request collided when no grant arrives in the next MAP, and then it backs off and retries.</p>
+
+<h3 id="macsum">3.15 Summary of MAC protocols <span class="slide">6-39</span></h3>
+<ul>
+  <li><b>Channel partitioning</b> by time, frequency or code: Time Division, Frequency Division.</li>
+  <li><b>Random access</b> (dynamic): ALOHA, S-ALOHA, CSMA, CSMA/CD.
+    <ul>
+      <li>Carrier sensing is easy in some technologies (wire) and hard in others (wireless).</li>
+      <li><b>CSMA/CD is used in Ethernet.</b></li>
+      <li><b>CSMA/CA is used in 802.11</b> (WiFi).</li>
+    </ul></li>
+  <li><b>Taking turns</b>: polling from a central site, or token passing. Examples: Bluetooth, FDDI, token ring.</li>
+</ul>
+
+<!-- ============================ 4 ============================ -->
+<h2 id="addr">4. LANs: MAC addresses and ARP</h2>
+
+<h3>4.1 MAC addresses <span class="slide">6-41 … 6-43</span></h3>
+<div class="tw"><table>
+<tr><th></th><th>IP address</th><th>MAC address</th></tr>
+<tr><td>Size</td><td>32 bits (IPv4)</td><td>48 bits (for most LANs)</td></tr>
+<tr><td>Layer</td><td>Network-layer address for an interface</td><td>Link-layer address (also called LAN, physical or Ethernet address)</td></tr>
+<tr><td>Used for</td><td>Layer-3 forwarding, end-to-end</td><td>Used "locally" to get a frame from one interface to another <b>physically-connected</b> interface (same subnet, in the IP-addressing sense)</td></tr>
+<tr><td>Assigned</td><td>Configured / DHCP, depends on the subnet</td><td><b>Burned into the NIC ROM</b>, sometimes also software-settable</td></tr>
+<tr><td>Example</td><td><code>128.119.40.136</code> (dotted decimal)</td><td><code>1A-2F-BB-76-09-AD</code> (hexadecimal, each numeral = 4 bits)</td></tr>
+<tr><td>Uniqueness</td><td>Locally unique (within its network)</td><td>Globally unique</td></tr>
+<tr><td>Structure</td><td>Hierarchical (prefix + host) → <b>not portable</b></td><td><b>Flat</b> → <b>portable</b></td></tr>
+<tr><td>Analogy</td><td>Postal address</td><td>Social Security Number</td></tr>
+</table></div>
+<p><b>Each interface on a LAN</b> has a unique 48-bit MAC address and a locally unique 32-bit IP address. The slide's LAN is <code>137.196.7/24</code> with four interfaces:</p>
+<div class="tw"><table style="width:auto">
+<tr><th>IP</th><th>MAC</th></tr>
+<tr><td>137.196.7.78</td><td>1A-2F-BB-76-09-AD</td></tr>
+<tr><td>137.196.7.23</td><td>71-65-F7-2B-08-53</td></tr>
+<tr><td>137.196.7.14</td><td>58-23-D7-FA-20-B0</td></tr>
+<tr><td>137.196.7.88</td><td>0C-C4-11-6F-E3-98</td></tr>
+</table></div>
+<h4>Allocation <span class="slide">6-43</span></h4>
+<ul>
+  <li>MAC address allocation is <b>administered by IEEE</b>.</li>
+  <li>A <b>manufacturer buys a portion</b> of the MAC address space (the first 24 bits, the OUI) to ensure uniqueness, and assigns the remaining 24 bits itself.</li>
+  <li><b>Portability</b>: because MAC addresses are flat, you can move an interface from one LAN to another and its MAC address still works. Your IP address is <b>not portable</b>: it depends on the IP subnet the node is attached to, so it changes when you move.</li>
+</ul>
+<div class="box key"><span class="t">Why two kinds of address?</span>
+<ul style="margin:4px 0">
+<li>LANs were designed for any network-layer protocol (IP, IPX, AppleTalk…), not only IP.</li>
+<li>If NICs used IP addresses, they would have to be reconfigured every time they moved, and IP addresses would have to be stored in the NIC.</li>
+<li>Without hardware addresses, every NIC would have to pass <i>every</i> frame up to the CPU to check the IP address. With MAC addresses, the NIC filters frames in hardware.</li>
+</ul></div>
+
+<h3 id="arp">4.2 ARP: Address Resolution Protocol <span class="slide">6-44</span></h3>
+<p><b>Question:</b> how do you find an interface's MAC address when you know its IP address?</p>
+<ul>
+  <li><b>ARP table</b>: every IP node (host or router) on a LAN keeps a table of IP/MAC address mappings for some LAN nodes:
+  \[ \langle \text{IP address};\ \text{MAC address};\ \text{TTL}\rangle \]</li>
+  <li><b>TTL (Time To Live)</b>: the time after which the mapping will be forgotten, typically <b>20 minutes</b>. This keeps the table up to date when hosts leave or change NICs.</li>
+</ul>
+
+<h3>4.3 ARP protocol in action <span class="slide">6-45 … 6-47</span></h3>
+<p><b>Example:</b> A (137.196.7.23 / 71-65-F7-2B-08-53) wants to send a datagram to B (137.196.7.14 / 58-23-D7-FA-20-B0). B's MAC address is <b>not</b> in A's ARP table, so A uses ARP to find it.</p>
+<ol class="steps">
+  <li><b>A broadcasts an ARP query</b> containing B's IP address.
+    <ul>
+      <li>Destination MAC address = <code>FF-FF-FF-FF-FF-FF</code> (the <b>broadcast</b> address).</li>
+      <li><b>All nodes on the LAN</b> (B, C, D) receive the ARP query.</li>
+      <li>Frame contents: source MAC 71-65-F7-2B-08-53, source IP 137.196.7.23, target IP 137.196.7.14, …</li>
+    </ul></li>
+  <li><b>B replies to A</b> with an ARP response giving its MAC address.
+    <ul><li>The reply is a <b>unicast</b> frame sent to 71-65-F7-2B-08-53 (the query carried A's IP and MAC, so B knows where to send it, and B can also cache A's mapping). Contents: target IP 137.196.7.14, target MAC 58-23-D7-FA-20-B0.</li>
+    <li>C and D see that the target IP isn't theirs and ignore the query.</li></ul></li>
+  <li><b>A receives B's reply</b> and adds B's entry to its local ARP table: <code>137.196.7.14 → 58-23-D7-FA-20-B0, TTL 500</code>.</li>
+</ol>
+<div class="box key"><span class="t">ARP is plug-and-play</span>
+Nodes build their ARP tables <b>without any administrator</b>. Entries appear on demand and expire on their own. ARP is a bit of a hybrid: its messages are carried directly in link-layer frames (Ethernet type 0x0806), but they contain network-layer (IP) addresses.</div>
+
+<h3 id="subnet">4.4 Routing to another subnet: addressing <span class="slide">6-48 … 6-53</span></h3>
+<p><b>Walkthrough:</b> send a datagram from A to B <b>via router R</b>, focusing on addressing at both the IP (datagram) and MAC (frame) levels.</p>
+<figure>
+<svg viewBox="0 0 700 220" width="700">
+  <g font-size="12.5">
+  <rect x="20" y="60" width="70" height="44" rx="6" class="node"/><text x="48" y="87" font-weight="700">A</text>
+  <text x="10" y="125">111.111.111.111</text><text x="10" y="141" class="mono">74-29-9C-E8-FF-55</text>
+  <rect x="610" y="60" width="70" height="44" rx="6" class="node"/><text x="638" y="87" font-weight="700">B</text>
+  <text x="560" y="125">222.222.222.222</text><text x="560" y="141" class="mono">49-BD-D2-C7-56-2A</text>
+  <circle cx="350" cy="82" r="30" class="rt"/><text x="344" y="87" font-weight="700">R</text>
+  <line x1="90" y1="82" x2="320" y2="82" class="ln"/><line x1="380" y1="82" x2="610" y2="82" class="ln"/>
+  <text x="200" y="45">left interface of R</text><text x="200" y="60">111.111.111.110</text><text x="200" y="74" class="mono">E6-E9-00-17-BB-4B</text>
+  <text x="400" y="45">right interface of R</text><text x="400" y="60">222.222.222.220</text><text x="400" y="74" class="mono">1A-23-F9-CD-06-9B</text>
+  <text x="70" y="185" class="muted">other hosts: 111.111.111.112 / CC-49-DE-D0-AB-7D</text>
+  <text x="400" y="185" class="muted">222.222.222.221 / 88-B2-2F-54-1A-0F</text>
+  <text x="70" y="205" class="muted">subnet 111.111.111/24</text><text x="400" y="205" class="muted">subnet 222.222.222/24</text>
+  </g>
+</svg>
+<figcaption>Router R has two interfaces, each with its own IP and MAC address, one per subnet.</figcaption>
+</figure>
+<p><b>Assume:</b></p>
+<ul>
+  <li>A knows B's IP address (e.g. from DNS).</li>
+  <li>A knows the IP address of the first-hop router R. <i>How?</i> From <b>DHCP</b>, which gives the default gateway address (or manual configuration).</li>
+  <li>A knows R's MAC address. <i>How?</i> From <b>ARP</b> on R's IP address 111.111.111.110.</li>
+</ul>
+<ol class="steps">
+  <li><b>A creates an IP datagram</b> with IP source A, destination B. <b>A creates a link-layer frame</b> containing the A-to-B datagram. <b>R's MAC address is the frame's destination</b>:
+  <pre>MAC src : 74-29-9C-E8-FF-55   (A)
+MAC dest: E6-E9-00-17-BB-4B   (R, left interface)
+IP src  : 111.111.111.111     (A)
+IP dest : 222.222.222.222     (B)</pre></li>
+  <li><b>The frame is sent from A to R.</b> The frame is received at R, the datagram is removed and <b>passed up to IP</b>.</li>
+  <li><b>R determines the outgoing interface</b> (forwarding table lookup on 222.222.222.222) and passes the datagram, <b>still with IP source A and destination B</b>, down to the link layer.</li>
+  <li><b>R creates a new link-layer frame</b> containing the A-to-B datagram. The frame's destination is <b>B's MAC address</b> (found by R using ARP on the right subnet):
+  <pre>MAC src : 1A-23-F9-CD-06-9B   (R, right interface)
+MAC dest: 49-BD-D2-C7-56-2A   (B)
+IP src  : 111.111.111.111     (A)  ← unchanged
+IP dest : 222.222.222.222     (B)  ← unchanged</pre>
+  R <b>transmits</b> the frame.</li>
+  <li><b>B receives the frame</b>, extracts the IP datagram (destination B), and <b>passes it up the protocol stack to IP</b>.</li>
+</ol>
+<div class="box key"><span class="t">The key lesson</span>
+<b>IP addresses stay the same end-to-end. MAC addresses change on every hop.</b> MAC addresses only have meaning within one link/subnet. At each hop a new frame is built, with the current interface as source MAC and the next hop as destination MAC. A never puts B's MAC address in a frame. It doesn't even need to know it.</div>
+
+<!-- ============================ 5 ============================ -->
+<h2 id="ethernet">5. Ethernet</h2>
+
+<h3>5.1 Why Ethernet dominates <span class="slide">6-55</span></h3>
+<p>Ethernet is the <b>"dominant" wired LAN technology</b>:</p>
+<ul>
+  <li>the <b>first widely used</b> LAN technology;</li>
+  <li><b>simpler and cheaper</b> than the competition (token ring, FDDI, ATM);</li>
+  <li><b>kept up with the speed race</b>: 10 Mbps up to 400 Gbps;</li>
+  <li><b>a single chip supports multiple speeds</b> (e.g. Broadcom BCM5761).</li>
+</ul>
+<p>The slide shows <b>Bob Metcalfe</b>, Ethernet co-inventor and <b>2022 ACM Turing Award</b> recipient, and his original Ethernet sketch (1970s Xerox PARC).</p>
+
+<h3>5.2 Physical topology <span class="slide">6-56</span></h3>
+<div class="grid2">
+<div class="box"><span class="t">Bus (popular through the mid-90s)</span>
+All nodes hang off one <b>coaxial cable</b>, so all nodes are in the <b>same collision domain</b>: any two of them can collide with each other. CSMA/CD matters a lot here.</div>
+<div class="box"><span class="t">Switched (prevails today)</span>
+An active <b>link-layer (layer-2) switch</b> sits in the centre (star). Each "spoke" runs a <b>separate</b> Ethernet protocol, and <b>nodes do not collide with each other</b>.</div>
+</div>
+
+<h3>5.3 Ethernet frame structure <span class="slide">6-57, 6-58</span></h3>
+<p>The sending interface encapsulates the IP datagram (or another network-layer protocol packet) in an Ethernet frame:</p>
+<figure>
+<div class="frame">
+  <div style="flex:1.2">preamble<small>8 B</small></div>
+  <div style="flex:1.2">dest. address<small>6 B</small></div>
+  <div style="flex:1.2">source address<small>6 B</small></div>
+  <div style="flex:.7">type<small>2 B</small></div>
+  <div style="flex:3.2">data (payload)<small>46 – 1500 B</small></div>
+  <div style="flex:.8">CRC<small>4 B</small></div>
+</div>
+<figcaption>Ethernet frame. (Byte sizes from the textbook; the slide shows only the field order.)</figcaption>
+</figure>
+<ul>
+  <li><b>Preamble</b>:
+    <ul>
+      <li>used to <b>synchronize the receiver's and sender's clock rates</b>. The receiver locks onto the alternating 1010… pattern;</li>
+      <li>7 bytes of <span class="bits">10101010</span> followed by one byte of <span class="bits">10101011</span>. The final "11" tells the receiver that the real frame starts now (start-frame delimiter).</li>
+    </ul></li>
+  <li><b>Addresses</b>: 6-byte source and destination MAC addresses.
+    <ul>
+      <li>If the adapter receives a frame with a <b>matching destination address</b>, or with the <b>broadcast address</b> (e.g. an ARP packet), it passes the data in the frame to the network-layer protocol.</li>
+      <li><b>Otherwise, the adapter discards the frame</b> (filtering in hardware).</li>
+    </ul></li>
+  <li><b>Type</b>: indicates the <b>higher-layer protocol</b>.
+    <ul><li>Mostly IP (0x0800 for IPv4, 0x86DD for IPv6, 0x0806 for ARP), but others are possible, e.g. Novell IPX, AppleTalk.</li>
+    <li>Used to <b>demultiplex</b> up at the receiver, like the port number in transport or the protocol field in IP.</li></ul></li>
+  <li><b>CRC</b>: cyclic redundancy check (CRC-32) checked at the receiver.
+    <ul><li>If an <b>error is detected, the frame is dropped</b>, silently.</li></ul></li>
+</ul>
+<div class="box extra"><span class="t">Beyond the slides</span>
+The payload must be at least 46 bytes (padding is added if necessary) so that the frame is at least 64 bytes, which CSMA/CD collision detection needs. The maximum payload is 1500 bytes, which is Ethernet's MTU.</div>
+
+<h3>5.4 Ethernet: unreliable, connectionless <span class="slide">6-59</span></h3>
+<ul>
+  <li><b>Connectionless</b>: no handshaking between the sending and receiving NICs.</li>
+  <li><b>Unreliable</b>: the receiving NIC doesn't send ACKs or NAKs to the sending NIC.
+    <ul><li>Data in dropped frames is recovered <b>only if the initial sender uses a higher-layer rdt</b> (e.g. TCP). Otherwise the dropped data is lost (e.g. UDP: the application sees a gap).</li></ul></li>
+  <li><b>Ethernet's MAC protocol: unslotted CSMA/CD with binary backoff</b> (Section 3.12). No slots and no clock synchronization are needed.</li>
+</ul>
+
+<h3>5.5 802.3 Ethernet standards: link and physical layers <span class="slide">6-60</span></h3>
+<ul>
+  <li><b>Many different Ethernet standards</b>, with
+    <ul>
+      <li>a <b>common MAC protocol and frame format</b>;</li>
+      <li><b>different speeds</b>: 2 Mbps, … 100 Mbps, 1 Gbps, 10 Gbps, 40 Gbps, 80 Gbps;</li>
+      <li><b>different physical-layer media</b>: fiber, cable (copper).</li>
+    </ul></li>
+</ul>
+<p>The slide lists the 100 Mbps family. The naming convention is <code>&lt;speed&gt;BASE-&lt;medium&gt;</code>: "100" = 100 Mbps, "BASE" = baseband signalling (only Ethernet on the medium), and the suffix names the medium.</p>
+<div class="tw"><table>
+<tr><th>Copper (twisted pair) physical layer</th><th>Fiber physical layer</th></tr>
+<tr><td><b>100BASE-TX</b>: two pairs of Cat-5 twisted pair (the common one)<br><b>100BASE-T4</b>: four pairs of Cat-3<br><b>100BASE-T2</b>: two pairs of Cat-3</td>
+<td><b>100BASE-FX</b>: multimode fiber<br><b>100BASE-SX</b>: short-wavelength fiber<br><b>100BASE-BX</b>: bidirectional over a single strand</td></tr>
+</table></div>
+<p>The point of the slide: <b>one MAC/frame format sits on top of many physical layers.</b> That is why Ethernet could scale from 10 Mbps to 400 Gbps without changing what software sees.</p>
+
+<!-- ============================ 6 ============================ -->
+<h2 id="switches">6. Switches</h2>
+
+<h3>6.1 Ethernet switch <span class="slide">6-62</span></h3>
+<ul>
+  <li>A switch is a <b>link-layer device</b> that takes an <b>active role</b>:
+    <ul>
+      <li>it <b>stores and forwards</b> Ethernet (or other) frames;</li>
+      <li>it <b>examines the incoming frame's MAC address</b> and <b>selectively forwards</b> the frame to one or more outgoing links. When a frame is forwarded on a segment, the switch uses CSMA/CD to access that segment.</li>
+    </ul></li>
+  <li><b>Transparent</b>: hosts are unaware of the switches. A host addresses frames to the destination host, never to the switch. Switches have no MAC address on their switched ports, as far as the hosts are concerned.</li>
+  <li><b>Plug-and-play, self-learning</b>: switches do not need to be configured.</li>
+</ul>
+
+<h3>6.2 Multiple simultaneous transmissions <span class="slide">6-63, 6-64</span></h3>
+<figure>
+<svg viewBox="0 0 420 300" width="420">
+  <g font-size="13">
+  <rect x="160" y="110" width="100" height="70" rx="10" class="sw"/>
+  <text x="178" y="150" font-weight="700">switch</text>
+  <!-- interfaces 1..6 positions -->
+  <g>
+  <line x1="185" y1="110" x2="160" y2="40" class="ln"/><text x="186" y="124">1</text>
+  <line x1="235" y1="110" x2="270" y2="40" class="ln"/><text x="228" y="124">2</text>
+  <line x1="260" y1="145" x2="350" y2="145" class="ln"/><text x="248" y="150">3</text>
+  <line x1="235" y1="180" x2="270" y2="255" class="ln"/><text x="228" y="176">4</text>
+  <line x1="185" y1="180" x2="160" y2="255" class="ln"/><text x="186" y="176">5</text>
+  <line x1="160" y1="145" x2="70" y2="145" class="ln"/><text x="164" y="150">6</text>
+  </g>
+  <circle cx="160" cy="34" r="15" class="node"/><text x="155" y="39">A</text>
+  <circle cx="272" cy="34" r="15" class="node"/><text x="267" y="39">B</text>
+  <circle cx="365" cy="145" r="15" class="node"/><text x="360" y="150">C</text>
+  <circle cx="272" cy="262" r="15" class="node"/><text x="264" y="267">A′</text>
+  <circle cx="160" cy="262" r="15" class="node"/><text x="152" y="267">B′</text>
+  <circle cx="55" cy="145" r="15" class="node"/><text x="47" y="150">C′</text>
+  <text x="10" y="295" class="muted">switch with six interfaces (1–6)</text>
+  </g>
+</svg>
+</figure>
+<ul>
+  <li><b>Hosts have a dedicated, direct connection to the switch.</b></li>
+  <li><b>Switches buffer packets.</b></li>
+  <li>The Ethernet protocol is used on each incoming link, so:
+    <ul>
+      <li><b>no collisions; full duplex</b>;</li>
+      <li><b>each link is its own collision domain</b>.</li>
+    </ul></li>
+  <li><b>Switching:</b> A-to-A′ and B-to-B′ can transmit <b>simultaneously, without collisions</b>. A whole bus Ethernet could carry only one frame at a time.</li>
+  <li><b>But</b> A-to-A′ and C-to-A′ <b>cannot</b> happen simultaneously, because both need output port 4. The switch buffers one frame while the other is sent on the A′ link (output contention, not a collision).</li>
+</ul>
+
+<h3>6.3 Switch forwarding table <span class="slide">6-65</span></h3>
+<p><span class="q">Q:</span> How does the switch know that A′ is reachable via interface 4 and B′ via interface 5?</p>
+<p><span class="q">A:</span> Each switch has a <b>switch table</b>. Each entry is</p>
+\[ (\text{MAC address of host},\ \text{interface to reach host},\ \text{time stamp}) \]
+<p>It <b>looks like a routing table!</b></p>
+<p><span class="q">Q:</span> How are entries created and maintained in the switch table? Is there something like a routing protocol? <i>No. The answer is self-learning (next).</i></p>
+
+<h3 id="selflearn">6.4 Self-learning <span class="slide">6-66</span></h3>
+<ul>
+  <li>The switch <b>learns which hosts can be reached through which interfaces</b>.
+    <ul>
+      <li>When a frame is received, the switch "learns" the location of the <b>sender</b>: the incoming LAN segment.</li>
+      <li>It records the sender/location pair in the switch table.</li>
+    </ul></li>
+  <li>Example: A sends a frame (source A, dest A′) into interface 1. The table starts empty, so the switch adds <code>A | 1 | TTL 60</code>.</li>
+  <li>Entries <b>age out</b> (TTL), so if a host moves or goes away the stale entry disappears.</li>
+</ul>
+
+<h3>6.5 Frame filtering / forwarding algorithm <span class="slide">6-67</span></h3>
+<p>When a frame is received at the switch:</p>
+<pre>1. record incoming link, MAC address of sending host
+2. index switch table using MAC destination address
+3. if entry found for destination then {
+       if destination on segment from which frame arrived
+           then drop frame                      /* filtering  */
+           else forward frame on interface indicated by entry
+   }
+   else flood   /* forward on all interfaces except arriving interface */</pre>
+<ul>
+  <li><b>Filtering</b> = deciding to drop a frame. If the destination is on the same segment it came from, it has already reached the destination, so forwarding it would waste bandwidth.</li>
+  <li><b>Flooding</b> = sending the frame everywhere when we don't know where the destination is. The destination will get it, and when it replies, the switch learns its location.</li>
+</ul>
+
+<h3>6.6 Self-learning and forwarding: example <span class="slide">6-68</span></h3>
+<ol class="steps">
+  <li>A sends a frame to A′ on interface 1. The switch learns <code>A → 1</code>.</li>
+  <li>The destination A′'s location is <b>unknown</b>, so the switch <b>floods</b> the frame on interfaces 2, 3, 4, 5, 6. Everyone gets a copy, and the others discard it because the destination MAC doesn't match.</li>
+  <li>A′ replies to A on interface 4. The switch learns <code>A′ → 4</code>.</li>
+  <li>The destination A's location <b>is known</b> (interface 1), so the switch <b>selectively sends</b> the frame on just that one link.</li>
+</ol>
+<div class="tw"><table style="width:auto">
+<tr><th>MAC addr</th><th>interface</th><th>TTL</th></tr>
+<tr><td>A</td><td>1</td><td>60</td></tr>
+<tr><td>A′</td><td>4</td><td>60</td></tr>
+</table></div>
+
+<h3>6.7 Interconnecting switches <span class="slide">6-69</span></h3>
+<p>Self-learning switches can be connected together. <span class="q">Q:</span> When sending from A to G, how does S1 know to forward the frame destined to G via S4 and S3? <span class="q">A:</span> <b>Self-learning!</b> It works exactly the same as in the single-switch case. To S1, the whole "S4 side" of the network is just one interface, and every host learned through that interface is recorded against it.</p>
+
+<h3 id="multiswitch">6.8 Self-learning multi-switch example (solved) <span class="slide">6-70</span></h3>
+<p><b>Suppose C sends a frame to I, and I responds to C.</b> Show the switch tables and packet forwarding in S1, S2, S3, S4.</p>
+<figure>
+<svg viewBox="0 0 620 230" width="620">
+  <g font-size="13">
+  <rect x="280" y="20" width="60" height="32" rx="6" class="sw"/><text x="296" y="41" font-weight="700">S4</text>
+  <rect x="90" y="90" width="60" height="32" rx="6" class="sw"/><text x="106" y="111" font-weight="700">S1</text>
+  <rect x="280" y="90" width="60" height="32" rx="6" class="sw"/><text x="296" y="111" font-weight="700">S2</text>
+  <rect x="470" y="90" width="60" height="32" rx="6" class="sw"/><text x="486" y="111" font-weight="700">S3</text>
+  <line x1="290" y1="52" x2="140" y2="90" class="ln"/><line x1="310" y1="52" x2="310" y2="90" class="ln"/><line x1="330" y1="52" x2="480" y2="90" class="ln"/>
+  <!-- hosts -->
+  <g>
+  <line x1="95" y1="115" x2="40" y2="170" class="lnm"/><circle cx="40" cy="180" r="14" class="node"/><text x="35" y="185">A</text>
+  <line x1="120" y1="122" x2="100" y2="170" class="lnm"/><circle cx="100" cy="180" r="14" class="node"/><text x="95" y="185">B</text>
+  <line x1="145" y1="115" x2="160" y2="170" class="lnm"/><circle cx="160" cy="180" r="14" class="fA" stroke-width="2"/><text x="155" y="185" font-weight="700">C</text>
+  <line x1="285" y1="115" x2="250" y2="170" class="lnm"/><circle cx="250" cy="180" r="14" class="node"/><text x="245" y="185">D</text>
+  <line x1="310" y1="122" x2="310" y2="170" class="lnm"/><circle cx="310" cy="180" r="14" class="node"/><text x="306" y="185">E</text>
+  <line x1="335" y1="115" x2="370" y2="170" class="lnm"/><circle cx="370" cy="180" r="14" class="node"/><text x="366" y="185">F</text>
+  <line x1="475" y1="115" x2="440" y2="170" class="lnm"/><circle cx="440" cy="180" r="14" class="node"/><text x="434" y="185">G</text>
+  <line x1="500" y1="122" x2="500" y2="170" class="lnm"/><circle cx="500" cy="180" r="14" class="node"/><text x="494" y="185">H</text>
+  <line x1="525" y1="115" x2="560" y2="170" class="lnm"/><circle cx="560" cy="180" r="14" class="fG" stroke-width="2"/><text x="557" y="185" font-weight="700">I</text>
+  </g>
+  <text x="10" y="220" class="muted">S1: A, B, C   ·   S2: D, E, F   ·   S3: G, H, I   ·   S4 connects S1, S2, S3</text>
+  </g>
+</svg>
+</figure>
+<h4>Phase 1: C → I (all tables empty initially)</h4>
+<ul>
+  <li><b>S1</b> receives the frame on C's port. It learns <code>C → port(C)</code>. I is unknown, so it <b>floods</b> to A, B and the uplink to S4.</li>
+  <li><b>S4</b> receives it on its S1 port. It learns <code>C → port(S1)</code>. I is unknown, so it floods to S2 and S3.</li>
+  <li><b>S2</b> learns <code>C → port(S4)</code> and floods to D, E, F (who discard it).</li>
+  <li><b>S3</b> learns <code>C → port(S4)</code> and floods to G, H, I. <b>I accepts it.</b></li>
+</ul>
+<h4>Phase 2: I → C (reply)</h4>
+<ul>
+  <li><b>S3</b> receives it on I's port and learns <code>I → port(I)</code>. C is <b>known</b> (port to S4), so it forwards only there.</li>
+  <li><b>S4</b> learns <code>I → port(S3)</code>. C is known (port to S1), so it forwards only there.</li>
+  <li><b>S1</b> learns <code>I → port(S4)</code>. C is known, so it forwards only to C.</li>
+  <li><b>S2 sees nothing</b> in this phase, so it never learns about I.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Switch</th><th>Final table</th></tr>
+<tr><td>S1</td><td>C → port to C; &nbsp; I → port to S4</td></tr>
+<tr><td>S2</td><td>C → port to S4 &nbsp;(no entry for I)</td></tr>
+<tr><td>S3</td><td>C → port to S4; &nbsp; I → port to I</td></tr>
+<tr><td>S4</td><td>C → port to S1; &nbsp; I → port to S3</td></tr>
+</table></div>
+<div class="box extra"><span class="t">Beyond the slides</span>
+Self-learning only works on a <b>loop-free</b> (tree) topology. With a loop, a flooded frame would circulate forever (a broadcast storm), and tables would flap. Real switched networks run the <b>Spanning Tree Protocol</b> to disable redundant links.</div>
+
+<h3 id="umass">6.9 UMass campus network <span class="slide">6-71, 6-72</span></h3>
+<p>A real example of a large switched-and-routed enterprise network.</p>
+<ul>
+  <li><b>Structure (top to bottom):</b> two <b>border</b> routers (to off campus) → two <b>core</b> routers → aggregation layer (<b>Agg1–Agg4</b>, a <b>WiFi</b> aggregation with <b>Wireless Controllers</b>, a <b>firewall</b>, the <b>data center</b>) → switches in <b>building closets</b>. Every core router connects to every aggregation node (redundancy).</li>
+  <li><b>Scale:</b> 4 firewalls; 10 routers; 2000+ network switches; 6000 wireless access points; 30 000 active wired network jacks; 55 000 active end-user wireless devices. All built, operated and maintained by <b>~15 people</b>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Level</th><th>Protocols</th><th>Link speeds</th></tr>
+<tr><td>Off campus ↔ border (<b>inter-domain routing</b>)</td><td>eBGP</td><td>10G; 100G pending</td></tr>
+<tr><td>Border ↔ core (<b>intra-domain routing</b>)</td><td>iBGP, IS-IS</td><td>40G &amp; 100G</td></tr>
+<tr><td>Core ↔ aggregation</td><td>IS-IS</td><td>40G</td></tr>
+<tr><td>Aggregation ↔ building closets</td><td><b>Layer-2 Ethernet switching</b></td><td>10G &amp; 1G</td></tr>
+</table></div>
+<p>So the protocols from all of Chapter 5 and 6 appear in one network: BGP at the edge, IS-IS inside, and switched Ethernet at the bottom.</p>
+
+<h3 id="swvsrt">6.10 Switches vs. routers <span class="slide">6-73</span></h3>
+<div class="tw"><table>
+<tr><th></th><th>Routers</th><th>Switches</th></tr>
+<tr><td>Store-and-forward?</td><td colspan="2" style="text-align:center"><b>Both</b> are store-and-forward</td></tr>
+<tr><td>Layer</td><td><b>Network-layer</b> devices (examine network-layer headers). Implement the physical, link and network layers.</td><td><b>Link-layer</b> devices (examine link-layer headers). Implement only the physical and link layers.</td></tr>
+<tr><td>Forwarding tables?</td><td colspan="2" style="text-align:center"><b>Both</b> have forwarding tables</td></tr>
+<tr><td>How the table is built</td><td>Computed using <b>routing algorithms</b>, with <b>IP addresses</b></td><td>Learned using <b>flooding, learning</b>, with <b>MAC addresses</b></td></tr>
+</table></div>
+<p>In the slide's stack picture, a datagram goes host (application → physical) → switch (link, physical only) → router (network, link, physical) → host.</p>
+<div class="box extra"><span class="t">Beyond the slides: trade-offs</span>
+<b>Switches</b> are plug-and-play with fast filtering, but they need a loop-free topology, large networks need big tables and ARP traffic, and they offer no protection against broadcast storms. <b>Routers</b> allow redundant paths and hierarchical addressing, and they isolate broadcast traffic, but they need configuration (IP addresses) and do more processing per packet.</div>
+
+<!-- ============================ 7 ============================ -->
+<h2 id="vlan">7. Virtual LANs (VLANs)</h2>
+
+<h3>7.1 Motivation <span class="slide">6-75, 6-76</span></h3>
+<p><span class="q">Q:</span> What happens as LAN sizes scale and users change their point of attachment? The slide shows a Computer Science switch and an EE switch, joined into one LAN.</p>
+<ul>
+  <li><b>Single broadcast domain:</b>
+    <ul>
+      <li><b>Scaling:</b> all layer-2 broadcast traffic (ARP, DHCP, frames to unknown MACs that get flooded) must cross the <b>entire LAN</b>.</li>
+      <li><b>Efficiency, security and privacy issues:</b> everyone sees everyone else's broadcasts. A CS user can watch EE's broadcast traffic.</li>
+    </ul></li>
+  <li><b>Administrative issues:</b>
+    <ul><li>A CS user moves their office to EE. They are now <b>physically attached to the EE switch</b> but want to remain <b>logically attached to the CS switch</b> (same subnet, same access rights).</li></ul></li>
+</ul>
+
+<h3>7.2 Port-based VLANs <span class="slide">6-77, 6-78</span></h3>
+<p><b>Virtual Local Area Network (VLAN):</b> switch(es) that support VLAN capabilities can be configured to define <b>multiple virtual LANs over a single physical LAN infrastructure</b>.</p>
+<p><b>Port-based VLAN:</b> switch ports are grouped (by switch management software) so that a <b>single physical switch</b> … operates as <b>multiple virtual switches</b>. Slide example: ports 1–8 = EE VLAN, ports 9–15 = CS VLAN.</p>
+<ul>
+  <li><b>Traffic isolation:</b> frames to/from ports 1–8 can <b>only reach ports 1–8</b>. Broadcasts stay inside the VLAN.
+    <ul><li>A VLAN can also be defined by the <b>MAC addresses of endpoints</b>, rather than by switch port.</li></ul></li>
+  <li><b>Dynamic membership:</b> ports can be <b>dynamically assigned</b> among VLANs. This solves the "CS user in the EE building" problem: just put that port in the CS VLAN.</li>
+  <li><b>Forwarding between VLANs</b> is done via <b>routing</b>, just as with separate switches. Each VLAN is a separate IP subnet.
+    <ul><li>In practice, vendors sell <b>combined switches plus routers</b> (layer-3 switches).</li></ul></li>
+</ul>
+
+<h3>7.3 VLANs spanning multiple switches <span class="slide">6-79</span></h3>
+<p>Example: a second switch where ports 2, 3, 5 belong to the EE VLAN and ports 4, 6, 7, 8 belong to the CS VLAN. Both switches carry both VLANs, so they must be connected.</p>
+<ul>
+  <li><b>Trunk port:</b> carries frames between VLANs defined over multiple physical switches. One trunk link between the switches carries the traffic of <i>all</i> VLANs.
+    <ul>
+      <li>Frames forwarded within a VLAN between switches <b>can't be vanilla 802.1 frames</b> (i.e. ordinary 802.3 Ethernet frames). They <b>must carry VLAN ID info</b>, otherwise the receiving switch wouldn't know which VLAN a frame belongs to.</li>
+      <li>The <b>802.1Q</b> protocol <b>adds/removes additional header fields</b> for frames forwarded between trunk ports.</li>
+    </ul></li>
+</ul>
+
+<h3>7.4 802.1Q VLAN frame format <span class="slide">6-80</span></h3>
+<figure>
+<div class="frame">
+  <div style="flex:1.1">preamble</div><div style="flex:1.1">dest. address</div><div style="flex:1.1">source address</div><div style="flex:.7">type</div><div style="flex:3">data (payload)</div><div style="flex:.7">CRC</div>
+</div>
+<p style="font:13px system-ui;color:var(--muted);margin:6px 0 14px">802.1 (ordinary) Ethernet frame</p>
+<div class="frame">
+  <div style="flex:1.1">preamble</div><div style="flex:1.1">dest. address</div><div style="flex:1.1">source address</div>
+  <div class="new" style="flex:.9">TPID<small>2 B = 0x8100</small></div>
+  <div class="new" style="flex:1.2">Tag Control Info<small>2 B</small></div>
+  <div style="flex:.7">type</div><div style="flex:2.2">data (payload)</div>
+  <div class="new" style="flex:.9">CRC<small>recomputed</small></div>
+</div>
+<p style="font:13px system-ui;color:var(--muted);margin:6px 0 0">802.1Q frame (4 bytes inserted after the source address)</p>
+</figure>
+<ul>
+  <li><b>2-byte Tag Protocol Identifier (TPID)</b>, value <code>81-00</code>. It sits where the type field normally is, so a receiver sees "0x8100 → this frame is VLAN-tagged".</li>
+  <li><b>Tag Control Information (TCI)</b>: a <b>12-bit VLAN ID</b> field (up to 4096 VLANs) and a <b>3-bit priority</b> field, like IP TOS. The remaining bit is a drop-eligible flag.</li>
+  <li><b>Recomputed CRC</b>: the frame's contents changed, so the trunk-port switch must recompute the CRC.</li>
+</ul>
+
+<h3>7.5 EVPN: Ethernet VPNs (aka VXLANs) <span class="slide">6-81</span></h3>
+<p>The slide shows a VLAN stretched across a <b>Sunnyvale data center</b> and a <b>Bangalore data center</b>, connected through an IP network.</p>
+<ul>
+  <li>Layer-2 Ethernet switches are <b>logically connected</b> to each other, e.g. using <b>IP as an underlay</b>.</li>
+  <li><b>Ethernet frames are carried within IP datagrams</b> between sites (tunnelling: the whole Ethernet frame becomes the payload of an IP/UDP packet).</li>
+  <li>From RFC 7348 (VXLAN): a "tunneling scheme to overlay Layer 2 networks on top of Layer 3 networks … runs over the existing networking infrastructure and provides a means to 'stretch' a Layer 2 network."</li>
+</ul>
+<p>Normally IP runs <i>over</i> Ethernet. Here Ethernet runs <i>over</i> IP. Hosts in Sunnyvale and Bangalore behave as if they were on the same LAN, which is useful for migrating VMs between datacenters without changing their IP addresses.</p>
+
+<!-- ============================ 8 ============================ -->
+<h2 id="mpls">8. Link virtualization: MPLS</h2>
+
+<h3>8.1 Multiprotocol Label Switching <span class="slide">6-83</span></h3>
+<ul>
+  <li><b>Goal:</b> high-speed IP forwarding among a network of MPLS-capable routers, using a <b>fixed-length label</b> instead of longest-prefix matching (the slide says "shortest prefix matching", but IP actually uses longest-prefix match).
+    <ul>
+      <li><b>Faster lookup</b> using a fixed-length identifier: an exact-match table index instead of a prefix search.</li>
+      <li><b>Borrows ideas from the Virtual Circuit (VC) approach</b>: labels have local meaning and are swapped hop by hop.</li>
+      <li><b>But the IP datagram still keeps its IP address!</b> MPLS adds to IP, it doesn't replace it.</li>
+    </ul></li>
+</ul>
+<h4>The MPLS header</h4>
+<p>It is inserted <b>between the Ethernet (layer-2) header and the IP header</b>, which is why MPLS is sometimes called "layer 2.5":</p>
+<figure>
+<div class="frame">
+  <div style="flex:1.2">Ethernet header</div>
+  <div class="new" style="flex:2.4">MPLS header</div>
+  <div style="flex:3.6">remainder of Ethernet frame, including IP header with IP source, destination addresses</div>
+</div>
+<div class="frame" style="margin-top:12px;max-width:560px">
+  <div class="new" style="flex:20">label<small>20 bits</small></div>
+  <div class="new" style="flex:4">Exp<small>3</small></div>
+  <div class="new" style="flex:2">S<small>1</small></div>
+  <div class="new" style="flex:8">TTL<small>8</small></div>
+</div>
+</figure>
+<ul>
+  <li><b>Label (20 bits)</b>: the identifier used for forwarding.</li>
+  <li><b>Exp (3 bits)</b>: experimental, used for class of service / QoS.</li>
+  <li><b>S (1 bit)</b>: bottom-of-stack flag. MPLS headers can be stacked, and S = 1 marks the last one.</li>
+  <li><b>TTL</b>: time to live, as in IP. <span class="muted">(The slide labels it 5 bits, but the standard (RFC 3032) uses 8 bits so that the header is exactly 32 bits: 20 + 3 + 1 + 8.)</span></li>
+</ul>
+
+<h3>8.2 MPLS-capable routers <span class="slide">6-84</span></h3>
+<ul>
+  <li>Also known as <b>label-switched routers</b> (LSRs).</li>
+  <li>They forward packets to the outgoing interface <b>based only on the label value</b> and <b>don't inspect the IP address</b>.
+    <ul><li>The <b>MPLS forwarding table is distinct from the IP forwarding table</b>.</li></ul></li>
+  <li><b>Flexibility:</b> MPLS forwarding decisions <b>can differ from those of IP</b>:
+    <ul>
+      <li>use destination <i>and source</i> addresses to route flows to the same destination differently: <b>traffic engineering</b>;</li>
+      <li><b>re-route flows quickly</b> if a link fails: <b>pre-computed backup paths</b>.</li>
+    </ul></li>
+</ul>
+
+<h3>8.3 MPLS vs. IP paths <span class="slide">6-85, 6-86</span></h3>
+<figure>
+<svg viewBox="0 0 600 230" width="600">
+  <g font-size="13">
+  <line x1="80" y1="40" x2="200" y2="80" class="ln"/><line x1="80" y1="120" x2="200" y2="80" class="ln"/>
+  <line x1="200" y1="80" x2="360" y2="80" class="ln"/><line x1="360" y1="80" x2="470" y2="40" class="ln"/>
+  <line x1="360" y1="80" x2="470" y2="160" class="ln"/><line x1="200" y1="80" x2="290" y2="160" class="ln"/>
+  <line x1="290" y1="160" x2="470" y2="160" class="ln"/><line x1="470" y1="160" x2="560" y2="160" class="ln"/>
+  <line x1="470" y1="40" x2="560" y2="40" class="ln"/>
+  <!-- paths -->
+  <path d="M80,34 L200,74 L360,74 L470,154 L560,154" class="acc"/>
+  <path d="M80,126 L200,86 L290,166 L470,166 L560,166" class="goodl" stroke-dasharray="6 4"/>
+  <circle cx="80" cy="40" r="17" class="node"/><text x="70" y="45">R6</text>
+  <circle cx="80" cy="120" r="17" class="node"/><text x="70" y="125">R5</text>
+  <circle cx="200" cy="80" r="17" class="rt"/><text x="190" y="85">R4</text>
+  <circle cx="360" cy="80" r="17" class="rt"/><text x="350" y="85">R3</text>
+  <circle cx="290" cy="160" r="17" class="rt"/><text x="280" y="165">R2</text>
+  <circle cx="470" cy="160" r="17" class="rt"/><text x="460" y="165">R1</text>
+  <text x="566" y="44" font-weight="700">D</text><text x="566" y="164" font-weight="700">A</text>
+  <text x="10" y="215" style="fill:var(--accent)">— R6 → A via R4, R3, R1</text>
+  <text x="250" y="215" style="fill:var(--good)">- - R5 → A via R4, R2, R1</text>
+  </g>
+</svg>
+<figcaption>Purple = IP/MPLS routers. With plain IP, R4 sends <i>all</i> traffic for A along one path. With MPLS, R4 can split traffic by source.</figcaption>
+</figure>
+<ul>
+  <li><b>IP routing:</b> the path to a destination is determined by the <b>destination address alone</b>. Traffic from R5 and from R6 to A must take the same path out of R4.</li>
+  <li><b>MPLS routing:</b> the path to a destination can be based on <b>source and destination address</b>. The IP/MPLS entry router (R4) can use <b>different MPLS routes to A</b> based on, e.g., the IP source address or other fields.
+    <ul>
+      <li>A flavor of <b>generalized forwarding</b> (match on many fields, as in Chapter 4's SDN/OpenFlow), but MPLS did it <b>10 years earlier</b>.</li>
+      <li><b>Fast reroute:</b> precompute backup routes in case of link failure.</li>
+    </ul></li>
+</ul>
+
+<h3>8.4 MPLS signaling <span class="slide">6-87</span></h3>
+<ul>
+  <li><b>Modify the OSPF and IS-IS link-state flooding protocols</b> to carry info used by MPLS routing, e.g. link bandwidth and the amount of "reserved" link bandwidth. Every router then knows how much capacity is free on each link, so the entry router can compute paths that respect bandwidth constraints.</li>
+  <li>The <b>entry MPLS router uses the RSVP-TE signaling protocol</b> to set up MPLS forwarding at downstream routers. It sends RSVP-TE messages along the chosen path, and each router on it installs the label entries.</li>
+</ul>
+
+<h3>8.5 MPLS forwarding tables <span class="slide">6-88</span></h3>
+<div class="grid2">
+<div><b>R4</b> (entry router)
+<table><tr><th>in label</th><th>out label</th><th>dest</th><th>out iface</th></tr>
+<tr><td>–</td><td>10</td><td>A</td><td>0</td></tr>
+<tr><td>–</td><td>12</td><td>D</td><td>0</td></tr>
+<tr><td>–</td><td>8</td><td>A</td><td>1</td></tr></table></div>
+<div><b>R3</b>
+<table><tr><th>in label</th><th>out label</th><th>dest</th><th>out iface</th></tr>
+<tr><td>10</td><td>6</td><td>A</td><td>1</td></tr>
+<tr><td>12</td><td>9</td><td>D</td><td>0</td></tr></table></div>
+<div><b>R2</b>
+<table><tr><th>in label</th><th>out label</th><th>dest</th><th>out iface</th></tr>
+<tr><td>8</td><td>6</td><td>A</td><td>0</td></tr></table></div>
+<div><b>R1</b> (exit router)
+<table><tr><th>in label</th><th>out label</th><th>dest</th><th>out iface</th></tr>
+<tr><td>6</td><td>–</td><td>A</td><td>0</td></tr></table></div>
+</div>
+<p><b>Trace the highlighted path R6 → A:</b></p>
+<ol class="steps">
+  <li>A plain IP packet from R6 arrives at <b>R4</b>. R4 classifies it (destination A, plus whatever policy applies) and <b>pushes label 10</b>, sending it out <b>interface 0</b> to R3.</li>
+  <li><b>R3</b> looks up in-label 10 → <b>swaps</b> it to out-label <b>6</b> and sends it out <b>interface 1</b> to R1. R3 never looks at the IP header.</li>
+  <li><b>R1</b> looks up in-label 6 → out-label "–" means <b>pop</b> the MPLS header. It sends the plain IP datagram out <b>interface 0</b> to A.</li>
+</ol>
+<p><b>Other entries:</b> traffic for A that R4 labels <b>8</b> goes out interface 1 to R2, which swaps 8 → 6 and sends it to R1 on interface 0 (the alternate path). Traffic for D is labelled <b>12</b> at R4, and R3 swaps 12 → 9 and sends it out interface 0 toward D.</p>
+<div class="box key"><span class="t">Labels are local</span>
+R1 receives label 6 from <i>both</i> R3 and R2, and that's fine: a label only has meaning between two neighbouring routers, exactly like VC numbers. This is why MPLS appears in the <i>link-layer</i> chapter. To IP, an entire MPLS path from R4 to R1 looks like a single link: <b>link virtualization</b>.</div>
+
+<!-- ============================ 9 ============================ -->
+<h2 id="dc">9. Datacenter networks</h2>
+
+<h3>9.1 What and why <span class="slide">6-90</span></h3>
+<p><b>10s to 100s of thousands of hosts</b>, often closely coupled, in close proximity:</p>
+<ul>
+  <li><b>e-business</b> (e.g. Amazon);</li>
+  <li><b>content servers</b> (e.g. YouTube, Akamai, Apple, Microsoft);</li>
+  <li><b>search engines, data mining</b> (e.g. Google).</li>
+</ul>
+<p><b>Challenges:</b></p>
+<ul>
+  <li><b>multiple applications</b>, each serving <b>massive numbers of clients</b>;</li>
+  <li><b>reliability</b>;</li>
+  <li><b>managing/balancing load</b>, and avoiding processing, networking and data <b>bottlenecks</b>.</li>
+</ul>
+<p>(The photo shows the inside of a 40-ft Microsoft container in a Chicago data center: servers are packed into shipping containers by the thousand.)</p>
+
+<h3>9.2 Network elements <span class="slide">6-91</span></h3>
+<figure>
+<svg viewBox="0 0 640 300" width="640">
+  <g font-size="12.5">
+  <rect x="230" y="10" width="70" height="26" rx="5" class="rt"/><rect x="340" y="10" width="70" height="26" rx="5" class="rt"/>
+  <text x="430" y="28">Border routers — connections outside datacenter</text>
+  <rect x="190" y="70" width="60" height="24" rx="5" class="sw"/><rect x="290" y="70" width="60" height="24" rx="5" class="sw"/><rect x="390" y="70" width="60" height="24" rx="5" class="sw"/>
+  <text x="460" y="87">Tier-1 switches — each to ~16 T-2s</text>
+  <rect x="60" y="130" width="60" height="24" rx="5" class="sw"/><rect x="160" y="130" width="60" height="24" rx="5" class="sw"/><rect x="260" y="130" width="60" height="24" rx="5" class="sw"/><rect x="360" y="130" width="60" height="24" rx="5" class="sw"/>
+  <text x="440" y="147">Tier-2 switches — each to ~16 TORs</text>
+  <g class="lnm">
+  <line x1="265" y1="36" x2="220" y2="70"/><line x1="265" y1="36" x2="320" y2="70"/><line x1="375" y1="36" x2="320" y2="70"/><line x1="375" y1="36" x2="420" y2="70"/>
+  <line x1="220" y1="94" x2="90" y2="130"/><line x1="220" y1="94" x2="190" y2="130"/><line x1="220" y1="94" x2="290" y2="130"/><line x1="220" y1="94" x2="390" y2="130"/>
+  <line x1="320" y1="94" x2="90" y2="130"/><line x1="320" y1="94" x2="190" y2="130"/><line x1="320" y1="94" x2="290" y2="130"/><line x1="320" y1="94" x2="390" y2="130"/>
+  <line x1="420" y1="94" x2="90" y2="130"/><line x1="420" y1="94" x2="190" y2="130"/><line x1="420" y1="94" x2="290" y2="130"/><line x1="420" y1="94" x2="390" y2="130"/>
+  </g>
+  <g>
+  <rect x="30" y="190" width="40" height="18" rx="3" class="fG"/><rect x="80" y="190" width="40" height="18" rx="3" class="fG"/>
+  <rect x="130" y="190" width="40" height="18" rx="3" class="fG"/><rect x="180" y="190" width="40" height="18" rx="3" class="fG"/>
+  <rect x="230" y="190" width="40" height="18" rx="3" class="fG"/><rect x="280" y="190" width="40" height="18" rx="3" class="fG"/>
+  <rect x="330" y="190" width="40" height="18" rx="3" class="fG"/><rect x="380" y="190" width="40" height="18" rx="3" class="fG"/>
+  </g>
+  <g class="lnm">
+  <line x1="90" y1="154" x2="50" y2="190"/><line x1="90" y1="154" x2="100" y2="190"/><line x1="190" y1="154" x2="150" y2="190"/><line x1="190" y1="154" x2="200" y2="190"/>
+  <line x1="290" y1="154" x2="250" y2="190"/><line x1="290" y1="154" x2="300" y2="190"/><line x1="390" y1="154" x2="350" y2="190"/><line x1="390" y1="154" x2="400" y2="190"/>
+  </g>
+  <text x="440" y="204">Top-of-Rack (TOR) switch — one per rack</text>
+  <text x="440" y="220" class="muted">100G–400G Ethernet to blades</text>
+  <g class="fS">
+  <rect x="30" y="215" width="40" height="70"/><rect x="80" y="215" width="40" height="70"/><rect x="130" y="215" width="40" height="70"/><rect x="180" y="215" width="40" height="70"/>
+  <rect x="230" y="215" width="40" height="70"/><rect x="280" y="215" width="40" height="70"/><rect x="330" y="215" width="40" height="70"/><rect x="380" y="215" width="40" height="70"/>
+  </g>
+  <text x="440" y="262">Server racks — 20–40 server blades (hosts)</text>
+  </g>
+</svg>
+<figcaption>Hierarchy of a datacenter network (simplified; the real fan-out is ~16 at each tier).</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Element</th><th>Role</th></tr>
+<tr><td><b>Border routers</b></td><td>Connections outside the datacenter (to the Internet)</td></tr>
+<tr><td><b>Tier-1 switches</b></td><td>Each connects to ~16 Tier-2 switches below</td></tr>
+<tr><td><b>Tier-2 switches</b></td><td>Each connects to ~16 TORs below</td></tr>
+<tr><td><b>Top-of-Rack (TOR) switch</b></td><td>One per rack; 100G–400G Ethernet to the blades</td></tr>
+<tr><td><b>Server racks</b></td><td>20–40 server blades (the hosts) each</td></tr>
+</table></div>
+<h4>Facebook F16 topology <span class="slide">6-92</span></h4>
+<p>The slide shows Facebook's (Meta's) F16 data center fabric (posted 3/2019, engineering.fb.com/…/f16-minipack). It has three layers: <b>top-of-rack switches</b> at the bottom, <b>fabric switches</b> in the middle, and <b>spine switches</b> on top. It is organised into many parallel <b>planes</b> (16 in F16, hence the name). Each TOR has an uplink into every plane, and each plane is an independent fabric. The picture looks like a stack of 16 parallel slices: a dense, regular mesh with a very large number of equal-cost paths between any two racks.</p>
+
+<h3>9.3 Multipath <span class="slide">6-93</span></h3>
+<ul>
+  <li><b>Rich interconnection among switches and racks:</b>
+    <ul>
+      <li><b>increased throughput between racks</b>: multiple routing paths are possible, and traffic can be spread across them;</li>
+      <li><b>increased reliability via redundancy</b>: if a switch or link fails, other paths remain.</li>
+    </ul></li>
+  <li>The slide highlights <b>two disjoint paths between racks 1 and 11</b> (of racks 1–16). They share no switch above the TORs, so either can fail without cutting the racks off.</li>
+</ul>
+
+<h3>9.4 Application-layer routing <span class="slide">6-94</span></h3>
+<p>The <b>load balancer</b> does application-layer routing:</p>
+<ul>
+  <li>it <b>receives external client requests</b> (from the Internet);</li>
+  <li>it <b>directs the workload within the data center</b> to a suitable server;</li>
+  <li>it <b>returns results to the external client</b>, <b>hiding the data center internals</b> from the client. The client only ever sees the load balancer's address.</li>
+</ul>
+
+<h3>9.5 Protocol innovations <span class="slide">6-95</span></h3>
+<ul>
+  <li><b>Link layer:</b>
+    <ul><li><b>RoCE</b>: remote DMA (RDMA) over Converged Ethernet. One server's NIC reads/writes another server's memory directly, bypassing the CPU and OS, for very low latency.</li></ul></li>
+  <li><b>Transport layer:</b>
+    <ul>
+      <li><b>ECN</b> (explicit congestion notification) used in transport-layer congestion control (<b>DCTCP, DCQCN</b>). Switches mark packets before queues overflow, so senders slow down before any loss.</li>
+      <li>Experimentation with <b>hop-by-hop (backpressure)</b> congestion control.</li>
+    </ul></li>
+  <li><b>Routing, management:</b>
+    <ul>
+      <li><b>SDN is widely used</b> within and among organizations' datacenters.</li>
+      <li>Place related services and data <b>as close as possible</b> (e.g. in the same rack or a nearby rack) to <b>minimize tier-2 and tier-1 communication</b>, which is where bandwidth is scarce.</li>
+    </ul></li>
+</ul>
+<p>Reference on the slide: <i>Google Networking: Infrastructure and Selected Challenges</i> (networkingchannel.eu).</p>
+
+<h3>9.6 ORION: Google's SDN control plane <span class="slide">6-96</span></h3>
+<p>ORION is Google's SDN control plane for both its internal <b>datacenter (Jupiter)</b> and <b>wide-area (B4)</b> networks.</p>
+<ul>
+  <li><b>Routing</b> (intradomain, iBGP) and <b>traffic engineering</b> are implemented as <b>applications on top of the ORION core</b>.</li>
+  <li><b>Edge-to-edge flow-based controls</b> (e.g. <b>CoFlow scheduling</b>, which schedules a group of related flows together) to meet contract <b>SLAs</b>.</li>
+  <li><b>Management:</b> <b>pub-sub distributed microservices</b> in the Orion core, and <b>OpenFlow</b> for switch signaling/monitoring.</li>
+</ul>
+<div class="box warn"><span class="t">Note on the slide</span>
+<ul style="margin:4px 0">
+<li><b>No routing protocols</b>: routes are computed centrally by SDN apps, not by distributed OSPF/BGP between switches. Congestion control is (partially) managed by SDN rather than by protocol.</li>
+<li><b>"Are protocols dying?"</b> Inside a single organisation's network, a central controller with a global view can replace many distributed protocols. Between organisations (the public Internet), nobody controls everything, so distributed protocols like BGP are still essential.</li>
+</ul></div>
+
+<!-- ============================ 10 ============================ -->
+<h2 id="day">10. Synthesis: a day in the life of a web request</h2>
+<p><span class="slide">6-98</span> Our journey down the protocol stack is now complete (application, transport, network, link). <b>Putting it all together:</b> identify, review and understand the protocols at all layers involved in a seemingly simple scenario, requesting a web page.</p>
+<p><b>Scenario</b> <span class="slide">6-99</span>: a student attaches a laptop to the campus network and requests/receives <code>www.google.com</code>. "Sounds simple!"</p>
+<div class="tw"><table>
+<tr><th>Network</th><th>Address block</th></tr>
+<tr><td>School network</td><td>68.80.2.0/24</td></tr>
+<tr><td>Comcast network (has the DNS server)</td><td>68.80.0.0/13</td></tr>
+<tr><td>Google's network</td><td>64.233.160.0/19</td></tr>
+<tr><td>Google web server</td><td>64.233.169.105</td></tr>
+</table></div>
+
+<h3>Step 1: connecting to the Internet with DHCP <span class="slide">6-100, 6-101</span></h3>
+<ul>
+  <li>The connecting laptop needs <b>its own IP address</b>, the <b>address of its first-hop router</b>, and the <b>address of the DNS server</b>. It uses <b>DHCP</b> for this.</li>
+  <li>The <b>DHCP request</b> is encapsulated in <b>UDP</b>, encapsulated in <b>IP</b>, encapsulated in <b>802.3 Ethernet</b>.</li>
+  <li>The Ethernet frame is <b>broadcast</b> (dest: <code>FF:FF:FF:FF:FF:FF</code>) on the LAN, and received at the <b>router running the DHCP server</b>. (The laptop doesn't know who the DHCP server is, nor even its own IP, so broadcast is the only option.)</li>
+  <li>At the server: Ethernet is <b>demuxed</b> to IP, which is demuxed to UDP, which is demuxed to DHCP.</li>
+  <li>The <b>DHCP server formulates a DHCP ACK</b> containing the client's IP address, the IP address of the first-hop router for the client, and the name &amp; IP address of the DNS server.</li>
+  <li>The reply is encapsulated at the DHCP server and the frame is forwarded (with <b>switch learning</b>: the switch learned the laptop's location from its broadcast, so it forwards the reply only to the laptop's port) through the LAN, then demultiplexed at the client.</li>
+  <li>The DHCP client receives the DHCP ACK reply.</li>
+</ul>
+<div class="box good"><span class="t">Result</span>The client now has an IP address, knows the name &amp; address of the DNS server, and knows the IP address of its first-hop router.</div>
+<p class="muted">(The full DHCP exchange from Chapter 4 is DISCOVER → OFFER → REQUEST → ACK. The slides condense it to request/ACK.)</p>
+
+<h3>Step 2: ARP (before DNS, before HTTP) <span class="slide">6-102</span></h3>
+<ul>
+  <li>Before sending the HTTP request, the laptop needs the <b>IP address of www.google.com</b>, so it uses <b>DNS</b>.</li>
+  <li>A <b>DNS query is created</b>, encapsulated in UDP, encapsulated in IP, encapsulated in Ethernet. <b>To send the frame to the router, it needs the MAC address of the router interface</b>, so it uses <b>ARP</b>.</li>
+  <li>The <b>ARP query is broadcast</b> and received by the router, which replies with an <b>ARP reply</b> giving the MAC address of the router interface.</li>
+  <li>The client now knows the <b>MAC address of the first-hop router</b>, so it can send the frame containing the DNS query.</li>
+</ul>
+
+<h3>Step 3: using DNS <span class="slide">6-103</span></h3>
+<ul>
+  <li>The <b>IP datagram containing the DNS query</b> is forwarded via the LAN switch from the client to the 1st-hop router.</li>
+  <li>The IP datagram is <b>forwarded from the campus network into the Comcast network</b> and routed (with tables created by <b>RIP, OSPF, IS-IS and/or BGP</b> routing protocols) to the DNS server.</li>
+  <li>At the DNS server it is <b>demuxed</b> to DNS.</li>
+  <li><b>DNS replies to the client</b> with the IP address of www.google.com (64.233.169.105).</li>
+</ul>
+
+<h3>Step 4: TCP connection carrying HTTP <span class="slide">6-104</span></h3>
+<ul>
+  <li>To send the HTTP request, the client first <b>opens a TCP socket</b> to the web server.</li>
+  <li>The <b>TCP SYN segment</b> (step 1 of the TCP 3-way handshake) is <b>inter-domain routed</b> to the web server (BGP gets it from Comcast into Google's network).</li>
+  <li>The web server responds with a <b>TCP SYNACK</b> (step 2 of the 3-way handshake).</li>
+  <li><b>TCP connection established!</b> (The client's ACK, step 3, can carry the HTTP request.)</li>
+</ul>
+
+<h3>Step 5: HTTP request/reply <span class="slide">6-105</span></h3>
+<ul>
+  <li>The <b>HTTP request is sent</b> into the TCP socket.</li>
+  <li>The <b>IP datagram containing the HTTP request is routed</b> to www.google.com.</li>
+  <li>The <b>web server responds with an HTTP reply</b> (containing the web page).</li>
+  <li>The <b>IP datagram containing the HTTP reply is routed back</b> to the client.</li>
+  <li>The <b>web page is finally (!!!) displayed</b>.</li>
+</ul>
+<div class="box key"><span class="t">Everything that was involved</span>
+DHCP, UDP, IP, Ethernet, broadcast, switch self-learning, ARP, DNS, intra- and inter-domain routing (OSPF/IS-IS/RIP/BGP), TCP's 3-way handshake, HTTP. Every layer of the stack and most of the course were used to load one web page.</div>
+
+<!-- ============================ 11 ============================ -->
+<h2 id="summary">11. Chapter summary <span class="slide">6-106, 6-107</span></h2>
+<ul>
+  <li><b>Principles behind data link layer services:</b>
+    <ul><li>error detection and correction (parity, checksum, CRC);</li>
+    <li>sharing a broadcast channel: multiple access (partitioning, random access, taking turns);</li>
+    <li>link-layer addressing (MAC, ARP).</li></ul></li>
+  <li><b>Instantiation and implementation of various link-layer technologies:</b>
+    <ul><li>Ethernet;</li><li>switched LANs, VLANs;</li><li>virtualized networks as a link layer: MPLS.</li></ul></li>
+  <li><b>Synthesis:</b> a day in the life of a web request.</li>
+</ul>
+<p><b>"Let's take a breath"</b> <span class="slide">6-107</span>: the journey down the protocol stack is complete (except PHY). We now have a solid understanding of networking principles and practice. We could stop here, but there are more interesting topics: <b>wireless</b> and <b>security</b>.</p>
+
+<h3>Quick-revision cheat sheet</h3>
+<div class="tw"><table>
+<tr><th>Topic</th><th>Must-remember fact</th></tr>
+<tr><td>Link layer job</td><td>Move a datagram over <b>one link</b> to an adjacent node</td></tr>
+<tr><td>Where implemented</td><td>NIC (link + physical), on the host bus; HW + SW + firmware</td></tr>
+<tr><td>1-D parity</td><td>Detects odd numbers of bit errors</td></tr>
+<tr><td>2-D parity</td><td>Detects and corrects 1-bit errors; detects 2-bit errors</td></tr>
+<tr><td>CRC</td><td>\(R = \text{rem}[D\cdot 2^r / G]\); detects bursts ≤ r bits; used in Ethernet and WiFi</td></tr>
+<tr><td>Slotted ALOHA</td><td>\(p^*=1/N\); max efficiency \(1/e \approx 0.37\)</td></tr>
+<tr><td>Pure ALOHA</td><td>\(1/(2e) \approx 0.18\)</td></tr>
+<tr><td>CSMA/CD backoff</td><td>After m-th collision, \(K\in\{0,\ldots,2^m-1\}\); wait \(K\cdot 512\) bit times</td></tr>
+<tr><td>Taking turns</td><td>Polling (Bluetooth) or token passing (token ring, FDDI)</td></tr>
+<tr><td>DOCSIS</td><td>FDM channels; upstream TDM with MAP-assigned + contention minislots</td></tr>
+<tr><td>MAC address</td><td>48-bit, flat, portable, IEEE-administered, burned into NIC ROM</td></tr>
+<tr><td>ARP</td><td>Broadcast query (FF-FF-…), unicast reply; table entries ⟨IP; MAC; TTL ≈ 20 min⟩</td></tr>
+<tr><td>Across a router</td><td>IP src/dst unchanged; MAC src/dst rewritten per hop</td></tr>
+<tr><td>Ethernet frame</td><td>preamble(8) | dst(6) | src(6) | type(2) | data(46–1500) | CRC(4)</td></tr>
+<tr><td>Ethernet service</td><td>Connectionless, unreliable, unslotted CSMA/CD with binary backoff</td></tr>
+<tr><td>Switch</td><td>Self-learning (learn source, look up destination; flood/forward/filter); transparent; each port its own collision domain</td></tr>
+<tr><td>VLAN</td><td>Port-based isolation; trunk ports; 802.1Q adds TPID 0x8100 + TCI (12-bit VLAN ID, 3-bit priority), CRC recomputed</td></tr>
+<tr><td>MPLS</td><td>32-bit shim header (20-bit label); label swap at LSRs; traffic engineering, fast reroute; RSVP-TE signaling</td></tr>
+<tr><td>Datacenter</td><td>Border → Tier-1 → Tier-2 → TOR → racks; multipath; load balancer; RoCE, DCTCP, SDN (ORION)</td></tr>
+</table></div>
+
+<p class="muted" style="margin-top:40px;font-size:14px">Source: Kurose &amp; Ross, Computer Networking: A Top-Down Approach, 8th ed., Chapter 6 slides v8.2 (© 1996–2023 J.F. Kurose and K.W. Ross). Explanatory notes for personal study.</p>
+</main>
+</div>
+</body>
+</html>

